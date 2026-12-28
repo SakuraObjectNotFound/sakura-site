@@ -22,6 +22,61 @@ if (page === 'json') {
   const output = document.querySelector('#json-output');
   const status = document.querySelector('#json-status');
   const indent = document.querySelector('#indent-size');
+  const dialog = document.querySelector('#json-leave');
+  const proceed = dialog.querySelector('[data-json-continue]');
+  const note = dialog.querySelector('[role=status]');
+  let pendingAction, revision = 0, dirty = false;
+  const warn = event => { event.preventDefault(); event.returnValue = ''; };
+  function protect(value) {
+    dirty = Boolean(value);
+    if (dirty) window.addEventListener('beforeunload', warn);
+    else window.removeEventListener('beforeunload', warn);
+  }
+  input.addEventListener('input', () => {
+    revision++;
+    output.value = '';
+    setStatus(status, zh ? '请重新处理输入。' : 'Run the tool to update the output.');
+    protect(input.value);
+  });
+  function confirmChange(label, action) {
+    if (!dirty) { action(); return; }
+    note.textContent = '';
+    dialog.querySelector('[data-json-download="output"]').hidden = !output.value;
+    proceed.textContent = label;
+    pendingAction = action;
+    dialog.showModal();
+  }
+  dialog.querySelector('[data-json-cancel]').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => { pendingAction = undefined; });
+  proceed.onclick = () => {
+    const action = pendingAction;
+    dialog.close();
+    action?.();
+  };
+  for (const button of dialog.querySelectorAll('[data-json-download]')) {
+    button.onclick = () => {
+      const original = button.dataset.jsonDownload === 'input';
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([original ? input.value : output.value], {type:'application/json'}));
+      link.download = original ? 'input.json' : 'output.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      note.textContent = zh ? '请确认下载成功后再继续。' : 'Check your download before continuing.';
+    };
+  }
+  // Intercept before the shared header remembers the other language.
+  document.addEventListener('click', event => {
+    if (!dirty || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download') || !/^https?:$/.test(link.protocol)) return;
+    if (link.pathname === location.pathname && link.search === location.search && link.hash) return;
+    event.preventDefault();
+    event.stopPropagation();
+    confirmChange(zh ? '确认离开' : 'Leave this page', () => {
+      protect(false);
+      link.click();
+    });
+  }, true);
 
   function sortKeys(value) {
     if (Array.isArray(value)) return value.map(sortKeys);
@@ -56,27 +111,37 @@ if (page === 'json') {
   document.querySelector('#format-json').addEventListener('click', () => renderJson());
   document.querySelector('#minify-json').addEventListener('click', () => renderJson(true));
   document.querySelector('#sort-json').addEventListener('click', () => renderJson(false, true));
-  document.querySelector('#clear-json').addEventListener('click', () => {
+  document.querySelector('#clear-json').addEventListener('click', () => confirmChange(zh ? '确认清空' : 'Clear text', () => {
+    revision++;
+    protect(false);
     input.value = '';
     output.value = '';
     setStatus(status, (zh ? '输入和结果已清空。' : "Input and output cleared."));
     input.focus();
-  });
-  document.querySelector('#load-sample').addEventListener('click', () => {
+  }));
+  document.querySelector('#load-sample').addEventListener('click', () => confirmChange(zh ? '替换为示例' : 'Replace with example', () => {
+    revision++;
+    protect(false);
     input.value = JSON.stringify({ service: 'notes-api', version: 1, features: ['search', 'streaming'], healthy: true });
     renderJson();
-  });
+  }));
   document.querySelector('#copy-json').addEventListener('click', () => copyText(output.value, status));
-  document.querySelector('#json-file').addEventListener('change', async (event) => {
+  document.querySelector('#json-file').addEventListener('change', (event) => {
     const file = event.currentTarget.files?.[0];
     if (!file) return;
-    try {
-      input.value = await file.text();
-      renderJson();
-    } catch {
-      setStatus(status, (zh ? '浏览器读取文件时遇到错误。' : "Your browser could not read this file."), 'error');
-    }
     event.currentTarget.value = '';
+    confirmChange(zh ? '替换为文件内容' : 'Use file contents', async () => {
+      const reading = ++revision;
+      try {
+        const raw = await file.text();
+        if (reading !== revision) return;
+        input.value = raw;
+        protect(raw);
+        renderJson();
+      } catch {
+        setStatus(status, zh ? '浏览器读取文件时遇到错误。' : 'Your browser could not read this file.', 'error');
+      }
+    });
   });
 }
 

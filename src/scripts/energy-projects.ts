@@ -1,3 +1,5 @@
+import '../styles/energy-worksheet.css';
+import {worksheet} from './energy-worksheet.js';
 import {grade,mismatchPositions} from './energy-project-grade.js';
 
 const root=document.querySelector<HTMLElement>('.projects')!;
@@ -49,10 +51,7 @@ for(const page of sections){
  const values=()=>fields.map(el=>el.value);
  const checked=new Set<number>();
  const noStorage=()=>form.querySelector('[data-save]')!.textContent=t('浏览器禁止存储，请在离开前复制底稿。','Storage blocked. Copy your worksheet before leaving.');
- const save=()=>{
-   try{localStorage.setItem(key,JSON.stringify({v:values(),steps:[...checked]}))}
-   catch{noStorage()}
- };
+ const save=()=>store.commit({v:values(),steps:[...checked]});
  function mark(el:Entry,code:string){
    const note=document.getElementById('msg-'+el.id)!;
    const problems=code==='review'?mismatchPositions(id,fields.indexOf(el),el.value):[];
@@ -89,16 +88,20 @@ for(const page of sections){
      firstBad.scrollIntoView({block:'center'});
    }
  }
- function restore(){
-   try{
-     const saved=JSON.parse(localStorage.getItem(key)||'null');
-     if(!saved||!Array.isArray(saved.v)||!Array.isArray(saved.steps))return;
-     checked.clear();
-     fields.forEach((el,i)=>el.value=typeof saved.v[i]==='string'?saved.v[i].slice(0,80):'');
-     groups.forEach((_,i)=>{if(saved.steps.includes(i))checked.add(i)});
-   }catch{noStorage()}
-   paint();
- }
+ const store=worksheet({
+   key,fields,unavailable:noStorage,
+   groups:fields.map(el=>groups.indexOf(el.closest<HTMLElement>('[data-step]')!)),
+   decode:(saved:any)=>({
+    v:fields.map((_,i)=>typeof saved?.v?.[i]==='string'?saved.v[i].slice(0,80):''),
+    steps:Array.isArray(saved?.steps)?saved.steps:[],epoch:saved?.epoch??0
+   }),
+   encode:(record:any)=>record,
+   render:({steps}:any)=>{
+    checked.clear();
+    groups.forEach((_,i)=>{if(steps.includes(i))checked.add(i)});
+    paint();
+   }
+ });
  groups.forEach((g,i)=>{
    const verify=g.querySelector<HTMLButtonElement>('[data-verify]')!;
    verify.disabled=false;
@@ -106,7 +109,7 @@ for(const page of sections){
    g.oninput=()=>{
      checked.delete(i);
      copyStatus.textContent='';
-     paint();save();
+     paint();
    };
  });
  form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled=false;
@@ -117,11 +120,10 @@ for(const page of sections){
  };
  form.querySelector<HTMLButtonElement>('[data-clear]')!.onclick=()=>{
    if(!window.confirm(t('只清空本题的填写和进度，确定重做吗？','Clear only this worksheet and its progress?')))return;
-   form.reset();
-   checked.clear();
+   store.commit({v:fields.map(()=>''),steps:[]},true);
    form.querySelectorAll('details').forEach(h=>h.open=false);
    copyStatus.textContent='';
-   paint();save();fields[0].focus();
+   fields[0].focus();
  };
  form.querySelector<HTMLButtonElement>('[data-copy-sheet]')!.onclick=async()=>{
    const note=[page.querySelector('h2')!.innerText];
@@ -142,8 +144,6 @@ for(const page of sections){
      target.scrollIntoView({block:'start'});
    };
  });
- restore();
- window.addEventListener('pageshow',restore);
- window.addEventListener('storage',e=>{if(e.key===key)restore()});
+ store.sync();
 }
 showProgress();

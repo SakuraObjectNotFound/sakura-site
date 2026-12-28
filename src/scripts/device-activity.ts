@@ -1,6 +1,7 @@
 import type { ShelfBookmarks } from '../community/reader-panel';
+import { downloadDraft, draftHref, removeDraft, withDraftLock } from '../lab/code-drafts';
 
-// Filter only catalogue metadata. Draft contents never leave the exercise editor.
+// Only index metadata. Read a saved draft on explicit export or deletion.
 const zh = document.documentElement.lang.startsWith('zh');
 const tr = (cn:string, en:string) => zh ? cn : en;
 const root = zh ? '/zh/' : '/';
@@ -30,12 +31,46 @@ const kinds = {
   games: tr('游戏','Game'),
 };
 type Kind = keyof typeof kinds;
-type Entry = { kind:Kind; title:string; href:string; keywords?:string };
+type DraftRef = {key:string;id:string;mode:string;solo:boolean};
+type Entry = { kind:Kind; title:string; href:string; keywords?:string; draft?:DraftRef };
 let bookmarks:ShelfBookmarks = {account:false,links:null};
 let local:Entry[] = [];
 let localNote = '';
 const pageSize = 8;
 let limit = pageSize;
+
+function draftControls(row:HTMLElement,ref:DraftRef,title:string) {
+  const wrapper=document.createElement('div');
+  wrapper.className='shelf-draft-actions';
+  const modeName=ref.solo?tr('独立练习','Solo'):tr('普通练习','Standard');
+  for(const action of ['export','delete']){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.draftAction=action;
+    button.textContent=action==='export'?tr('导出','Export'):tr('删除','Delete');
+    button.setAttribute('aria-label',[button.textContent,modeName,title].join(' · '));
+    button.onclick=async()=>{
+      try{
+        const source=localStorage.getItem(ref.key);
+        if(source===null){await updateActivity();return}
+        if(action==='export'){
+          downloadDraft(source,ref.id,ref.mode,ref.solo);
+          return;
+        }
+        if(!confirm(tr('删除这份本机草稿？进度和其他模式不变。','Delete this local draft? Progress and other modes stay unchanged.')+'\n'+modeName+' · '+title))return;
+        await withDraftLock(ref.key,()=>{
+          if(localStorage.getItem(ref.key)!==source)throw Error('Changed');
+          removeDraft(ref.key);
+        });
+        await updateActivity();
+        message.textContent=tr('已删除本机草稿。','Local draft deleted.');
+        type.focus({preventScroll:true});
+      }catch{message.textContent=tr('草稿已更新或无法访问，请刷新后重试。','Draft changed or unavailable. Refresh and try again.')}
+    };
+    wrapper.append(button);
+  }
+  row.append(wrapper);
+}
 
 function render() {
   const articles:Entry[] = (bookmarks.links ?? []).map(item => ({...item,kind:'articles'}));
@@ -43,7 +78,7 @@ function render() {
   const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = type.value !== 'all' || words.length > 0;
   const matches = all.filter(item => {
-    if (type.value !== 'all' && item.kind !== type.value) return false;
+    if (type.value==='solo'?!item.draft?.solo:type.value !== 'all' && item.kind !== type.value) return false;
     const text = [item.title, kinds[item.kind], item.keywords].join(' ').toLowerCase();
     return words.every(word => text.includes(word));
   });
@@ -64,9 +99,10 @@ function render() {
     const origin = item.kind === 'articles'
       ? bookmarks.account ? tr('账号阅读档案','Account profile') : tr('本机阅读档案','Local reading profile')
       : tr('当前浏览器','This browser');
-    meta.textContent = kinds[item.kind]+' · '+origin;
+    meta.textContent = (item.draft?.solo?tr('独立练习草稿','Solo draft'):kinds[item.kind])+' · '+origin;
     link.append(title,meta);
     row.append(link);
+    if(item.draft)draftControls(row,item.draft,item.title);
     entries.append(row);
   }
   list.replaceChildren(entries);
@@ -79,6 +115,7 @@ function render() {
   explore.hidden = matches.length > 0;
   const destinations:Record<string,[string,string]> = {
     drafts:['ai/lab/code/',tr('开始练习','Start practising')],
+    solo:['learn/?study=solo#java',tr('开始独立练习','Start solo practice')],
     games:['play/',tr('浏览游戏','Browse games')],
     tools:['tool/',tr('浏览工具','Browse tools')],
   };
@@ -164,18 +201,20 @@ async function updateActivity() {
       directory = rows;
     }
     let passed = 0;
-    for (const [title,href,kind,keywords] of directory ?? []) {
+    const rows=directory?.slice()??[];
+    rows.push([tr('自由编程','Scratchpad'),'ai/lab/code/#scratch','problems','scratch']);
+    for (const [title,href,kind,keywords] of rows) {
       if (kind === 'problems' && href.startsWith('ai/lab/code/#')) {
         const id = href.split('#')[1].split('/')[0];
         if (href.endsWith('/py') && done.has(id)) passed++;
         if (!draftKeys.size) continue;
-        for (const [mode,language] of Object.entries(languages)) {
-          const key = draftPrefix+id+':'+mode;
-          if (!draftKeys.has(key)) continue;
-          const hash = id+'/'+mode;
-          const row:Entry = {kind:'drafts', title:title+' · '+language, href:root+'ai/lab/code/#'+hash, keywords:[keywords,id,mode].join(' ')};
+        for (const [mode,language] of Object.entries(languages)) for(const solo of [false,true]){
+          const key = draftPrefix+id+':'+mode+(solo?':solo':'');
+          if (!draftKeys.delete(key)) continue;
+          const row:Entry = {kind:'drafts', title:title+' · '+language, href:draftHref(root,id,mode,solo),
+            keywords:[keywords,id,mode,solo?'独立练习 solo':'普通练习 standard'].join(' '),draft:{id,mode,key,solo}};
           if (last === key) {
-            lab.hash = hash;
+            lab.href = row.href;
             label.textContent = tr('草稿 · ','Draft · ') + title + ' · ' + mode;
             local.unshift(row);
           } else local.push(row);
@@ -199,7 +238,7 @@ async function updateActivity() {
 }
 window.addEventListener('pageshow', updateActivity);
 window.addEventListener('storage', event => {
-  if (!event.key || keys.includes(event.key) || event.key.startsWith(draftPrefix)) void updateActivity();
+  if (!event.key || keys.includes(event.key) || event.key.startsWith(draftPrefix)||event.key.startsWith('sakura:draft-path:v1:')) void updateActivity();
 });
 
 function showLinkedShelf(){

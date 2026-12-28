@@ -53,6 +53,13 @@ async function setup(library: HTMLElement) {
     if (!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const readingPlace:Place={href:link.href,shown,top:link.getBoundingClientRect().top};
     history.replaceState({...history.state,readingPlace},'');
+    // Send only the destination and a history entry key to the article, never the query.
+    try {
+      const nav = (window as Window & {navigation?: {currentEntry?: {key:string}}}).navigation;
+      sessionStorage.setItem('reading:from-results', JSON.stringify({
+        path: link.pathname, key: nav?.currentEntry?.key, time: Date.now()
+      }));
+    } catch { /* Browser Back still restores the reading place. */ }
   });
   function takePlace():Place|undefined {
     if(!history.state?.readingPlace)return;

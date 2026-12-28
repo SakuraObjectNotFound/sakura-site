@@ -14,6 +14,7 @@ const money=new Intl.NumberFormat('en-US',{useGrouping:false,minimumFractionDigi
 const create=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node};
 let input='',data,model,meter,comparison,sequence=0,demo=false;
 let worker,fallback,pending,painted=false;
+let sourceFile,replaceRequest,runUnit,keepUnit;
 const cancel=el('cancel-month');
 const submit=document.querySelector('#contract [type="submit"]');
 function closeSession(){
@@ -54,7 +55,7 @@ function compute(key,payload){
 }
 cancel.onclick=()=>{
  closeSession();
- data=undefined;input='';demo=false;resetRun();
+ data=undefined;input='';demo=false;sourceFile=undefined;resetRun();
  el('proof').value=el('source').value='';
  el('clean').disabled=el('proof').disabled=el('repair').disabled=true;
  el('issues').replaceChildren();
@@ -65,7 +66,7 @@ async function exportFile(action){
  const id=sequence;
  const ledger=action==='ledger', key=ledger?'run':'flow';
  try{
-   const bytes=await compute(key,{action,includeMeter:!!meter});
+   const bytes=await compute(key,{action,includeMeter:!!meter,unit:runUnit?.name});
    if(id!==sequence)return false;
    download(data.month+(ledger?'-ledger.csv':'-checked.csv'),bytes);
    return true;
@@ -108,7 +109,8 @@ function tableLinks(){
 function resetRun(){
  tableLinks();
  sequence++;
- model=undefined;
+ model=runUnit=keepUnit=undefined;
+ el('unit-review').hidden=true;
  resetMeter();
  for(const id of ['results','bills'])el(id).hidden=true;
  for(const id of ['export','meter','meter-demo'])el(id).disabled=true;
@@ -131,6 +133,7 @@ async function load(source,isSample,patch=false){
  if(isSample)el('downloads').before(el('flow-review'));
  else document.querySelector('#quality .s-twin').after(el('flow-review'));
  if(!patch){
+   sourceFile=isSample?undefined:source;
    demo=isSample;
    input='';
    if(isSample)el('source').value='';
@@ -162,25 +165,84 @@ async function load(source,isSample,patch=false){
    if(patch){el('proof').disabled=false;el('repair').disabled=!demo}
  }
 }
-el('example').onclick=()=>load(sample.raw,true);
+// Keep the working ledger and selected file intact until the new source validates.
+function setSource(file){
+ const files=new DataTransfer();
+ if(file)files.items.add(file);
+ el('source').files=files.files;
+}
+function requestSource(source,isSample){
+ if(!source)return;
+ if(!data||!model&&!uploadsBeforeChange())return load(source,isSample);
+ if(!isSample)setSource(sourceFile);
+ replaceRequest={source,isSample};
+ askToLeave();
+}
+function uploadsBeforeChange(){
+ return !!sourceFile||el('proof').files.length>0||el('meter').files.length>0;
+}
+async function replaceMonth(){
+ const candidate=replaceRequest;
+ const note=el('save-note');
+ const button=el('leave');
+ button.disabled=true;
+ try{
+  const raw=await textOf(candidate.source);
+  if(candidate!==replaceRequest)return;
+  const {readFlow}=await import('./solar-csv.js');
+  readFlow(raw,'',zh);
+  if(candidate!==replaceRequest)return;
+  replaceRequest=undefined;
+  leaveDialog.close();
+  if(!candidate.isSample)setSource(candidate.source);
+  await load(candidate.source,candidate.isSample);
+ }catch(error){
+  if(candidate===replaceRequest)note.textContent=error.message+t(' 原月表已保留。',' Previous month retained.');
+ }finally{button.disabled=false}
+}
+el('example').onclick=()=>requestSource(sample.raw,true);
 el('repair').onclick=()=>load(sample.proof,true,true);
-el('source').onchange=e=>load(e.target.files[0],false);
+el('source').onchange=e=>requestSource(e.target.files[0],false);
 el('proof').onchange=e=>load(e.target.files[0],false,true);
 el('clean').onclick=()=>exportFile('clean');
 const form=el('contract');
 const project=new URLSearchParams(location.search).get('project');
 let edited=false;
-function syncUnit(){
- if(edited||model||!['plan','bill'].includes(project))return;
+function assignmentUnit(){
  let choice;
  try{choice=JSON.parse(localStorage.getItem(draftKey)||'null')?.entries?.cabinet}catch{}
- const unit=cabinets.find(c=>c.name===choice);
+ return cabinets.find(c=>c.name===choice);
+}
+const unitLabel=u=>u?(u.name==='custom'?t('自定义','Custom'):u.name)+' · '+u.power+' kW / '+u.capacity+' kWh':t('未选','None');
+function syncUnit(){
+ if(!['plan','bill'].includes(project))return;
+ const unit=assignmentUnit();
+ if(model){
+  const mismatch=unit?.name!==runUnit.name;
+  el('unit-review').hidden=!mismatch;
+  if(!mismatch)return;
+  const kept=keepUnit===(unit?.name??'');
+  el('unit-message').textContent=t('本次推演 ','Run ')+unitLabel(runUnit)+t('。当前工单 ',' · Worksheet ')+unitLabel(unit)+(kept?t('。已保留对照。',' · Kept for comparison.'):'');
+  el('replay-unit').hidden=!unit;
+  el('keep-unit').hidden=kept;
+  return;
+ }
+ if(edited||pending)return;
  el('unit').value=unit?.name??'';
  form.elements.power.value=unit?.power??'';
  form.elements.capacity.value=unit?.capacity??'';
 }
 syncUnit();
-window.addEventListener('storage',e=>{if(e.key===draftKey)syncUnit()});
+window.addEventListener('storage',e=>{if(e.key===draftKey||e.key===null)syncUnit()});
+window.addEventListener('pageshow',syncUnit);
+el('keep-unit').onclick=()=>{keepUnit=assignmentUnit()?.name??'';syncUnit()};
+el('replay-unit').onclick=()=>{
+ const unit=assignmentUnit();
+ if(!unit||pending)return;
+ el('unit').value=unit.name;
+ el('unit').dispatchEvent(new Event('input',{bubbles:true}));
+ form.requestSubmit();
+};
 form.oninput=e=>{
  if(e.target===el('unit')||['power','capacity'].includes(e.target.name))edited=true;
  if(e.target===el('unit')){
@@ -204,6 +266,8 @@ async function run(){
    const next=await compute('run',{action:'dispatch',params});
    if(id!==sequence)return;
    model=next;
+   runUnit={name:el('unit').value,power:params.power,capacity:params.capacity};
+   syncUnit();
  }catch(e){if(id===sequence)status('run',e.message,true);return}
  resetMeter();
  const chart=document.querySelector('#results .s-chart');
@@ -327,7 +391,7 @@ function renderBill(){
   ['demand','需量费','Demand'],['bill','应付账单','Bill'],
   ['spend','放电成本及固定费','Operating cost'],['change','直流余量变化 kWh','DC change kWh'],['net','月净节省','Net savings']
  ];
- comparison=['metric,pv_only,as_logged,no_outages'];
+ comparison=['metric,pv_only,as_logged,no_outages',...['name','power','capacity'].map((k,i)=>[['unit','power_kw','capacity_kwh'][i],'',runUnit[k],runUnit[k]].join(','))];
  el('summary').replaceChildren(...rows.map(([k,cn,en])=>{
    const tr=create('tr');
    tr.dataset.item=k;
@@ -475,13 +539,22 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  event.stopImmediatePropagation();
  destination=link;
+ replaceRequest=undefined;
+ askToLeave();
+},true);
+const leaveCopy=['leave-heading','leave','leave-reason'].map(id=>el(id).textContent);
+function askToLeave(){
+ const copy=replaceRequest?[t('替换当前月表？','Replace this month?'),t('确认替换','Replace month'),t('替换后将清空当前推演和核表结果。','Replacing the month clears this run and the meter check.')]:leaveCopy;
+ ['leave-heading','leave','leave-reason'].forEach((id,i)=>el(id).textContent=copy[i]);
+ el('leave').disabled=!!replaceRequest&&!!pending;
  const valid=data&&!data.blanks.length;
  el('save-first').disabled=!valid||!!pending;
  el('save-note').textContent=!valid?t('先补齐月表才能下载。','Complete the month to enable download.'):
    pending?t('请等待当前任务结束。','Wait for the current task to finish.'):
    model?t('可下载逐点台账。','Download the interval ledger.'):t('可下载校验后的月表。','Download the checked month.');
  leaveDialog.showModal();
-},true);
+}
+leaveDialog.addEventListener('close',()=>{replaceRequest=undefined});
 el('stay').onclick=()=>leaveDialog.close();
 el('save-first').onclick=async()=>{
  const button=el('save-first');
@@ -491,6 +564,7 @@ el('save-first').onclick=async()=>{
  button.disabled=false;
 };
 el('leave').onclick=()=>{
+ if(replaceRequest){void replaceMonth();return}
  leaving=true;
  leaveDialog.close();
  destination.click();

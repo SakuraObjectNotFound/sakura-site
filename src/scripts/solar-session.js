@@ -4,11 +4,11 @@ import {replay,reconcile,ledgerCSV} from './solar-month.js';
 // Each tab owns one session. Keep the full three-scenario ledger off the UI thread.
 export function createSession(){
  let data,model,meter;
- return ({action,zh,params,source,proof,includeMeter})=>{
+ return ({action,zh,params,source,proof,includeMeter,unit})=>{
    switch(action){
      case 'flow': {
-       model=meter=data=undefined;
        data=readFlow(source,proof,zh);
+       model=meter=undefined;
        const {month,blanks,patches,rows}=data;
        return {month,blanks,patches,count:rows.length};
      }
@@ -33,7 +33,7 @@ export function createSession(){
        return {...result,count:readings.length};
      }
      case 'clean': return new TextEncoder().encode(cleanCSV(data));
-     case 'ledger': return new TextEncoder().encode(ledgerCSV(model,includeMeter?meter:undefined));
+     case 'ledger': return new TextEncoder().encode(ledgerCSV(model,includeMeter?meter:undefined,unit));
      default: throw Error('Unknown action');
    }
  };

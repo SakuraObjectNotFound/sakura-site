@@ -71,7 +71,16 @@ class Toolkit(unittest.TestCase):
                 """), "sample produced only a status message")
                 self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), url)
                 if name == "wav-trim":
-                    page.wait_for_function("document.querySelector('#kit-preview audio')?.duration > 0")
+                    # Listen for metadata without evaluating a string under the deployed CSP.
+                    duration = page.locator("#kit-preview audio").evaluate("""audio => {
+                        if (audio.readyState >= 1) return audio.duration;
+                        return new Promise(resolve => {
+                            audio.addEventListener("loadedmetadata", () => resolve(audio.duration), {once:true});
+                            audio.addEventListener("error", () => resolve(0), {once:true});
+                            setTimeout(() => resolve(0), 15000);
+                        });
+                    }""")
+                    self.assertGreater(duration, 0)
                 if name == "json-pointer":
                     page.fill("#k-pointer", "/items/0/name")
                     check_empty()

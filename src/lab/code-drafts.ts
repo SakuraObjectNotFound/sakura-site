@@ -1,5 +1,40 @@
 export type Draft = {text:string; base:string|null};
 export const tabKey = (key:string) => key.replace('sakura:code:v1:', 'sakura:tab-code:v1:');
+const courseKey=(key:string)=>key.replace('sakura:code:v1:', 'sakura:draft-path:v1:');
+
+export function setDraftPath(key:string,path?:string){
+  try{
+    if(path)localStorage.setItem(courseKey(key),path);
+    else localStorage.removeItem(courseKey(key));
+  }catch{ /* 课程入口是可选元数据。 */ }
+}
+
+export function draftHref(root:string,id:string,mode:string,solo=false){
+  const query=new URLSearchParams();
+  try{
+    const path=localStorage.getItem(courseKey('sakura:code:v1:'+id+':'+mode+(solo?':solo':'')));
+    if((mode==='java'&&path==='java')||(mode==='py'&&path==='coding'))query.set('path',path);
+  }catch{ /* 旧稿默认从题库打开。 */ }
+  if(solo)query.set('study','solo');
+  return root+'ai/lab/code/'+(query.size?'?'+query:'')+'#'+id+'/'+mode;
+}
+
+export function removeDraft(key:string){
+  localStorage.removeItem(key);
+  setDraftPath(key);
+  try{
+    const last=JSON.parse(localStorage.getItem('desk-last-draft')||'null');
+    if(last&&key==='sakura:code:v1:'+last.id+':'+last.mode)localStorage.removeItem('desk-last-draft');
+  }catch{ /* 旧版快捷入口可缺失。 */ }
+}
+
+export function downloadDraft(source:string,id:string,mode:string,solo:boolean){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));
+  link.download=id+(solo?'-solo':'')+'-copy.'+mode;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
 
 // 比对编辑起点和当前版本，重复保存同一内容无需冲突处理。
 export function diverged(base:string|null, latest:string|null, text:string) {

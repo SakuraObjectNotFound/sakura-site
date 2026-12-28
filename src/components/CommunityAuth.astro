@@ -23,6 +23,10 @@ const t = communityCopy[lang];
       <button type="submit">{t.login}</button>
     </form>
   </div>
+  <div data-community-registration-check hidden>
+    <p role="status" aria-live="polite"></p>
+    <button type="button" data-community-retry-config hidden>{lang==='zh'?'重试':'Retry'}</button>
+  </div>
   <form data-community-register class="community-register" method="post" hidden>
     <label>{t.username}
       <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
@@ -47,7 +51,7 @@ const t = communityCopy[lang];
     <PasswordField id="community-register-confirm" name="password_confirmation" label={t.confirmPassword} lang={lang} autocomplete="new-password" />
     <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
     <label>{t.code}<input type="password" name="code" autocomplete="off" maxlength="43" /></label>
-    <button type="submit">{t.register}</button>
+    <button type="submit" disabled>{t.register}</button>
   </form>
   <form data-community-activate class="community-register" method="post" hidden>
     <h2>{t.activateAdmin}</h2>

@@ -129,6 +129,9 @@
 .lab-work #lab-stop{background:#943620;color:white}
 .lab-foot button,.lab-out button{border-color:var(--desk-line);font-size:13px}
 .work-jump{display:none}
+#lab-start:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:8px 0}
+#lab-start small{font:13px/1.5 var(--desk-sans);color:var(--desk-dim)}
+#lab-go-code{min-height:44px;color:var(--desk-bg);background:var(--desk-green);border-radius:8px}
 @media(min-width:821px){
  .workbench .lab-material{position:sticky;top:calc(var(--bar) + 14px);max-height:calc(100dvh - var(--bar) - 32px);overflow-y:auto;scrollbar-width:thin;padding:1px 10px 12px 2px}
  .lab-work #lab-editor .cm-editor,.lab-work #lab-source{min-height:clamp(300px,40vh,540px)}

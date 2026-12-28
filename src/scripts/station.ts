@@ -1,3 +1,5 @@
+import '../styles/energy-worksheet.css';
+import {worksheet as protect} from './energy-worksheet.js';
 import {sites,steps} from '../data/station-cases.js';
 import {worksheet} from '../data/station-fields.js';
 import {checkField,targets} from './station-grade.js';
@@ -11,30 +13,50 @@ const tabs=Array.from(host.querySelectorAll<HTMLAnchorElement>('.st-steps a'));
 type Entries=Record<string,string>;
 type Draft={page:number;entries:Entries;first?:Entries;submitted?:Entries;checked:number[]};
 const fresh=():Draft=>({page:0,entries:{},checked:[]});
-const memory=new Map<string,Draft>();
+const stores=new Map<string,ReturnType<typeof protect>>();
+const stepKey=(id:string)=>'station:step:'+id;
 const key=(id:string)=>'station:1:'+id;
 function unavailable(){
  one('[data-storage]').textContent=t('浏览器未能保存，请离开前导出。','Storage unavailable. Export before leaving.');
 }
 function load(id:string){
- if(memory.has(id))return memory.get(id)!;
+
  try{
    const saved:Draft=JSON.parse(localStorage.getItem(key(id))||'null');
-   if(saved&&saved.entries&&Array.isArray(saved.checked)&&Number.isInteger(saved.page)&&steps[saved.page])return saved;
+   if(saved&&saved.entries&&Array.isArray(saved.checked)&&Number.isInteger(saved.page)&&steps[saved.page]){
+     const page=Number(localStorage.getItem(stepKey(id))??saved.page);
+     if(steps[page])saved.page=page;
+     return saved;
+   }
  }catch{unavailable()}
  return fresh();
 }
 try{picker.value=sites.find(s=>s.id===localStorage.getItem('station:last'))?.id||sites[0].id}catch{unavailable()}
+const requestedSite=new URL(location.href).searchParams.get('site');
+if(sites.some(site=>site.id===requestedSite))picker.value=requestedSite!;
+function rememberSite(){
+ const url=new URL(location.href);
+ url.searchParams.set('site',picker.value);
+ history.replaceState(history.state,'',url);
+}
+document.addEventListener('click',event=>{
+ if(event.target instanceof Element&&event.target.closest('a[data-language-switch]'))rememberSite();
+},true);
 const current=()=>sites.find(s=>s.id===picker.value)!;
 const active=()=>one('[data-site="'+picker.value+'"]');
 const receipt=()=>one('[data-receipt]',active());
 let draft=load(picker.value);
-function save(){
- memory.set(picker.value,draft);
+function rememberStep(){
  try{
-   localStorage.setItem(key(picker.value),JSON.stringify(draft));
+   localStorage.setItem(stepKey(picker.value),String(draft.page));
    localStorage.setItem('station:last',picker.value);
  }catch{unavailable()}
+}
+function save(reset=false){
+ rememberStep();
+ const v=controls(active()).map(el=>reset?'':el.value);
+ const {page,checked,first,submitted}=draft;
+ stores.get(picker.value)!.commit({v,steps:[...checked],page,first,submitted},reset);
 }
 const pages=()=>Array.from(active().querySelectorAll<HTMLElement>('[data-step]'));
 type Control=HTMLInputElement|HTMLSelectElement;
@@ -81,7 +103,7 @@ function show(i:number,focus=true){
 function move(i:number){
  history.replaceState(null,'','#step-'+(i+1));
  show(i);
- save();
+ rememberStep();
 }
 function restore(fromHash=true){
  draft=load(picker.value);
@@ -121,6 +143,7 @@ function filePlan(){
      if(error){move(i);error.focus();return}
    }
    draft.first={...draft.entries};
+   save();
  }
  move(4);
 }
@@ -128,7 +151,7 @@ function finish(){
  if(!draft.submitted&&Object.keys(draft.entries).length===controls(active()).length&&Object.values(draft.entries).every(v=>v.trim()))draft.submitted={...draft.entries};
  for(let i=0;i<6;i++){
    const error=assess(i);
-   if(error){move(i);error.focus();return}
+   if(error){save();move(i);error.focus();return}
  }
  save();progress();
  const result=receipt(),e=draft.entries;
@@ -188,11 +211,13 @@ for(const page of host.querySelectorAll<HTMLElement>('[data-step]')){
    one('[data-mark]',el.parentElement!).textContent='';
    one('[data-note]',page).textContent='';
    receipt().hidden=true;
-   save();progress();
+   rememberStep();progress();
  };
 }
 function changeSite(){
+ rememberSite();
  restore(false);
+ stores.get(picker.value)?.sync();
  move(draft.page);
 }
 picker.onchange=changeSite;
@@ -210,6 +235,30 @@ one('[data-export]').onclick=()=>{
 };
 one('[data-clear]').onclick=()=>{
  if(!confirm(t('清空本厂的草稿、首次方案和进度？','Clear drafts, the original plan and progress for this site?')))return;
- draft=fresh();save();restore(false);move(0);
+ stores.get(picker.value)!.commit({v:controls(active()).map(()=>''),steps:[],page:0},true);
 };
+for(const site of sites){
+ const root=one('[data-site="'+site.id+'"]');
+ const fields=controls(root);
+ const groups=fields.map(el=>Number(el.closest<HTMLElement>('[data-step]')!.dataset.step));
+ stores.set(site.id,protect({
+  key:key(site.id),fields,groups,unavailable,
+  decode:(source:any)=>{
+   const row=source??fresh();
+   return {v:fields.map(el=>row.entries[el.name]??''),steps:row.checked,page:row.page,first:row.first,submitted:row.submitted,epoch:row.epoch??0};
+  },
+  encode:({v,steps,...other}:any)=>({...other,checked:steps,entries:Object.fromEntries(fields.flatMap((el,i)=>v[i]?[[el.name,v[i]]]:[]))}),
+  render:(record:any,reset:boolean)=>{
+   if(picker.value!==site.id)return;
+   const {v,steps:checked,first,submitted}=record;
+   draft={entries:Object.fromEntries(fields.flatMap((el,i)=>v[i]?[[el.name,v[i]]]:[])),page:reset?0:draft.page,checked:[...checked],first,submitted};
+   if(reset){
+    one('[data-storage]').textContent=t('本厂记录已清空。','Site records cleared.');
+    fields.forEach(el=>{el.removeAttribute('aria-invalid');one('[data-mark]',el.parentElement!).textContent=''});
+    root.querySelectorAll('[data-note]').forEach(el=>el.textContent='');
+    move(0);
+   }else show(draft.page,false);
+  }
+ }));
+}
 restore();

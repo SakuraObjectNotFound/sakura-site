@@ -73,6 +73,13 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
     <div class="s-actions"><button type="submit">{t('逐点推演','Run dispatch')}</button>
     <button id="export" class="s-alt" type="button" disabled>{t('导出逐点台账','Export interval ledger')} ↓</button></div>
    </form>
+   <div id="unit-review" class="s-plan" hidden>
+    <p id="unit-message" role="status"></p>
+    <div class="s-actions">
+     <button type="button" id="replay-unit">{t('按工单样机重算','Run worksheet unit')}</button>
+     <button type="button" class="s-alt" id="keep-unit">{t('保留本次对照','Keep for comparison')}</button>
+    </div>
+   </div>
    <p role="status" data-status="run">{t('须先通过月表校验。','Validate a complete month first.')}</p>
    <div id="results" hidden>
     <div class="s-totals" id="metrics"></div>
@@ -136,7 +143,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
   </section>
   <dialog id="leave-month" aria-labelledby="leave-heading">
    <h2 id="leave-heading">{t('离开月度工作台？','Leave this workbench?')}</h2>
-   <p>{t('文件只留在本页。离开后需要重新导入和计算。','Files stay on this page. Leaving requires importing and running again.')}</p>
+   <p id="leave-reason">{t('文件只留在本页。离开后需要重新导入和计算。','Files stay on this page. Leaving requires importing and running again.')}</p>
    <div class="s-actions">
     <button type="button" id="stay">{t('取消','Cancel')}</button>
     <button type="button" class="s-alt" id="save-first">{t('先下载','Download first')}</button>

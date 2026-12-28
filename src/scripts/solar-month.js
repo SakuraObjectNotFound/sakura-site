@@ -73,12 +73,13 @@ export function reconcile(model,meter,zh=false){
  return {imported,exported,purchase,credit,peak,at,demand,bill,errors,
    net:errors.length?null:base.total.bill-bill-actual.total.spend};
 }
-export function ledgerCSV(model,meter){
+export function ledgerCSV(model,meter,unit){
+ const metadata=['A','B','C','custom'].includes(unit)?[unit,model.contract.power,model.contract.capacity]:[];
  const head='time,load_kw,pv_kw,buy,sell,online,charge_kwh,discharge_kwh,end_dc_kwh,end_soc_pct,import_kwh,export_kwh,purchase_yuan,credit_yuan,base_import_kwh,base_export_kwh,up_import_kwh,up_export_kwh';
  const detail=model.actual.series.map((r,i)=>{
    const b=model.base.series[i],u=model.up.series[i],m=meter?.[i];
    return [r.time,r.load*4,r.pv*4,r.buy,r.sell,+r.active,r.input,r.output,r.dc,r.soc,r.imported,r.exported,r.purchase,r.credit,
-     b.imported,b.exported,u.imported,u.exported,...(m?[m.imported,m.exported,m.imported-r.imported,m.exported-r.exported]:[])].map(x=>typeof x==='number'?Number(x.toFixed(9)):x).join(',');
+     b.imported,b.exported,u.imported,u.exported,...(m?[m.imported,m.exported,m.imported-r.imported,m.exported-r.exported]:[]),...metadata].map(x=>typeof x==='number'?Number(x.toFixed(9)):x).join(',');
  });
- return [head+(meter?',meter_import_kwh,meter_export_kwh,delta_in_kwh,delta_out_kwh':''),...detail].join('\r\n')+'\r\n';
+ return [head+(meter?',meter_import_kwh,meter_export_kwh,delta_in_kwh,delta_out_kwh':'')+(metadata.length?',unit,power_kw,capacity_kwh':''),...detail].join('\r\n')+'\r\n';
 }

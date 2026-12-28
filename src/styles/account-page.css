@@ -371,6 +371,9 @@
 .shelf-summary button{min-height:36px;padding:5px 0;border:0}
 .account-shelf ul{padding:0;margin:0;list-style:none}
 .account-shelf li{margin:0;border-bottom:1px solid var(--desk-line)}
+.shelf-draft-actions{display:flex;flex-wrap:wrap;gap:12px;margin:-8px 0 6px}
+.account-shelf .shelf-draft-actions button{padding:0 5px;border:0;background:none;color:var(--desk-green);min-height:40px;text-decoration:underline}
+.account-shelf .shelf-draft-actions button[data-draft-action=delete]{color:var(--desk-red)}
 .account-shelf li a{display:flex;align-items:center;justify-content:space-between;gap:3px 15px;font:600 15px/1.55 var(--desk-sans);padding:12px 3px;text-decoration:none;color:var(--desk-ink);overflow-wrap:anywhere}
 .account-shelf li small{flex:none;font:13px/1.5 var(--desk-sans);color:var(--desk-dim)}
 .account-shelf [data-shelf-more]{margin-top:12px}

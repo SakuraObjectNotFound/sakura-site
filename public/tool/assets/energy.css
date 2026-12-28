@@ -44,6 +44,8 @@
 }
 
 .energy-tools .right{scroll-margin-top:98px}
+.energy-tools [data-engine]{scroll-margin-top:86px}
+.energy-tools [data-engine] :is(input,textarea,select){scroll-margin-block:88px}
 .energy-tools [data-breakdown] .changed{background:color-mix(in srgb,var(--desk-green) 10%,var(--desk-bg));padding:5px 9px;border-inline-start:3px solid var(--desk-green);margin:5px 0}
 .energy-tools [data-breakdown] div{overflow-wrap:anywhere}
 

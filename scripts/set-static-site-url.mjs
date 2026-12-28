@@ -1,7 +1,11 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const site = process.env.PUBLIC_SITE_URL || 'https://objectnotfound.top';
+// Workers serves the nearest 404.html for an unmatched path.
+if ((await readdir('dist/zh')).includes('404') && (await readdir('dist/zh/404')).includes('index.html')) {
+  await rename('dist/zh/404/index.html','dist/zh/404.html');
+}
 if (site) {
   const parsed = new URL(site);
   if (parsed.protocol !== 'https:' || parsed.pathname !== '/' || parsed.search || parsed.hash) {

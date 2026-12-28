@@ -196,7 +196,9 @@ a.desk-primary:hover,.front .desk-primary:hover {background:#a53820;color:white}
 .minute-row .online{background:#285f90;color:white}
 .quiz-actions button:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--desk-blue);color:var(--desk-blue)}
 .quick-quiz output:not(:empty){display:block;color:var(--desk-green);margin-bottom:10px;font-size:14px}
-.quick-quiz>a{font-size:14px;color:var(--desk-blue)}
+.streak-links{display:grid;gap:4px}
+.streak-links a{display:flex;align-items:center;min-height:36px;font-size:14px;color:var(--desk-blue)}
+#recent-posts{scroll-margin-top:calc(var(--bar) + 12px)}
 @media(max-width:950px){.start-routes a{gap:9px}.start-routes img{width:43px;height:43px}.start-routes span{font-size:15px}.start-routes svg{display:none}}
 @media(max-width:760px){.front .hero{grid-template-columns:1fr}.front .hero picture{grid-row:1;grid-column:1;height:clamp(132px,43vw,265px)}.front .feature-text{grid-column:1;grid-row:2;padding:16px 19px 19px}.front .hero h1,:lang(en) .front .hero h1{font-size:clamp(21px,5.8vw,30px);margin:9px 0 14px}.front .hero p{display:none}.front .hero-actions{margin:0}.start-routes{padding-block:13px}.start-routes a{flex-direction:column;gap:4px;padding:0!important}.start-routes a+a:before,.start-routes small{display:none}.start-routes span{font-size:14px}.start-routes img{width:39px;height:39px}.home-grid{margin-top:21px}}
 @media(max-width:365px){.front .feature-text{padding:13px}.front .hero-actions{gap:8px}.start-routes span{font-size:13px}.front .hero h1{font-size:20px}}

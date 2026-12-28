@@ -33,6 +33,7 @@ const t=(cn:string,en:string)=>zh?cn:en;
    const last=localStorage.getItem('station:last');
    const site=sites.find(s=>s.id===last);
    const draft=site&&JSON.parse(localStorage.getItem('station:1:'+last)||'null');
+   if(draft)draft.page=Number(localStorage.getItem('station:step:'+last)??draft.page);
    if(!draft||!steps[draft.page]||!Object.keys(draft.entries).length){
     label.textContent=original[0];hint.textContent=original[1];link.hash='';return;
    }

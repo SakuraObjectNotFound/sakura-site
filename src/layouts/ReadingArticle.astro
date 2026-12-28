@@ -61,6 +61,7 @@ const contentType = publicDomain
       <a href={readingPath}>{isZh ? '阅读室' : 'Reading Room'}</a>
       <span aria-hidden="true">/</span>
       <a href={shelf}>{categoryNames[category]}</a>
+      <button type="button" data-reading-return hidden>← {isZh ? '返回搜索结果' : 'Back to search results'}</button>
     </nav>
     {cover !== -1 && <div class={'book-print print-' + (cover + 3)} aria-hidden="true"></div>}
     <header class="reading-article-header">
@@ -115,6 +116,29 @@ const contentType = publicDomain
     </ArticleThreads>
   </div>
 </ReadingLayout>
+<script>
+  const back = document.querySelector<HTMLButtonElement>('[data-reading-return]')!;
+  const nav = (window as Window & {navigation?: {
+    entries(): {key:string}[]; traverseTo(key:string): unknown;
+  }}).navigation;
+  try {
+    const pending = sessionStorage.getItem('reading:from-results');
+    sessionStorage.removeItem('reading:from-results');
+    const from = pending ? JSON.parse(pending) : history.state?.readingFrom;
+    if (history.length > 1 && from?.path === location.pathname &&
+        (!pending || Date.now() - from.time < 60000) &&
+        (!from.key || nav?.entries().some(e => e.key === from.key))) {
+      history.replaceState({...history.state, readingFrom:from}, '');
+      back.hidden = false;
+      back.onclick = () => {
+        if (from.key && nav) nav.traverseTo(from.key);
+        else history.back();
+      };
+    }
+  } catch { /* Keep the full catalogue and shelf links available. */ }
+</script>
 <style>
+  [data-reading-return] { color:inherit; font:inherit; padding:0; background:none; border:0; cursor:pointer; }
+  [data-reading-return]:hover { text-decoration:underline; }
   .reading-content :global([id^="case-"]) { display: block; scroll-margin-top: 6rem; }
 </style>

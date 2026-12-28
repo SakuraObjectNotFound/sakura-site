@@ -1,4 +1,4 @@
-type Article = { record?: boolean; href: string; title: string; description: string; tags: string[]; date: string; label: string };
+type Article = { alternate?: string; record?: boolean; href: string; title: string; description: string; tags: string[]; date: string; label: string };
 document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(directory => {
   const search = directory.querySelector<HTMLInputElement>('[data-article-search]')!;
   const topics = [...directory.querySelectorAll<HTMLButtonElement>('[data-article-topic]')];
@@ -88,7 +88,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         const results = all.filter(a =>
           (kind.value === 'all' || (kind.value === 'experiment') === Boolean(a.record)) &&
           (!topic || a.tags.includes(topic)) &&
-          words.every(word => [a.title, a.description, ...a.tags].join(' ').toLowerCase().includes(word)));
+          words.every(word => [a.title, a.description, ...a.tags, a.alternate].join(' ').toLowerCase().includes(word)));
         matching = results.length;
         const visible = results.slice(0, limit);
         shown = visible.length;
@@ -124,6 +124,14 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     revision++;
     limit = pageSize;
     searchTimer = window.setTimeout(update, 120);
+  });
+  directory.querySelector('[data-article-reset]')?.addEventListener('click', () => {
+    window.clearTimeout(searchTimer);
+    topic = search.value = '';
+    kind.value = 'tutorial';
+    limit = pageSize;
+    void update();
+    search.focus();
   });
   next.addEventListener('click', () => { limit += pageSize; void update(); });
   void update();

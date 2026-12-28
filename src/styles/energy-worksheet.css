@@ -1,0 +1,4 @@
+.worksheet-review{max-width:min(94vw,28rem);padding:1.25rem;border:1px solid var(--desk-line,#c4cdd3);border-radius:12px;background:var(--desk-bg,Canvas);color:inherit;overflow-wrap:anywhere}
+.worksheet-review::backdrop{background:#10232366}
+.worksheet-review button{min-height:44px;margin:6px 10px 0 0;padding:6px 12px;color:inherit;background:transparent;border-radius:8px;border:1px solid currentColor}
+.worksheet-review button:last-child{background:#126758;color:white;border-color:#126758}

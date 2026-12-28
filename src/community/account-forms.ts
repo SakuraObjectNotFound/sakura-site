@@ -8,6 +8,12 @@ export function startAccountForms(root: HTMLElement) {
   const guest = find('guest');
   const login = find<HTMLFormElement>('login');
   const register = find<HTMLFormElement>('register');
+  const registrationCheck = find('registration-check');
+  const checkStatus = registrationCheck.querySelector('p')!;
+  const retryConfig = find<HTMLButtonElement>('retry-config');
+  const submitRegistration = register.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  let checking = 0;
+  let ready = false;
   const activation = find<HTMLFormElement>('activate');
   const profile = find('account');
   const feedback = find('auth-feedback');
@@ -61,7 +67,11 @@ export function startAccountForms(root: HTMLElement) {
   let configuration: Promise<void> | undefined;
   function loadConfiguration() {
     configuration ??= api<{ emailRequired: boolean }>('config')
-      .then(config => setEmailRequired(config.emailRequired))
+      .then(config => {
+        if (typeof config?.emailRequired !== 'boolean') throw new Error('Registration configuration unavailable');
+        setEmailRequired(config.emailRequired);
+        ready = true;
+      })
       .catch(error => { configuration = undefined; throw error; });
     return configuration;
   }
@@ -230,17 +240,39 @@ export function startAccountForms(root: HTMLElement) {
     if (passwordStatus) passwordStatus.textContent = '';
   });
 
+  async function prepareRegistration(version: number) {
+    const fromRetry = document.activeElement === retryConfig;
+    registrationCheck.hidden = false;
+    checkStatus.textContent = lang==='zh' ? '正在确认注册方式…' : 'Checking registration requirements…';
+    retryConfig.hidden = true;
+    try {
+      await loadConfiguration();
+      if (version !== checking) return;
+      registrationCheck.hidden = true;
+      submitRegistration.disabled = false;
+      register.hidden = false;
+      if (fromRetry || document.activeElement === find('register-tab')) {
+        register.querySelector<HTMLInputElement>('input[name=username]')?.focus({preventScroll:true});
+      }
+    } catch {
+      if (version !== checking) return;
+      checkStatus.textContent = lang==='zh' ? '无法确认注册方式，请重试。' : 'Could not check the registration requirements. Please retry.';
+      retryConfig.hidden = false;
+    }
+  }
+  retryConfig.addEventListener('click', () => void prepareRegistration(++checking));
   function select(mode: 'login' | 'register' | 'activate') {
+    checking++;
+    registrationCheck.hidden = true;
     login.hidden = mode !== 'login';
-    register.hidden = mode !== 'register';
+    register.hidden = mode !== 'register' || !ready;
+    if (ready && !submitRegistration.dataset.sending) submitRegistration.disabled = false;
     activation.hidden = mode !== 'activate';
     find('login-tab').setAttribute('aria-pressed', String(mode === 'login'));
     find('register-tab').setAttribute('aria-pressed', String(mode === 'register'));
     feedback.textContent = '';
     passwordFields.forEach(({ input, reveal }) => { if (input.form?.hidden) reveal(false); });
-    if (mode === 'register') void loadConfiguration().catch(error => {
-      if (!register.hidden) feedback.textContent = errorText(error, text);
-    });
+    if (mode === 'register' && !ready) void prepareRegistration(checking);
     if (mode !== 'activate') activation.reset();
   }
 
@@ -300,11 +332,13 @@ export function startAccountForms(root: HTMLElement) {
     }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (path === 'register' && (!ready || register.hidden || submitRegistration.disabled)) return;
       if (!checkMatch()) {
         confirmation?.reportValidity();
         return;
       }
       const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      button.dataset.sending = 'true';
       button.disabled = true;
       feedback.textContent = '';
       try {
@@ -328,6 +362,7 @@ export function startAccountForms(root: HTMLElement) {
       } catch (error) {
         feedback.textContent = errorText(error, text);
       } finally {
+        delete button.dataset.sending;
         button.disabled = false;
       }
     });

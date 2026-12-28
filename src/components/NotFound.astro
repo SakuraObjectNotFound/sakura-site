@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang: 'en' | 'zh' }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const root=zh?'/zh/':'/';
+const title=zh?'找不到这个页面':'Page not found';
+const description=zh?'链接可能已失效。试着搜索标题、作者或主题。':'This link may be out of date. Try a title, author or topic.';
+---
+<BaseLayout {title} {description} {lang}>
+  <section class="shell not-found" data-missing-page>
+    <p class="eyebrow">404</p>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <div class="recovery">
+      <a class="button primary" href={root+'#library-search'}>{zh?'搜索全站':'Search the site'}</a>
+      <a href={root}>{zh?'首页':'Home'}</a>
+      <button type="button" hidden data-go-back>{zh?'返回上一页':'Go back'}</button>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+ const back=document.querySelector<HTMLButtonElement>('[data-go-back]')!;
+ if(history.length>1 && document.referrer && new URL(document.referrer).origin===location.origin){
+   back.hidden=false;
+   back.onclick=()=>history.back();
+ }
+</script>
+<style>
+ .recovery{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+ .recovery button{cursor:pointer;font:inherit;color:var(--desk-green);background:none;border:0;padding:8px 0}
+</style>

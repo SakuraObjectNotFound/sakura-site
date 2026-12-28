@@ -2,6 +2,8 @@ import { practiceHint } from '../data/practice-hints';
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { rememberLanguage } from './practice-language';
+import { rememberStep } from '../scripts/learning-resume';
+import { downloadDraft, removeDraft, setDraftPath } from './code-drafts';
 import { port } from './ports';
 import { codePaths, codeSteps, codeStepKey } from '../data/code-paths';
 import { aiProgressKey, exercises, failedCheck, passedExercises } from './exercises';
@@ -23,6 +25,7 @@ export function mountLab() {
     return {button,section};
   });
   jump.hidden = false;
+  get('go-code').onclick=()=>jump.querySelector<HTMLButtonElement>('[data-jump=code]')!.click();
   function updateJump() {
     if (!jump.offsetHeight) return;
     const top = jump.getBoundingClientRect().bottom + 28;
@@ -122,6 +125,9 @@ export function mountLab() {
 
   function updateDraft(text:string, restored=false) {
     const pending=text!==(committed??starter);
+    get('start').hidden=!course;
+    get('version').textContent=pending?t('当前为临时修改，可在下方放弃','Temporary edits · Discard below'):
+      committed!==null?t('已载入本机稿，可在下方重置','Local draft · Reset below'):t('初始代码','Starter code');
     conflict.hidden=!diverged(committed,latest,text);
     if(!conflict.hidden){
       get('latest').textContent=latest??t('本机草稿已删除','The local draft was deleted.');
@@ -351,6 +357,7 @@ export function mountLab() {
         finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + report);
         state.dataset.status = 'pass';
         const upcoming = remaining();
+        if(course||!challenge)rememberStep(course?.id??'practice',upcoming?.id,track);
         if (course) {
           rememberLanguage(language());
           next.hidden = false;
@@ -603,17 +610,14 @@ export function mountLab() {
           return;
         }
         if(action==='reset'){
-          localStorage.removeItem(key);
-          try{
-            const last=JSON.parse(localStorage.getItem('desk-last-draft')||'null');
-            if(!solo&&last?.id===task.value&&last.mode===mode.value)localStorage.removeItem('desk-last-draft');
-          }catch{ /* Last-used shortcut is optional. */ }
+          removeDraft(key);
           drafts.put(key,null);
           inputs.delete(key);
           open(true);
           return;
         }
         localStorage.setItem(key,source);
+        setDraftPath(key,course?.id);
         committed=latest=source;
         if(!solo)try{
           localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000}));
@@ -630,13 +634,7 @@ export function mountLab() {
   saveNext.onclick=()=>persist('next');
   get('reset').onclick=()=>persist('reset');
   get('overwrite').onclick=()=>persist('overwrite');
-  get('download').onclick=()=>{
-    const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob([read()],{type:'text/plain;charset=utf-8'}));
-    link.download=task.value+(solo?'-solo':'')+'-copy.'+language();
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-  };
+  get('download').onclick=()=>downloadDraft(read(),task.value,language(),solo);
   discard.onclick=get('accept').onclick=()=>{
     if(!confirm(t('放弃当前修改，恢复本机版或初始代码？','Discard these edits and use the latest draft or starter?')))return;
     drafts.put(key,null);
@@ -648,7 +646,7 @@ export function mountLab() {
   }
   task.onchange = select;
   mode.onchange = () => {
-    if (challenges.some(item=>item.id===task.value)) rememberLanguage(language());
+    rememberLanguage(language());
     select();
   };
   function remaining() {
@@ -664,6 +662,7 @@ export function mountLab() {
   }
   function advance() {
     const upcoming = remaining();
+    if(course||!challenge)rememberStep(course?.id??'practice',upcoming?.id,track);
     if (!upcoming) {
       if (course) location.assign(get<HTMLAnchorElement>('course').href);
       else if (!challenge) location.assign(get<HTMLAnchorElement>('all').href);

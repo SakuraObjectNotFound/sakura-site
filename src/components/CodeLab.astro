@@ -57,6 +57,10 @@ const title = t('代码实训','Code playground');
             <strong id="lab-solo" hidden>{t('独立练习 · 仅提示','Independent practice · Hints only')}</strong>
             <span id="lab-meta" hidden></span>
             <h2 id="lab-goal">{first.goal}</h2>
+            <div id="lab-start" hidden>
+              <button type="button" id="lab-go-code">{t('去运行区','Go to Run')}</button>
+              <small id="lab-version"></small>
+            </div>
             <p id="lab-prompt">{first.prompt}</p>
             <div id="lab-lesson" hidden>
               <p id="lab-coach"></p>

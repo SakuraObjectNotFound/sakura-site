@@ -88,7 +88,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
   <EnergyLaunch {zh}/>
   <div class="home-grid">
    <div>
-    <section class="feed">
+    <section class="feed" id="recent-posts">
      <div class="section-row"><h2>{t('近期更新','Recent posts')}</h2>
       <div class="feed-tabs">{[t('全部','All'),t('技术','Tech'),'AI',t('储能','Energy')].map((label,i)=><button type="button" data-feed={['all','tech','ai','energy'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
      </div>
@@ -126,7 +126,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
      <div class="minute-row">{[1,1,0,1,1,1].map(n=><b class:list={[{online:n}]}>{n}</b>)}</div>
      <div class="quiz-actions" hidden>{[2,3,5].map(n=><button type="button" data-streak={n} aria-pressed="false">{n}{t(' 分钟',' min')}</button>)}</div>
      <output aria-live="polite"></output>
-     <a href={root+'ai/lab/code/#uptime/py'}>{t('打开完整题目','Open the problem')} →</a>
+     <div class="streak-links"><a href={root+'ai/lab/code/#uptime/py'}>{t('用 Python 打开题目','Open in Python')} →</a></div>
     </section>
     <section class="home-box">
      <div class="section-row"><h2 data-quick-title>{t('快速开始','Quick start')}</h2></div>
@@ -150,15 +150,54 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
 </BaseLayout>
 <script>
  import "../scripts/recent-work";
+ import { draftHref } from '../lab/code-drafts';
  const zh=document.documentElement.lang.startsWith('zh');
+ if(location.hash==='#library-search')document.getElementById('library-search')?.focus({preventScroll:true});
  const quiz=document.querySelector<HTMLElement>('.quick-quiz')!;
  quiz.querySelector<HTMLElement>('.quiz-actions')!.hidden=false;
  const choices=quiz.querySelectorAll<HTMLButtonElement>('button');
- choices.forEach(button=>button.onclick=()=>{
+ function answer(button:HTMLButtonElement){
    choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    quiz.querySelector('output')!.textContent=button.dataset.streak==='3'?
     (zh?'答对了。最后 3 分钟一直在线。':'Correct. The last three minutes form the longest streak.'):
     (zh?'0 会打断连续计数，再试一次。':'A zero ends a streak. Try again.');
+ }
+ choices.forEach(button=>button.onclick=()=>{
+   history.replaceState({...history.state,streak:button.dataset.streak},'');
+   answer(button);
+ });
+ const links=quiz.querySelector<HTMLElement>('.streak-links')!;
+ const fallback=links.querySelector('a')!;
+ function listDrafts(){
+   const modes={py:'Python',java:'Java',js:'JavaScript',ts:'TypeScript'};
+   const found:HTMLAnchorElement[]=[];
+   const solo=new URLSearchParams(location.search).get('study')==='solo';
+   try{
+     for(const [mode,name] of Object.entries(modes)){
+       if(localStorage.getItem('sakura:code:v1:uptime:'+mode+(solo?':solo':''))===null)continue;
+       const link=document.createElement('a');
+       link.href=draftHref(zh?'/zh/':'/','uptime',mode,solo);
+       link.textContent=(zh?'继续 '+name+' 草稿':'Resume '+name+' draft')+' →';
+       if(mode==='py')found.push(link);else found.unshift(link);
+     }
+   }catch{ /* The original task link works without browser storage. */ }
+   if(!found.some(a=>a.hash==='#uptime/py'))found.push(fallback);
+   links.replaceChildren(...found);
+ }
+ function restoreQuiz(){
+   const selected=[...choices].find(b=>b.dataset.streak===history.state?.streak);
+   if(selected)answer(selected);
+   else{
+     choices.forEach(b=>b.setAttribute('aria-pressed','false'));
+     quiz.querySelector('output')!.textContent='';
+   }
+   listDrafts();
+ }
+ restoreQuiz();
+ window.addEventListener('pageshow',restoreQuiz);
+ window.addEventListener('popstate',restoreQuiz);
+ window.addEventListener('storage',event=>{
+   if(!event.key||event.key.includes(':uptime:'))listDrafts();
  });
  if ('IntersectionObserver' in window) {
    const observer=new IntersectionObserver(entries=>{
@@ -170,6 +209,16 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    document.querySelectorAll('.desk-art').forEach(el=>observer.observe(el));
  } else document.querySelectorAll('.desk-art').forEach(el=>el.classList.add('near'));
  const tabs=document.querySelectorAll<HTMLButtonElement>('[data-feed]');
+ const feed=document.querySelector<HTMLElement>('#recent-posts')!;
+ document.addEventListener('click',event=>{
+   const switcher=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
+   if(!switcher||event.defaultPrevented)return;
+   const area=feed.getBoundingClientRect();
+   const bar=document.querySelector('.site-header')!.getBoundingClientRect().bottom;
+   const browsing=area.top<innerHeight*.62 && area.bottom>bar+60 && window.scrollY>0;
+   if(browsing)switcher.hash=feed.id;
+   else if(switcher.hash==='#'+feed.id)switcher.hash='';
+ });
  const more=document.querySelector<HTMLAnchorElement>('[data-more-feed]')!;
  function showFeed(tab:HTMLButtonElement){
    tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));

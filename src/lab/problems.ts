@@ -246,12 +246,16 @@ for (const key of Object.keys(topics) as (keyof typeof topics)[]) {
   for (const name of topics[key]) topicKeys.set(name.toLowerCase(), key);
 }
 const sliding = new Set(['best-hour','unique-run','nearpairs','variety','atmost','light','cover','bounded']);
+const windowTerms = ['滑动窗口','滑窗','sliding window','sliding windows'];
+export function problemKeywords(p:Challenge) {
+  return [...topics[p.topic],...topics[p.secondary],...(sliding.has(p.query || p.id) ? windowTerms : [])];
+}
 function keywordMatch(p:Challenge, term:string) {
   if (!term) return true;
   if (/^\d{1,3}$/.test(term)) return Number(p.title.slice(0,3)) === Number(term);
   const topic=topicKeys.get(term);
   if (topic) return p.topic===topic || p.secondary===topic;
-  if (['滑动窗口','滑窗','sliding window','sliding windows'].includes(term)) return sliding.has(p.query || p.id);
+  if (windowTerms.includes(term)) return sliding.has(p.query || p.id);
   return [p.title,...p.name,p.domain,...topics[p.topic],...topics[p.secondary],p.text,p.id].join(' ').toLowerCase().includes(term);
 }
 export function matchesProblem(p:Challenge, filters:URLSearchParams) {

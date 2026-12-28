@@ -84,7 +84,7 @@ const ogImage = new URL(image ?? (card ? `/share/${card}-${lang}.jpg` : '/og-def
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
-    <Header sectionHref={Astro.props.sectionHref} alternatePath={hasLanguagePair ? undefined : "/zh/"} />
+    <Header sectionHref={Astro.props.sectionHref} alternatePath={hasLanguagePair ? undefined : lang==='zh' ? '/' : '/zh/'} />
     <main id="main">
       <slot />
     </main>

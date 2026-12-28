@@ -1,3 +1,4 @@
+{ /^\/(?:zh\/)?(?:(?:reading|blog|ai\/lab\/algorithms|tool)\/.*)?$/.test(Astro.url.pathname) && <meta name="referrer" content="strict-origin" />}
 <script is:inline>
   (() => {
     document.documentElement.classList.add('js');
@@ -10,11 +11,17 @@
     } catch {}
     // A reader can activate a link before the practice module has downloaded.
     const keepStudy = event => {
-      if (new URLSearchParams(location.search).get('study') !== 'solo') return;
       const link = event.target instanceof Element && event.target.closest('a[href]');
-      if (!link) return;
+      if (!link || link.id === 'bank-exit') return;
+      const params = new URLSearchParams(location.search);
       const target = new URL(link.href);
-      if (target.origin === location.origin && /^\/(?:zh\/)?(?:learn|ai\/lab\/code)\/$/.test(target.pathname)) {
+      if (link.id === 'lab-bank' && !target.searchParams.has('lang')) {
+        const mode = location.hash.split('/')[1] || 'js';
+        if (['js','ts','py','java'].includes(mode)) target.searchParams.set('lang', mode);
+        link.href = target.href;
+      }
+      if (params.get('study') !== 'solo') return;
+      if (target.origin === location.origin && /^\/(?:zh\/)?(?:learn|ai\/lab\/(?:code|algorithms))\/$/.test(target.pathname)) {
         target.searchParams.set('study', 'solo');
         link.href = target.href;
       }
@@ -25,7 +32,7 @@
       const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
       if (!link) return;
       const target = new URL(link.href);
-      if (!['/404', '/404/', '/404.html'].includes(location.pathname)) {
+      if (!document.querySelector('[data-missing-page]')) {
         target.search = location.search;
         target.hash = location.hash;
       }

@@ -23,6 +23,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
       <nav class="lab-tabs"><a href={base+'code/#cosine/py'} data-ex="cosine">{t('代码实训','Code lab')} →</a></nav>
     </div>
     <p class="bank-note">{t(tasks.length+' 道练习，覆盖 '+groups.size+' 种题型。四种语言共用本机进度。',tasks.length+' problems, '+groups.size+' topics. Progress is shared across four languages on this device.')}</p>
+    <p id="bank-solo" hidden><strong>{t('独立练习','Independent practice')}</strong> · {t('进度与草稿分开保存，隐藏参考解。','Separate progress and drafts. Solutions are hidden.')} <a id="bank-exit" href={base+'algorithms/'}>{t('退出独立练习','Exit independent practice')}</a></p>
     <div class="bank-grid">
     <section>
     <div class="bank-switch">
@@ -93,7 +94,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
      <p>{t('使用公开样例核对输出，不含隐藏测试。','Output is checked against public examples. No hidden tests.')}</p>
     <div class="bank-actions">
       <span id="bank-storage" role="status">{t('任一语言通过，题库就算完成。起步路线按语言分别记录。进度存在本浏览器。','Passing in any language counts here. Starter paths track languages separately. Progress stays in this browser.')}</span>
-      <button id="bank-clear">{t('清除进度','Clear progress')}</button>
+      <button id="bank-clear" disabled>{t('清除进度','Clear progress')}</button>
     </div>
 
     </aside>
@@ -101,6 +102,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   </div>
 </BaseLayout>
 <script>
+  import { practiceLanguage, rememberLanguage } from '../lab/practice-language';
   import { solved, progressKey, problems, pageSize, matchesProblem } from '../lab/problems';
   const bank = document.querySelector<HTMLElement>('[data-bank]')!;
   const zh = bank.dataset.bank === 'zh';
@@ -113,9 +115,12 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   const pagePicker = bank.querySelector<HTMLSelectElement>('#bank-page')!;
   const tasks = problems(zh);
   const params = new URLSearchParams(location.search);
+  const solo = params.get('study') === 'solo';
+  const savedProgress = progressKey + (solo ? ':solo' : '');
+  node('solo').hidden = !solo;
   const base = (zh ? '/zh' : '') + '/ai/lab/code/';
   let page = Math.max(1, Math.trunc(Number(params.get('page')) || 1));
-  mode.value = params.get('lang') ?? 'py';
+  mode.value = params.get('lang') ?? practiceLanguage('py');
   if (!mode.value) mode.value = 'py';
   topic.value = params.get('topic') ?? '';
   level.value = params.get('level') ?? '';
@@ -124,7 +129,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   find.value = (params.get('q') ?? '').slice(0,64);
 
   function refresh() {
-    const ids = solved();
+    const ids = solved(savedProgress);
     const needle = find.value.trim().toLowerCase();
     const filters = new URLSearchParams();
     if (topic.value) filters.set('topic',topic.value);
@@ -159,11 +164,16 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     pagePicker.value = String(page);
 
     if (page>1) filters.set('page',String(page));
+    if (solo) filters.set('study','solo');
     const url = base + (filters.size ? '?' + filters : '');
-    if (mode.value !== 'py') filters.set('lang', mode.value);
+    if (mode.value !== 'py' || params.has('lang') || practiceLanguage('py')!=='py') filters.set('lang', mode.value);
     const path = location.pathname + (filters.size ? '?' + filters : '');
     if (path !== location.pathname + location.search) history.replaceState(history.state,'',path);
 
+    if (solo) {
+      filters.delete('study');
+      bank.querySelector<HTMLAnchorElement>('#bank-exit')!.href = location.pathname + (filters.size ? '?' + filters : '');
+    }
     const visible=results.slice(start,start+pageSize);
     const nextTask=visible.find(p=>!ids.has(p.id))??visible[0];
     const startLink=bank.querySelector<HTMLAnchorElement>('.bank-start')!;
@@ -173,7 +183,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
       startLink.textContent=tr('开始 ','Try ')+nextTask.title+' →';
     }
     for (const link of bank.querySelectorAll<HTMLAnchorElement>('.lab-tabs [data-ex]')) {
-      link.hash = link.dataset.ex + '/' + mode.value;
+      link.href = base + (solo ? '?study=solo' : '') + '#' + link.dataset.ex + '/' + mode.value;
     }
     list.replaceChildren(...visible.map(p=>{
       const link = row.cloneNode(true) as HTMLAnchorElement;
@@ -211,7 +221,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   node('prev').onclick = () => changePage(page-1);
   node('next').onclick = () => changePage(page+1);
   pagePicker.onchange = () => changePage(Number(pagePicker.value));
-  mode.onchange = refresh;
+  mode.onchange = () => { rememberLanguage(mode.value); refresh(); };
   bank.querySelectorAll<HTMLButtonElement>('[data-track]').forEach(b=>b.onclick=()=>{
     track.value=b.dataset.track!; update();
   });
@@ -226,8 +236,11 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     update();
   };
   node('clear').onclick = () => {
-    if (!confirm(tr('清除本机题库进度？已保存的代码会保留。','Clear local progress? Your saved code will stay.'))) return;
-    try { localStorage.removeItem(progressKey); refresh(); }
+    const message = solo
+      ? tr('只清除独立练习的题库进度？普通进度和草稿会保留。','Clear independent progress only? Regular progress and saved code will stay.')
+      : tr('只清除普通题库进度？独立练习进度和草稿会保留。','Clear regular progress only? Independent progress and saved code will stay.');
+    if (!confirm(message)) return;
+    try { localStorage.removeItem(savedProgress); refresh(); }
     catch { node('storage').textContent = tr('浏览器无法清除记录。','Browser storage is unavailable.'); }
   };
   window.addEventListener('pageshow',refresh);
@@ -241,6 +254,9 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
 .bank .lab-title h1{font:700 32px/1.4 var(--font-sans)}
 .bank .lab-tabs{border:0;white-space:nowrap}
 .bank .lab-tabs a{font:600 14px var(--font-sans);text-decoration:none;color:var(--accent);padding:10px}
+#bank-solo{margin:6px 0 18px;font-size:14px}
+#bank-solo strong{color:var(--accent)}
+#bank-exit{display:inline-block;white-space:nowrap}
 .bank-note{color:var(--muted);font-size:14px;margin:7px 0 26px}
 .bank-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,25%,304px);gap:clamp(22px,2.7vw,44px)}
 .bank-grid>*{min-width:0}

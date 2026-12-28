@@ -81,8 +81,9 @@ for (const file of readdirSync(root, {recursive:true})) {
       check(Date.parse(schema.dateModified) >= Date.parse(schema.datePublished), path, 'inconsistent publication dates');
     }
   }
-  if (path === '/404.html') {
+  if (path === '/404.html' || path === '/zh/404.html') {
     check(robots.includes('noindex'), path, '404 must be noindex');
+    check(html.includes('lang="'+(path.startsWith('/zh/')?'zh-CN':'en')+'"'),path,'404 language');
     continue;
   }
   check(canonical === url, path, 'unexpected canonical');

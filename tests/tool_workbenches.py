@@ -72,13 +72,17 @@ class ToolWorkbenches(unittest.TestCase):
             expect(p.locator('[data-status=meter]')).to_contain_text('2525.82')
             expect(p.locator('#days button')).to_have_count(31)
             self.assertFalse(any('aug-' in u for u, _ in seen))
-            for button, n in [('export',2977), ('clean',2977), ('summary-file',16)]:
+            for button, n in [('export',2977), ('clean',2977), ('summary-file',19)]:
                 with p.expect_download() as item:
                     p.click('#' + button)
                 result = item.value.path().read_text('utf-8-sig').splitlines()
                 self.assertEqual(len(result), n)
                 if button == 'export':
                     self.assertIn('meter_import_kwh', result[0])
+                    self.assertTrue(result[0].endswith(',unit,power_kw,capacity_kwh'))
+                    self.assertTrue(all(row.endswith(',C,100,240') for row in result[1:]))
+                if button == 'summary-file':
+                    self.assertEqual(result[1:4], ['unit,,C,C', 'power_kw,,100,100', 'capacity_kwh,,240,240'])
             p.select_option('#unit', 'B')
             expect(p.locator('#export')).to_be_disabled()
             p.click('#contract [type=submit]')

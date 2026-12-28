@@ -1,3 +1,4 @@
+import { practiceLanguage } from '../lab/practice-language';
 import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
 import { articleHref, loadLibrary, topicName, type ArticleRecord, type Chapter } from '../data/reader';
@@ -86,6 +87,14 @@ function icon(name:string) {
 function resource([title,href,kind,_,action]:Extra, symbol=icons[kind]){
   const li=document.createElement('li'),link=document.createElement('a');
   const name=document.createElement('span'),meta=document.createElement('small');
+  if(kind==='problems'){
+    const current = document.querySelector<HTMLSelectElement>('#bank-mode, #lab-mode')?.value;
+    const mode = current || practiceLanguage(href.endsWith('/py') ? 'py' : 'js');
+    href = href.replace(/\/(py|js)$/, '/'+mode);
+  }
+  if(new URLSearchParams(location.search).get('study')==='solo' && /^ai\/lab\/(code|algorithms)\//.test(href)){
+    href = href.replace(/^(ai\/lab\/[^/]+\/)/,'$1?study=solo');
+  }
   link.href=(zh?'/zh/':'/')+href;
   name.textContent=title;
   meta.textContent=action || labels[kind];
@@ -159,10 +168,14 @@ async function update() {
   cancelDelay();
   const query = search.value.trim();
   const seq = ++revision;
-  const url = new URL(location.href);
-  if (query) url.searchParams.set('q', query);
-  else url.searchParams.delete('q');
-  if (home && url.href !== location.href) history.replaceState(history.state, '', url);
+  if (home && (query !== (history.state?.libraryQuery ?? '') || new URLSearchParams(location.search).has('q'))) {
+    const url = new URL(location.href);
+    url.searchParams.delete('q');
+    const state = {...history.state};
+    if (query) state.libraryQuery = query;
+    else delete state.libraryQuery;
+    history.replaceState(state, '', url);
+  }
   results.hidden = !query;
   if (limit===batch) results.scrollTop=0;
   updateAssistant();
@@ -257,6 +270,18 @@ document.querySelector('[data-search-close]')?.addEventListener('click',()=>{
   search.blur();
 });
 results.querySelector('[data-clear-query]')!.addEventListener('click', clear);
+const share = results.querySelector<HTMLButtonElement>('[data-share-query]');
+share?.addEventListener('click', async () => {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set('q', search.value.trim());
+  try {
+    await navigator.clipboard.writeText(url.href);
+    share.textContent = zh ? '已复制' : 'Copied';
+    setTimeout(() => { share.textContent = zh ? '复制搜索链接' : 'Copy search link'; }, 1500);
+  } catch {
+    window.prompt(zh ? '复制含搜索词的链接' : 'Copy link with your search term', url.href);
+  }
+});
 more.addEventListener('click', async () => {
   const before = list.children.length;
   if (before) limit += batch;
@@ -337,7 +362,7 @@ async function restoreSearch(){
     else search.focus();
     return;
   }
-  if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
+  if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? history.state?.libraryQuery ?? '';
   if (location.hash === '#library-search') search.focus();
   void update();
 }

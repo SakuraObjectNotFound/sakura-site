@@ -57,7 +57,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       {articles.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
     </div>
     <button type="button" class="button" data-article-more hidden>{zh ? '显示更多文章' : 'Show more articles'}</button>
-    <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'}</p>
+    <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'} <button type="button" class="article-topic" data-article-reset>{zh ? '清除筛选' : 'Clear filters'}</button></p>
     <p><a href={prefix + '/forum/?board=technology'}>{zh ? '到技术板块讨论' : 'Discuss in the technology forum'} →</a></p>
     <LabLinks {lang} {posts} />
   </section>

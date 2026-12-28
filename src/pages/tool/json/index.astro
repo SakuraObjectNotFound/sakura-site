@@ -14,6 +14,17 @@ const zh = Astro.url.pathname.startsWith('/zh/');
       <label class="button file-button">{zh ? "读取本地文件" : "Open local file"}<input id="json-file" type="file" accept=".json,application/json"></label>
       <label class="indent-control" for="indent-size">{zh ? "缩进" : "Indent"}<select id="indent-size"><option value="2">{zh ? "2 空格" : "2 spaces"}</option><option value="4">{zh ? "4 空格" : "4 spaces"}</option></select></label>
     </div>
+    <dialog id="json-leave" aria-labelledby="json-leave-title">
+      <h2 id="json-leave-title">{zh ? "先保留这份 JSON？" : "Keep a copy of this JSON?"}</h2>
+      <p>{zh ? "离开或替换后，这页的输入和结果会清空。请先下载需要的内容。" : "Leaving or replacing this input clears the text and output. Download any copies you want to keep."}</p>
+      <div class="tool-toolbar">
+        <button type="button" class="button" data-json-cancel autofocus>{zh ? "取消" : "Cancel"}</button>
+        <button type="button" class="button" data-json-download="input">{zh ? "下载原文" : "Download input"}</button>
+        <button type="button" class="button" data-json-download="output">{zh ? "下载结果" : "Download output"}</button>
+      </div>
+      <p role="status"></p>
+      <button type="button" class="button button-primary" data-json-continue></button>
+    </dialog>
     <div class="editor-grid">
       <section class="editor-panel"><div class="panel-heading"><label for="json-input">{zh ? "输入 JSON" : "JSON input"}</label><button class="text-button" id="clear-json" type="button">{zh ? "清空" : "Clear"}</button></div><textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"name":"Ada","active":true}' aria-describedby="json-input-help"></textarea><p id="json-input-help" class="field-help">{zh ? "粘贴文本，或读取本机的 .json 文件。" : "Paste JSON or open a .json file from this device."}</p></section>
       <section class="editor-panel"><div class="panel-heading"><label for="json-output">{zh ? "结果" : "Output"}</label><button class="text-button" id="copy-json" type="button">{zh ? "复制结果" : "Copy output"}</button></div><textarea id="json-output" readonly spellcheck="false" placeholder={zh ? "格式化结果会显示在这里" : "Formatted JSON will appear here"}></textarea><p id="json-status" class="field-help" role="status" aria-live="polite">{zh ? "等待 JSON 输入。" : "Waiting for JSON input."}</p></section>

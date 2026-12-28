@@ -19,6 +19,8 @@ const next=path?.steps[index+1];
  </details>:<p>{current.task}</p>}
  <div>
    <label hidden><input type="checkbox" data-lesson-done={current.id}/>{path.id==='ai'?t('已读','Read'):t('已学完','Done')}</label>
+   <small data-read-status role="status"></small>
+   <button type="button" data-read-retry hidden>{t('重试保存','Retry save')}</button>
    <a data-complete-next={path.id==='ai'?'ai':undefined} href={root+(next?.href??path.next)}><span>{t('下一步','Next')}</span> · {next?.title??path.nextLabel} →</a>
  </div>
  {path.id==='ai'&&!next&&<p class="branches">{t('还没写过程序？','New to programming?')} <a href={root+'learn/#java'}>{t('Java 起步','Java basics')}</a> · <a href={root+'learn/#coding'}>{t('Python 起步','Python basics')}</a></p>}
@@ -32,40 +34,44 @@ const next=path?.steps[index+1];
  .lesson-link a,.practice-return{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.6 var(--desk-sans);color:var(--desk-green);min-height:36px;text-decoration:none}
  .lesson-link a:hover,.practice-return:hover{text-decoration:underline}
  .lesson-link div{display:flex;gap:5px 16px;justify-content:space-between;flex-wrap:wrap}
+ [data-read-status]:empty{display:none}
+ [data-read-retry]{font:inherit;cursor:pointer;background:transparent;color:var(--desk-green);border:1px solid currentColor;border-radius:8px;min-height:40px}
  label:not([hidden]){display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
  input{accent-color:var(--desk-green);width:18px;height:18px;margin:0}
 </style>
 <script>
+ import {readingMarks,saveReadingMark} from '../scripts/reading-marks';
  const box=document.querySelector<HTMLInputElement>('[data-lesson-done]');
  if(box){
-   const key='sakura:steps:v1';
    const id=box.dataset.lessonDone!;
-   const read=()=>{
-     const data=JSON.parse(localStorage.getItem(key)??'[]');
-     return new Set<string>(Array.isArray(data)?data:[]);
-   };
+   const status=document.querySelector<HTMLElement>('[data-read-status]')!;
+   const retry=document.querySelector<HTMLButtonElement>('[data-read-retry]')!;
    const nextLink=document.querySelector<HTMLAnchorElement>('[data-complete-next]');
    const label=nextLink?.querySelector('span');
    const zh=document.documentElement.lang.startsWith('zh');
-   function action(){
-     if(label) label.textContent=box!.checked||box!.parentElement!.hidden
-       ?(zh?'下一步':'Next'):(zh?'标为已读并继续':'Mark as read and continue');
-   }
    function refresh(){
-     try{box!.checked=read().has(id);box!.parentElement!.hidden=false}
-     catch{box!.parentElement!.hidden=true}
-     action();
+     const {done,warning}=readingMarks(zh);
+     box!.checked=done.has(id);
+     box!.parentElement!.hidden=false;
+     status.textContent=warning;
+     retry.hidden=!warning;
+     if(label)label.textContent=warning?(zh?'仅继续':'Continue without saving'):
+       box!.checked?(zh?'下一步':'Next'):(zh?'标为已读并继续':'Mark as read and continue');
    }
-   box.addEventListener('change',()=>{
-     try{
-       const done=read();
-       if(box.checked)done.add(id);else done.delete(id);
-       localStorage.setItem(key,JSON.stringify([...done]));
-     }catch{box.parentElement!.hidden=true}
-     action();
-   });
-   nextLink?.addEventListener('click',()=>{
-     if(!box.checked&&!box.parentElement!.hidden) box.click();
+   function save(){
+     const ok=saveReadingMark(id,box!.checked);
+     refresh();
+     return ok;
+   }
+   box.addEventListener('change',save);
+   retry.addEventListener('click',save);
+   nextLink?.addEventListener('click',event=>{
+     if(box.checked||!retry.hidden)return;
+     box.checked=true;
+     if(!save()){
+       event.preventDefault();
+       retry.focus();
+     }
    });
    refresh();
    window.addEventListener('storage',refresh);

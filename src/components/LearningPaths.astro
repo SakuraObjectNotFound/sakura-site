@@ -99,6 +99,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
           <div class="step-no"><span>{String(i+1).padStart(2,'0')}</span><Icon name="circle-check-big"/></div>
           <div class="step-main">
            <div class="step-title"><strong>{step.title}</strong>
+             {graded&&<span data-catch-up hidden>{t('可补做','Catch up')}</span>}
              {graded?<span class="passed" hidden>{t('已通过','Passed')}</span>:
                <label hidden><input type="checkbox" />{item.id==='ai'?t('已读','Read'):t('已学完','Done')}</label>}
            </div>

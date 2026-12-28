@@ -21,10 +21,6 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   <div class="crumb"><a href={root+'tool/'}>← {t('工具箱','Toolbox')}</a><a href={root+'energy/'}>{t('学习路线','Learning paths')} →</a></div>
   <h1>{title}</h1>
   <p>{description} {t('用于教学，不能代替工程校核或实际结算。','For learning only. Use verified engineering data and local rules for real decisions.')}</p>
-  <div class="solar-links">
-    <b>{t('整月光储 · 每天 96 点','Monthly solar · 96 intervals a day')}</b>
-    {solarTools.map(tool=><a href={root+'tool/energy/month/#'+tool.id}>{tool.title[l]} →</a>)}
-  </div>
   <div class="work-area">
    <nav aria-label={t('选择工具','Select tool')}>
     {series.map(g=><div><b>{zh?g.zh:g.en}</b>
@@ -87,6 +83,10 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     })}
    </div>
   </div>
+  <div class="solar-links">
+    <b>{t('整月光储 · 每天 96 点','Monthly solar · 96 intervals a day')}</b>
+    {solarTools.map(tool=><a href={root+'tool/energy/month/#'+tool.id}>{tool.title[l]} →</a>)}
+  </div>
  </main>
 </UtilityLayout>
 <script>
@@ -101,11 +101,20 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
    });
  };
  const engines=[...document.querySelectorAll<HTMLElement>('[data-engine]')];
+ type Case={values:string[],basis?:string};
+ const handoffKey='energy:calculator:language';
+ let transfer:{zh:boolean,id:string,current:Case,pinned?:Case}|undefined;
+ try{
+   const raw=sessionStorage.getItem(handoffKey);
+   sessionStorage.removeItem(handoffKey);
+   transfer=JSON.parse(raw||'null');
+ }catch{}
  function choose(){
    const target=engines.find(el=>el.dataset.engine===location.hash.slice(1))??engines[0];
    for(const el of engines)el.hidden=el!==target;
    select.value=target.dataset.engine!;
    sizeInputs();
+   if(location.hash==='#runtime')requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
    document.querySelectorAll<HTMLElement>('[data-picker]').forEach(a=>{
      if(a.dataset.picker===select.value)a.setAttribute('aria-current','page');
      else a.removeAttribute('aria-current');
@@ -118,6 +127,16 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
  });
  select.onchange=()=>location.hash=select.value;
  choose();
+ function keepVisible(){
+   const field=document.activeElement;
+   if(!(field instanceof HTMLElement)||!field.matches('[data-engine] :is(input,select,textarea)'))return;
+   const viewport=window.visualViewport;
+   const bounds=field.getBoundingClientRect();
+   const top=viewport?.offsetTop??0,bottom=top+(viewport?.height??innerHeight);
+   if(bounds.top<top+75||bounds.bottom>bottom-80)window.scrollBy({top:(bounds.top+bounds.bottom-top-bottom)/2,behavior:'instant'});
+ }
+ window.visualViewport?.addEventListener('resize',keepVisible);
+ document.addEventListener('focusin',()=>requestAnimationFrame(keepVisible));
  for(const box of engines){
   const form=box.querySelector('form')!;
   const total=box.querySelector<HTMLElement>('[data-total]')!;
@@ -133,6 +152,12 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   const changes=reference.querySelector('[data-changes]')!;
   const saved=reference.querySelector('[data-saved]')!;
   let report='',inputs:Map<string,string>=new Map(),previous:Map<string,string>|undefined;
+  const fields=[...form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select')];
+  const numeric=!form.querySelector('textarea,[inputmode=text]');
+  const snapshot=()=>({values:fields.map(el=>el.value),basis:basis?.value});
+  const valid=(entry:Case)=>Array.isArray(entry?.values)&&entry.values.length===fields.length&&
+   entry.values.every(v=>typeof v==='string'&&v.length<=25&&/^[0-9.＋－０-９+,，。％%ｅeE\s-]*$/.test(v));
+  let pinned:Case|undefined;
   function compare(){
     if(!previous)return;
     const lines:string[]=[];
@@ -143,6 +168,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     changes.textContent=lines.length?t('保留值 → 当前值','Saved → current')+'\n'+lines.join('\n'):t('输入相同','Same inputs');
   }
   pin.onclick=()=>{
+    pinned=snapshot();
     previous=new Map(inputs);
     reference.querySelector('[data-previous]')!.textContent=report;
     saved.textContent=description.textContent;
@@ -150,7 +176,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     compare();
   };
   box.querySelector<HTMLButtonElement>('[data-remove]')!.onclick=()=>{
-    reference.hidden=true;previous=undefined;saved.textContent=changes.textContent='';
+    reference.hidden=true;pinned=undefined;previous=undefined;saved.textContent=changes.textContent='';
     reference.querySelector('[data-previous]')!.textContent='';
   };
   if(basis){
@@ -174,7 +200,6 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     changes.textContent='';
     detail.textContent='';
     try{
-      const fields=[...form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select')];
       const values=fields.map(x=>x.value);
       if(basis)values.push(basis.value);
       const {heading,lines}=calculate(box.dataset.engine!,values,zh);
@@ -222,13 +247,42 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   },0);
   copy.onclick=async()=>{
     // Do not add pasted source rows or message payloads to the clipboard.
-    const numeric=!form.querySelector('textarea,[inputmode=text]');
     const current=numeric?report+'\n'+description.textContent:report;
     const withSaved=numeric&&previous?current+'\n\n'+t('上次保留的结果','Saved comparison')+'\n'+
        reference.querySelector('[data-previous]')!.textContent+'\n'+saved.textContent:current;
     try{await navigator.clipboard.writeText(withSaved);note.textContent=t('已复制','Copied')}
     catch{note.textContent=t('请选中结果手动复制。','Select the result and copy manually.')}
   };
+  function apply(entry:Case){
+    if(basis&&entry.basis!==basis.value){
+     basis.value=entry.basis==='ac'?'ac':'dc';
+     basis.dispatchEvent(new Event('change'));
+    }
+    fields.forEach((el,i)=>el.value=entry.values[i]);
+    update();
+  }
   update();
+  if(numeric&&transfer?.zh===zh&&transfer.id===box.dataset.engine&&valid(transfer.current)){
+    if(transfer.pinned&&valid(transfer.pinned)){
+      apply(transfer.pinned);
+      if(!pin.hidden)pin.click();
+    }
+    apply(transfer.current);
+  }
+  document.addEventListener('click',event=>{
+    if(box.hidden||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(!(event.target instanceof Element)||!event.target.closest('a[data-language-switch]'))return;
+    const current=snapshot();
+    if(numeric&&valid(current)&&(!pinned||valid(pinned))){
+      try{
+        sessionStorage.setItem(handoffKey,JSON.stringify({zh:!zh,id:box.dataset.engine,current,pinned}));
+        return;
+      }catch{}
+    }
+    const changed=fields.some(el=>el instanceof HTMLSelectElement?el.selectedIndex!==0:el.value!==el.defaultValue);
+    if((changed||pinned)&&!confirm(t('这组输入不能随语言切换。请先复制结果。继续切换？','These inputs cannot transfer. Copy the result first. Switch anyway?'))){
+      event.preventDefault();event.stopImmediatePropagation();
+    }
+  },true);
  }
 </script>

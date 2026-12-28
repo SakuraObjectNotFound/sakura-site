@@ -1,6 +1,7 @@
 // Only display an existing reading record, an explicitly saved draft, or a pinned
 // tool. Never place code, queries, visited URLs or tool input into a history log.
 import { resumeLearning } from './learning-resume';
+import { draftHref } from '../lab/code-drafts';
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a:string,b:string)=>zh?a:b;
 const list=document.querySelector<HTMLElement>('[data-recent-list]')!;
@@ -64,7 +65,7 @@ async function restore(){
     if(draft && ['py','js','ts','java'].includes(draft.mode)&&localStorage.getItem('sakura:code:v1:'+draft.id+':'+draft.mode)!==null){
       const id=draft.id;
       const name=id==='scratch'?t('自由编程','Scratchpad'):data.find(([,url])=>url.startsWith('ai/lab/code/#'+id+'/'))?.[0];
-      if(name)extra.push({title:name,hint:t('本机草稿','Local draft')+' · '+draft.mode,href:root+'ai/lab/code/#'+id+'/'+draft.mode,when:draft.when});
+      if(name)extra.push({title:name,hint:t('本机草稿','Local draft')+' · '+draft.mode,href:draftHref(root,id,draft.mode),when:draft.when});
     }
     const pinned=data.find(([,url,kind])=>kind==='tools'&&url.startsWith('tool/')&&tools?.includes(url.split('#')[1]||url.split('/')[1]));
     if(pinned)extra.push({title:pinned[0],hint:t('已收藏工具','Saved tool'),href:root+pinned[1],when:0});

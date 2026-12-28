@@ -97,7 +97,7 @@ class DiscoveryContinuity(unittest.TestCase):
     def test_global_search_return_preserves_local_filter(self):
         p = self.page
         p.set_viewport_size({"width": 1366, "height": 808})
-        for path, local in [("/zh/", "Java 线程池"), ("/zh/tool/?q=PDF", "PDF"),
+        for path, local in [("/zh/", None), ("/zh/tool/?q=PDF", "PDF"),
                             ("/zh/reading/?q=苏轼", "苏轼")]:
             p.goto(self.base + path)
             field = p.locator("#library-search")
@@ -115,7 +115,7 @@ class DiscoveryContinuity(unittest.TestCase):
             expect(links.first).to_be_focused()
             p.keyboard.press("ArrowDown")
             expect(links.nth(1)).to_be_focused()
-            self.assertEqual(parse_qs(urlsplit(p.url).query)["q"], [local])
+            self.assertEqual(parse_qs(urlsplit(p.url).query).get("q"), [local] if local else None)
             p.locator("[data-clear-query]").click()
             expect(field).to_have_value("")
             self.assertIsNone(p.evaluate("history.state?.libraryReturn"))

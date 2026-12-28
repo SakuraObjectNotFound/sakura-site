@@ -72,17 +72,25 @@ const options = [
     let index = Math.max(0,renderScore());
     messages.forEach((el,i)=>el.hidden=i!==index);
     toggle.textContent=messages[index].dataset.next!;
-    window.addEventListener('pageshow',renderScore);
+    function refreshResults(){
+      local.clear();
+      const target=renderScore();
+      index=Math.max(0,target);
+      messages.forEach((el,i)=>el.hidden=i!==index);
+      toggle.textContent=messages[index].dataset.next!;
+      select();
+      feedback.textContent='';
+      delete feedback.dataset.result;
+    }
+    window.addEventListener('pageshow',event=>{if(event.persisted&&!local.size)refreshResults()});
     clear.onclick=()=>{
       if(!confirm(zh?'清除两封邮件的答题记录？已读标记不变。':'Clear both email results and keep your reading progress?'))return;
       try{for(const key of mailKeys)localStorage.removeItem(key)}
       catch{score.textContent=zh?'无法清除本机记录。':'Could not clear local results.';return}
-      local.clear();select();renderScore();
-      feedback.textContent='';
-      delete feedback.dataset.result;
+      refreshResults();
     };
     window.addEventListener('storage',event=>{
-      if(event.key===null||mailKeys.some(k=>k===event.key))renderScore();
+      if(event.key===null||mailKeys.some(k=>k===event.key))refreshResults();
     });
     function select(choice?: HTMLButtonElement) {
       for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));

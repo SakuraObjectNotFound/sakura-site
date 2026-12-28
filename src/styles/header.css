@@ -87,8 +87,9 @@ html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
 .desk-search {min-width:0}
 #library-results {font:14px/1.65 var(--desk-sans);color:var(--desk-ink);padding:15px 20px 20px;overflow:auto;overscroll-behavior:contain;max-height:65dvh;border:1px solid var(--desk-line);border-radius:14px;background:var(--desk-bg)}
 .desk-search #library-results {position:absolute;top:calc(100% + 5px);right:max(2.5%,(100% - 1320px)/2);box-shadow:0 12px 60px #0d1d3630;width:min(680px,95%)}
+.result-summary output{flex:1 1 auto}
 .result-summary,.result-tabs,#library-results li a {display:flex;align-items:center;gap:8px}
-.result-summary {justify-content:space-between;color:var(--desk-dim);font-size:13px}
+.result-summary {flex-wrap:wrap;justify-content:space-between;color:var(--desk-dim);font-size:13px}
 #library-results button {color:var(--desk-red)}
 .result-tabs {flex-wrap:wrap;margin-block:12px;gap:4px}
 #library-results .result-tabs button {color:var(--desk-text);padding:5px 10px;border-radius:7px}
