@@ -9,7 +9,7 @@ if (page === 'directory') {
   const url = new URL(location.href);
   let activeFilter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
   search.value = url.searchParams.get('q') || '';
-  const compact = value => value.toLocaleLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,'');
+  const compact = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,'');
   const searchTerms = new Map(cards.map(card => [card, compact(card.dataset.search + ' ' + card.textContent)]));
   let favorites = new Set();
   const storageKey = 'sakura-toolbox-favorites';
@@ -124,8 +124,9 @@ if (page === 'directory') {
   });
   document.addEventListener('keydown', (event) => {
     const target = event.target;
-    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey
-      && !(target instanceof HTMLInputElement) && !(target instanceof HTMLTextAreaElement)) {
+    if (!event.defaultPrevented && !event.isComposing && event.keyCode !== 229
+      && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey
+      && target instanceof Element && !target.closest('input,textarea,select,[contenteditable],[role="textbox"]')) {
       event.preventDefault();
       search.focus();
     }

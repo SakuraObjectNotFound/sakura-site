@@ -1,9 +1,11 @@
 // Only display an existing reading record, an explicitly saved draft, or a pinned
 // tool. Never place code, queries, visited URLs or tool input into a history log.
+import { resumeLearning } from './learning-resume';
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a:string,b:string)=>zh?a:b;
 const list=document.querySelector<HTMLElement>('[data-recent-list]')!;
 const slim=document.querySelector<HTMLElement>('[data-recent-work]')!;
+const menu=JSON.parse(slim.dataset.learningMenu!);
 const quick=document.querySelector<HTMLElement>('[data-quick-list]')!;
 const heading=document.querySelector<HTMLElement>('[data-quick-title]')!;
 const root=zh?'/zh/':'/';
@@ -12,6 +14,18 @@ let reading:Item|undefined,extra:Item[]=[];
 function draw(){
   list.replaceChildren();
   slim.replaceChildren();
+  const course = new URLSearchParams(location.search).get('study')==='solo' ? undefined : resumeLearning(menu,zh);
+  slim.toggleAttribute('data-learning',Boolean(course));
+  if(course){
+    const link=document.createElement('a');
+    link.href=course.href;
+    link.textContent=t('继续','Resume ')+course.name+' · '+course.count+'/'+course.total+'　'+course.title+' →';
+    slim.append(link);
+    const paths=document.createElement('a');
+    paths.href=root+'learn/#'+course.id;
+    paths.textContent=t('切换路线','All paths');
+    slim.append(paths);
+  }
   const rows=(reading?[reading,...extra]:[...extra]).sort((a,b)=>b.when-a.when);
   heading.textContent=rows.length?t('接着上次','Pick up where you left off'):t('快速开始','Quick start');
   for(const [i,item] of rows.slice(0,3).entries()){
@@ -23,7 +37,7 @@ function draw(){
     a.querySelector('small')!.textContent=item.hint;
     a.querySelector('use')!.setAttribute('href','/design/icons.svg#'+(item===reading?'book-open':item.href.includes('/tool/')?'blocks':'code-xml'));
     list.append(a);
-    if(i===0){
+    if(i===0 && !course){
       const top=document.createElement('a');
       top.href=item.href;
       top.textContent=heading.textContent+' · '+item.title+' →';
@@ -58,4 +72,7 @@ async function restore(){
   }catch{ /* Storage and connectivity are optional. */ }
 }
 window.addEventListener('pageshow',()=>void restore());
-window.addEventListener('storage',e=>{if(['desk-last-draft','sakura-toolbox-favorites',null].includes(e.key))void restore()});
+window.addEventListener('storage',e=>{
+  if(['desk-last-draft','sakura-toolbox-favorites',null].includes(e.key))void restore();
+  else if(e.key?.startsWith('sakura:'))draw();
+});

@@ -5,7 +5,7 @@ import {loaders} from './loaders';
 import type {Tool} from './types';
 
 const original = [
-  ['json','json/','dev','braces','JSON 工作台','JSON workspace','校验格式、展开层级、压缩或按键名排序。','Validate, pretty-print, minify and sort keys.','format validate 校验 格式化 美化 排序'],
+  ['json','json/','dev','braces','JSON 工作台','JSON workspace','格式化、校验、压缩或按键名排序。','Format, validate, minify or sort keys.','format validate 校验 格式化 美化 排序'],
   ['cron','cron/','time dev','calendar-clock','Cron 计划预览','Cron schedule','检查五段式表达式，预览下五次本地触发时间。','Check a five-field schedule and preview the next five runs.','time 计划 定时任务'],
   ['jwt','jwt/','dev','file-key','JWT 载荷查看','JWT inspector','在本地查看头部、载荷和时间字段，不验证签名。','View header, payload and timestamps locally without verifying the signature.','token 解析'],
   ['encoding','lab/#encoding','convert dev text','binary','编码与 SHA-256','Encoding & SHA-256','文本与 Base64、URL 编码互转，计算摘要。','Convert Base64 and URL encoding or compute a digest.','base64 url encode decode 转码 解码'],
@@ -31,7 +31,8 @@ const aliases:Record<string,string>={
   pdf:'合并PDF 拆分PDF PDF分割 旋转PDF PDF合并 PDF拆页 PDF拆分',
   csv:'表格转JSON JSON转表格 JSON转CSV CSV转JSON TSV转JSON',
   diff:'比较文本 文件比较 文本比较 对比文本 JSON对比 比较JSON',
-  json:'格式化JSON JSON格式化 校验JSON 压缩JSON 美化JSON',
+  json:'格式化JSON JSON格式化 校验JSON 压缩JSON 美化JSON JSON formatter pretty print pretty-print prettyprint beautifier',
+  'solar-bill':'光储收益 光储结算 光伏储能收益 solar storage revenue',
   image:'压缩图片 图片格式转换 调整图片大小 图片改尺寸 证件照压缩 resize image',
   qr:'生成二维码 链接转二维码 网址转二维码 QR generator',
   'images-pdf':'图片转PDF 照片转PDF JPG转PDF PNG转PDF 合并图片到PDF image to pdf jpg to pdf',

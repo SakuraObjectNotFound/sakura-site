@@ -7,6 +7,8 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
     <section class="page-heading"><p class="eyebrow">PRIVACY · 2026-12-26</p><h1>{zh ? "隐私说明" : "Privacy"}</h1><p>{zh ? "工具箱在浏览器页面处理输入，并使用浏览器本地存储记住收藏项。" : "The tools process your input in this browser and save your favorites locally."}</p></section>
     <section class="privacy-content">
+      <h2>{zh ? "统计范围" : "Analytics coverage"}</h2>
+      <p>{zh ? "中英文工具页均不加载浏览统计脚本。不能用文章的浏览量衡量工具使用次数。访问页面仍会产生普通网络请求。" : "Tool pages in both languages exclude web analytics scripts. Article views cannot measure tool use. Loading a page still makes normal network requests."}</p>
       <h2>{zh ? "输入内容" : "Your input"}</h2>
       <p>{zh ? "JSON、Cron、JWT、编码、时间戳、文本、正则、密码和图片都由当前浏览器中的页面脚本处理。图片缩放通过 Canvas 完成；正则表达式在可终止的 Web Worker 中计算。页面脚本不调用业务 API、统计或广告服务。" : "Your browser processes JSON, cron expressions, JWTs, encoded text, timestamps, text, regexes, passwords and images. Image resizing uses Canvas and regex tests run in a separate worker. Tool scripts do not call application APIs, analytics or advertising services."}</p>
       <h2>{zh ? "JWT 解码" : "JWT decoding"}</h2>

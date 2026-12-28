@@ -60,6 +60,14 @@ html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
 #theme-toggle,.site-header .lang-switch,.header-account,.quick-saved {display:grid;place-items:center;min-width:34px;height:38px;border-radius:8px}
 .header-actions {justify-content:end;gap:12px;white-space:nowrap}
 .header-actions .lang-switch {font-weight:600;font-size:13px}
+.header-actions .lang-switch[data-suggest]{white-space:nowrap;color:var(--desk-green)}
+@media(max-width:399px){
+  .site-header:has([data-suggest]) .quick-saved{display:none}
+  .site-header:has([data-suggest]) .desk-bar{gap:1px}
+}
+@media(max-width:359px){
+  .site-header:has([data-suggest]) .brand-text{display:none}
+}
 .header-actions .account-nav-guest {padding:0}
 .header-actions .account-nav-guest a:first-child {background:var(--desk-ink);color:var(--desk-bg);padding:7px 17px;border-radius:8px;font-weight:600;font-size:14px}
 .header-actions .account-nav-guest a+a {display:none}

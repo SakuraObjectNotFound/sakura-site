@@ -66,7 +66,9 @@ async function exportFile(action){
  const ledger=action==='ledger', key=ledger?'run':'flow';
  try{
    const bytes=await compute(key,{action,includeMeter:!!meter});
-   if(id===sequence)download(data.month+(ledger?'-ledger.csv':'-checked.csv'),bytes);
+   if(id!==sequence)return false;
+   download(data.month+(ledger?'-ledger.csv':'-checked.csv'),bytes);
+   return true;
  }catch(e){if(id===sequence)status(key,e.message,true)}
 }
 function status(key,text,warning=false){
@@ -98,7 +100,13 @@ function resetMeter(){
  el('differences').replaceChildren();
  status('meter',model?t('未核对独立电表。下表为模拟结果。','Meter not checked. The table shows simulated values.'):t('请先推演。','Run dispatch first.'));
 }
+function tableLinks(){
+ for(const link of document.querySelectorAll('section > a.s-return[href="#quality"]')){
+   link.textContent=data&&!data.blanks.length?t('查看已载入月表 ↑','Review loaded month ↑'):t('先载入月表 ↑','Load monthly data ↑');
+ }
+}
 function resetRun(){
+ tableLinks();
  sequence++;
  model=undefined;
  resetMeter();
@@ -137,6 +145,7 @@ async function load(source,isSample,patch=false){
    const checked=await compute('flow',{action:'flow',source:input,proof:patch?text:''});
    if(id!==sequence)return;
    data=checked;
+   tableLinks();
    const {count,month,blanks,patches}=data;
    const n=blanks.length;
    status('flow',month+' · '+count+t(' 点 · 缺测 ',' intervals · Missing ')+n+t(' · 已补 ',' · Restored ')+patches.length+
@@ -180,8 +189,9 @@ form.oninput=e=>{
  }else if(['power','capacity'].includes(e.target.name))el('unit').value='custom';
  if(data)resetRun();
 };
-form.onsubmit=async e=>{
- e.preventDefault();if(pending)return;
+form.onsubmit=e=>{e.preventDefault();void run()};
+async function run(){
+ if(pending)return;
  resetRun();
  const id=sequence;
  if(!data||data.blanks.length){
@@ -378,17 +388,112 @@ async function audit(file){
 el('meter-demo').onclick=()=>{el('meter').value='';audit(sample.meter)};
 el('meter').onchange=e=>audit(e.target.files[0]);
 
-// In assignment mode, leave the independent meter in the second phase.
-if(project==='plan'){
- function syncMeter(){
-   let filed=false;
-   try{filed=!!JSON.parse(localStorage.getItem(draftKey)||'null')?.plan}catch{}
-   el('locked').hidden=filed;
-   el('meter-controls').hidden=!filed;
-   document.querySelector('a[href$="aug-meter.csv"]').hidden=!filed;
-   if(!filed)resetMeter();
+// A submitted plan unlocks the meter in either assignment link.
+const assignment=['plan','bill'].includes(project);
+function syncMeter(){
+ let draft;
+ try{draft=JSON.parse(localStorage.getItem(draftKey)||'null')}catch{}
+ const locked=assignment&&!draft?.plan;
+ el('locked').hidden=el('plan-next').hidden=!locked;
+ el('meter-controls').hidden=document.querySelector('a[href$="aug-meter.csv"]').hidden=locked;
+ el('next-meter').hidden=!assignment||locked;
+ el('next-results').hidden=assignment;
+ if(!locked)return;
+ resetMeter();
+ let missing=0;
+ for(const item of el('plan-next').querySelectorAll('[data-entry]')){
+   item.hidden=!!String(draft?.entries?.[item.dataset.entry]??'').trim();
+   if(!item.hidden)missing++;
  }
- window.addEventListener('storage',syncMeter);
- window.addEventListener('pageshow',syncMeter);
- syncMeter();
+ const summary=el('remaining');
+ summary.textContent=missing?t('还需填写 '+missing+' 项','Remaining fields · '+missing):t('已填齐，回工单核对后提交。','All fields filled. Review and file on the worksheet.');
+ summary.parentNode.open=missing>0;
+ el('plan-next').querySelector('ul').hidden=!missing;
 }
+window.addEventListener('storage',event=>{if(event.key===draftKey||event.key===null)syncMeter()});
+window.addEventListener('pageshow',syncMeter);
+syncMeter();
+
+// Only a built-in example can pass parameters to the other language in this tab.
+const transferKey='solar:jiangwan:language';
+const uploads=()=>['source','proof','meter'].some(k=>el(k).files.length>0);
+const leaveDialog=el('leave-month');
+let leaving=false,destination;
+function sendExample(){
+ if(!demo||!data||uploads())return;
+ const transfer={
+   language:zh?'en':'zh',project:assignment?project:null,
+   repaired:!data.blanks.length,
+   unit:el('unit').value,
+   inputs:fields.map(k=>form.elements[k].value),
+   run:!!model,checked:!!meter,
+   day:el('day').value,point:el('point').value
+ };
+ try{sessionStorage.setItem(transferKey,JSON.stringify(transfer))}catch{}
+}
+async function receiveExample(){
+ let transfer;
+ try{
+  const raw=sessionStorage.getItem(transferKey);
+  sessionStorage.removeItem(transferKey);
+  transfer=JSON.parse(raw);
+ }catch{return}
+ if(!transfer||transfer.language!==(zh?'zh':'en')||transfer.project!==(assignment?project:null)||
+    !Array.isArray(transfer.inputs)||transfer.inputs.length!==fields.length)return;
+ edited=true;
+ el('unit').value=transfer.unit;
+ fields.forEach((key,i)=>form.elements[key].value=transfer.inputs[i]);
+ const start=sequence;
+ await load(sample.raw,true);
+ if(sequence!==start+1||!data||uploads()||!transfer.repaired)return;
+ await load(sample.proof,true,true);
+ if(sequence!==start+2||!data||data.blanks.length||uploads()||!transfer.run)return;
+ await run();
+ if(!model||sequence!==start+3||uploads())return;
+ if(model.actual.days[+transfer.day]&&+transfer.point>=0&&+transfer.point<96)selectDay(+transfer.day,+transfer.point);
+ if(transfer.checked&&!el('meter-controls').hidden)await audit(sample.meter);
+ if(location.hash==='#bill'||location.hash==='#bills'){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(model)el(location.hash.slice(1))?.scrollIntoView({block:'start'});
+   })));
+ }
+}
+window.addEventListener('beforeunload',event=>{
+ if(!leaving&&uploads()){event.preventDefault();event.returnValue=''}
+});
+window.addEventListener('pageshow',()=>{leaving=false});
+document.addEventListener('click',event=>{
+ const link=event.target.closest?.('a[href]');
+ if(!link||leaving||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||
+   event.shiftKey||event.altKey||link.hasAttribute('download')||link.target==='_blank')return;
+ const url=new URL(link.href);
+ if(url.origin===location.origin&&url.pathname===location.pathname&&url.search===location.search&&url.hash)return;
+ if(!uploads()){
+   if(link.hasAttribute('data-language-switch'))sendExample();
+   return;
+ }
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ destination=link;
+ const valid=data&&!data.blanks.length;
+ el('save-first').disabled=!valid||!!pending;
+ el('save-note').textContent=!valid?t('先补齐月表才能下载。','Complete the month to enable download.'):
+   pending?t('请等待当前任务结束。','Wait for the current task to finish.'):
+   model?t('可下载逐点台账。','Download the interval ledger.'):t('可下载校验后的月表。','Download the checked month.');
+ leaveDialog.showModal();
+},true);
+el('stay').onclick=()=>leaveDialog.close();
+el('save-first').onclick=async()=>{
+ const button=el('save-first');
+ button.disabled=true;
+ const ok=await exportFile(model?'ledger':'clean');
+ el('save-note').textContent=ok?t('已请求下载。请检查文件后再离开。','Download requested. Check the file before leaving.'):t('未能下载，请取消并重试。','Download failed. Cancel and retry.');
+ button.disabled=false;
+};
+el('leave').onclick=()=>{
+ leaving=true;
+ leaveDialog.close();
+ destination.click();
+ setTimeout(()=>{leaving=false},1000);
+};
+receiveExample();

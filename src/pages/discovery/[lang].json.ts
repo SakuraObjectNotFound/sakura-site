@@ -13,7 +13,7 @@ export async function GET({params}:{params:{lang:string}}){
   const tools=await catalog(zh);
   const {games,classics}=arcade(zh);
   return Response.json([
-    ...tools.map(tool=>[tool.title,'tool/'+tool.href,'tools',tool.keywords]),
+    ...tools.map(tool=>[tool.title,'tool/'+tool.href,'tools',tool.keywords,tool.description]),
     ...problems(zh).map(p=>[p.title,'ai/lab/code/#'+p.id+'/py','problems',[p.category,p.id,p.name.join(' '),p.difficulty].join(' ')]),
     ...exercises(zh,false).map(q=>[q.title,'ai/lab/code/#'+q.id+'/js','problems',[t('AI 练习 专项','AI exercise'),q.id,q.stage,q.goal].join(' ')]),
     ...[...classics,...games].map(g=>[g.title,'play/'+g.id+'/','games',g.description+' '+g.id]),

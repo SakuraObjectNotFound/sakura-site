@@ -6,6 +6,16 @@
 .learn-intro,.path-summary,.step-title,.study-track,.learn-next{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .learn-intro{margin-bottom:24px;padding:12px clamp(18px,3vw,42px);border-radius:18px;background:color-mix(in srgb,var(--desk-side) 90%,#ecb45a)}
 .learn-intro h1{font:650 clamp(26px,2.3vw,35px)/1.35 var(--font-display);letter-spacing:-.02em;margin-bottom:7px}
+.learn-intro:has(.learn-resume:not([hidden])) p{display:none}
+.learn-resume{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.learn-resume strong{flex-basis:100%;font-size:15px}
+.learning .learn-resume a,.learn-resume button,.learning .mail-progress{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1.5 var(--desk-sans)}
+.learning .learn-resume a{padding:8px 14px;border-radius:9px;background:var(--desk-green);color:var(--desk-bg)}
+.learn-resume button{cursor:pointer;border:0;background:none;color:var(--desk-ink)}
+.learning .mail-progress{color:var(--desk-green);text-decoration:underline;text-underline-offset:3px}
+.learning:has(.learn-resume:not([hidden])){display:flex;flex-direction:column}
+.learning:has(.learn-resume:not([hidden]))>.power-path{order:1;margin-top:24px}
+.learn-picker{scroll-margin-top:calc(var(--bar) + 12px)}
 .flight{width:25%;max-width:308px;flex:none}
 .learning p{color:var(--desk-text);font-size:15px}
 .learn-grid{display:grid;grid-template-columns:clamp(243px,25%,298px) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}

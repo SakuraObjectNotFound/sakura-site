@@ -71,7 +71,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
       <select id="bank-page" aria-label={t('切换页码','Go to page')}></select>
       <button id="bank-next">{t('下一页','Next')}</button>
     </nav>
-    <p id="bank-none" hidden>{t('没有符合条件的题目。可以重置筛选，或换个关键字。','No problems match. Reset the filters or try another word.')}</p>
+    <p id="bank-none" hidden>{t('没有符合条件的题目。试试「二分查找」「滑动窗口」，或重置筛选。','No results. Try “binary search”, “sliding window”, or reset the filters.')}</p>
 
     </section>
     <aside>
@@ -162,7 +162,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     const url = base + (filters.size ? '?' + filters : '');
     if (mode.value !== 'py') filters.set('lang', mode.value);
     const path = location.pathname + (filters.size ? '?' + filters : '');
-    if (path !== location.pathname + location.search) history.replaceState(null,'',path);
+    if (path !== location.pathname + location.search) history.replaceState(history.state,'',path);
 
     const visible=results.slice(start,start+pageSize);
     const nextTask=visible.find(p=>!ids.has(p.id))??visible[0];

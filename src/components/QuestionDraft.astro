@@ -12,7 +12,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
  <dialog aria-labelledby="question-title">
   <form method="dialog">
    <header><strong id="question-title">{name}</strong><button type="submit" aria-label={t('关闭','Close')}><Icon name="x"/></button></header>
-   <p>{t('草稿只留在本页。请删去隐私信息，复制后再到讨论区自行确认发布。','This draft stays on this page. Remove private details, then copy and post it yourself.')}</p>
+   <p>{t('草稿只留在本页。删去隐私信息后复制，到讨论区登录、粘贴并确认发布。','This draft stays on this page. Remove private details and copy it. Sign in to the discussion, paste and review before posting.')}</p>
    <label>{t('可编辑草稿','Editable draft')}<textarea rows="9" maxlength="3000" spellcheck="false"></textarea></label>
    <div>
     <button type="button" data-copy>{t('复制草稿','Copy draft')}</button>

@@ -240,14 +240,27 @@ export function problems(zh: boolean) {
   return localize(zh);
 }
 export type Challenge = ReturnType<typeof problems>[number];
+// Resolve known topic names in either language without rewriting a free-text query.
+const topicKeys = new Map<string, keyof typeof topics>();
+for (const key of Object.keys(topics) as (keyof typeof topics)[]) {
+  for (const name of topics[key]) topicKeys.set(name.toLowerCase(), key);
+}
+const sliding = new Set(['best-hour','unique-run','nearpairs','variety','atmost','light','cover','bounded']);
+function keywordMatch(p:Challenge, term:string) {
+  if (!term) return true;
+  if (/^\d{1,3}$/.test(term)) return Number(p.title.slice(0,3)) === Number(term);
+  const topic=topicKeys.get(term);
+  if (topic) return p.topic===topic || p.secondary===topic;
+  if (['滑动窗口','滑窗','sliding window','sliding windows'].includes(term)) return sliding.has(p.query || p.id);
+  return [p.title,...p.name,p.domain,...topics[p.topic],...topics[p.secondary],p.text,p.id].join(' ').toLowerCase().includes(term);
+}
 export function matchesProblem(p:Challenge, filters:URLSearchParams) {
   const topic = filters.get('topic'), level = filters.get('level'), track = filters.get('track');
-  const needle = (filters.get('q') ?? '').trim().toLowerCase();
+  const needle = (filters.get('q') ?? '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
   return (!topic || p.topic === topic || p.secondary === topic) &&
     (!level || String(p.level) === level) &&
     (!track || (track === 'applied') === !!p.stage) &&
-    (!needle || (/^\d{1,3}$/.test(needle) ? Number(p.title.slice(0,3)) === Number(needle) :
-      [p.title, ...p.name, p.domain, p.category, p.text, p.id].join(' ').toLowerCase().includes(needle)));
+    keywordMatch(p,needle);
 }
 
 export function args([a, , k]: Example) {

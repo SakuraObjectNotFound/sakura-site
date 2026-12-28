@@ -1,4 +1,5 @@
 import {draftKey} from '../data/solar-assignment.js';
+import {mergeWorksheet} from './solar-draft.js';
 import {evaluate} from './solar-grade.js';
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a,b)=>zh?a:b;
@@ -15,12 +16,83 @@ const progress=get('[data-progress]');
 const phase=get('#phase-2');
 const values=part=>Object.fromEntries(fields(part).map(el=>[el.name,el.value]));
 const state={};
-const unavailable=()=>get('[data-local]').textContent=t('无法保存到本浏览器，请导出后再离开。','Browser storage unavailable. Export before leaving.');
+function unavailable(){
+ const message=t('浏览器存储不可用，请导出后再离开。','Browser storage unavailable. Export before leaving.');
+ get('[data-local]').textContent=message;
+ host.querySelectorAll('[data-notice]').forEach(el=>el.textContent=message);
+}
+const conflict=get('[data-conflict]');
+const backupKey=draftKey+':review';
+let base=null,review,timer;
+const read=()=>JSON.parse(localStorage.getItem(draftKey)||'null');
+function serialized(fn){
+ try{return navigator.locks?.request?navigator.locks.request(draftKey,fn).catch(unavailable):fn()}
+ catch{unavailable()}
+}
+function keepLocal(entries){
+ try{sessionStorage.setItem(backupKey,JSON.stringify({base,entries}))}catch{unavailable()}
+}
+function populate(entries){
+ for(const field of fields(host)){
+  const next=entries[field.name]??'';
+  if(field.value!==next){
+   field.value=next;
+   field.removeAttribute('aria-invalid');field.nextElementSibling.textContent='';
+   receipt.hidden=true;
+  }
+ }
+}
+function restoreOriginals(d){
+ state.plan=d?.plan;
+ state.first=d?.first;
+}
+function clearReview(){
+ clearTimeout(timer);
+ review=undefined;
+ get('[data-review]').hidden=true;
+ if(conflict.open)conflict.close();
+ try{sessionStorage.removeItem(backupKey)}catch{}
+}
+function compare(){
+ if(!review)return;
+ const list=get('[data-differences]');
+ list.replaceChildren();
+ get('[data-conflict-tip]').textContent=review.reset
+  ?t('另一个页面清空了工单。采用本页只恢复填写项，原提交记录不会恢复。','Another tab cleared this worksheet. Restoring these fields will not restore past submissions.')
+  :t('不同项自动合并。同一项请选用哪一页的值，可先导出两份副本。','Separate changes merge automatically. Choose a tab for overlapping edits, or export both first.');
+ for(const {key,local,remote} of review.conflicts){
+  const field=fields(host).find(f=>f.name===key);
+  const title=document.createElement('h3');
+  title.textContent=field.closest('label').querySelector('span').textContent;
+  const row=document.createElement('div');
+  for(const [label,value] of [[t('本页','This tab'),local],[t('另一页','Other tab'),remote]]){
+   const cell=document.createElement('span'),strong=document.createElement('b');
+   strong.textContent=field.options?[...field.options].find(o=>o.value===value)?.text||'—':value||'—';
+   cell.append(label,strong);row.append(cell);
+  }
+  list.append(title,row);
+ }
+ if(!conflict.open)conflict.showModal();
+}
+function defer(){
+ clearTimeout(timer);
+ conflict.close();
+}
+get('[data-defer]').onclick=defer;
+get('[data-compare]').onclick=compare;
+conflict.oncancel=()=>clearTimeout(timer);
+for(const button of conflict.querySelectorAll('[data-choose]')){
+ button.onclick=()=>serialized(()=>save(null,button.dataset.choose));
+}
 try{
- const d=JSON.parse(localStorage.getItem(draftKey)||'null');
- if(d?.entries){
-  for(const field of fields(host))field.value=d.entries[field.name]??'';
-  state.plan=d.plan;state.first=d.first;
+ base=read();
+ restoreOriginals(base);
+ populate(base?.entries??{});
+ const saved=JSON.parse(sessionStorage.getItem(backupKey)||'null');
+ if(saved?.entries){
+  base=saved.base;
+  populate(saved.entries);
+  serialized(()=>save());
  }
 }catch{unavailable()}
 function update(){
@@ -29,9 +101,44 @@ function update(){
  get('[data-phase-link]').toggleAttribute('hidden',phase.hidden);
  first.querySelector('button').textContent=state.plan?t('继续核表，保留首次方案 →','Continue with original on file →'):t('提交方案并领表 →','File plan and get meter →');
 }
-function save(){
+// Read, merge and write inside the same cross-tab lock. Never mutate another tab's original submissions.
+function save(part,choice){
+ let latest;
+ const local=values(host);
+ try{latest=read()}catch{unavailable();return false}
+ if(choice&&JSON.stringify(latest)!==JSON.stringify(review?.other))choice=undefined;
+ const result=mergeWorksheet(base,local,latest,choice);
+ if(result.conflicts.length&&!choice){
+  review={...result,other:latest};
+  get('[data-review]').hidden=false;
+  keepLocal(local);
+  clearTimeout(timer);
+  if(part||conflict.open)compare();
+  else timer=setTimeout(compare,600);
+  update();
+  return false;
+ }
+ const merged=result.entries;
+ const refreshed=Object.keys(local).some(k=>local[k]!==merged[k]);
+ restoreOriginals(latest);
+ populate(merged);
+ const proceed=part&&!refreshed;
+ if(proceed&&part===first)state.plan??=values(first);
+ if(proceed&&part===last&&state.plan)state.first??=values(host);
+ const next={...latest,...state,revision:(Number(latest?.revision)||0)+1,entries:merged};
+ try{
+  if(result.reset&&choice==='remote')localStorage.removeItem(draftKey);
+  else localStorage.setItem(draftKey,JSON.stringify(next));
+  base=result.reset&&choice==='remote'?null:next;
+  clearReview();
+ }catch{
+  unavailable();
+  restoreOriginals(latest);
+  return false;
+ }
  update();
- try{localStorage.setItem(draftKey,JSON.stringify({...state,entries:values(host)}))}catch{unavailable()}
+ if(part&&refreshed)part.querySelector('[data-notice]').textContent=t('已合并另一页的改动。请核对后再提交。','Other changes merged. Review these fields before filing again.');
+ return !!proceed;
 }
 function check(part,grade){
  const fails=[];
@@ -53,25 +160,27 @@ for(const field of fields(host))field.oninput=()=>{
  field.removeAttribute('aria-invalid');field.nextElementSibling.textContent='';
  receipt.hidden=true;
  host.querySelectorAll('[data-notice]').forEach(el=>el.textContent='');
- save();
+ keepLocal(values(host));
+ serialized(()=>save());
 };
 first.onsubmit=e=>{
  e.preventDefault();
+ return serialized(()=>{
  const errors=check(first,false);
  if(errors.length){move(errors[0]);return}
- state.plan??=values(first);
- save();
+ if(!save(first))return;
  history.replaceState(null,'','#phase-2');
  move(phase.querySelector('h2'));
+ });
 };
 last.onsubmit=e=>{
  e.preventDefault();
+ return serialized(()=>{
  if(!state.plan)return;
  const incomplete=check(host,false);
  if(incomplete.length){move(incomplete[0]);return}
- state.first??=values(host);
+ if(!save(last)||!state.plan)return;
  const errors=check(host,true);
- save();
  get('#phase-2 [data-notice]').textContent=errors.length?
    errors.length+t(' 项待复核。已保留首次提交。',' entries to review. First submission saved.'):t('整单通过','All entries correct');
  if(errors.length){move(errors[0]);return}
@@ -87,23 +196,39 @@ last.onsubmit=e=>{
  line('p',t('这里只算了模拟合同下一个月的经营节省，不能据此推算回本期。','These simulated operating savings cannot establish a payback period.'));
  receipt.hidden=false;
  move(receipt);
+ });
 };
-get('[data-export]').onclick=()=>{
+get('[data-export]').onclick=()=>exportDraft(false);
+get('[data-backup]').onclick=()=>exportDraft(true);
+function exportDraft(both){
  const labels=Object.fromEntries(fields(host).map(f=>[f.name,f.closest('label').firstChild.textContent.trim()]));
- const url=URL.createObjectURL(new Blob([JSON.stringify({site:'Jiangwan 2026-08',labels,...state,entries:values(host)},null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='jiangwan-2026-08.json';a.click();
+ const url=URL.createObjectURL(new Blob([JSON.stringify({site:'Jiangwan 2026-08',labels,...state,entries:values(host),other:both?review?.other:undefined},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=both?'jiangwan-2026-08-copies.json':'jiangwan-2026-08.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 get('[data-reset]').onclick=()=>{
+ if(review){compare();return}
  if(!confirm(t('同时删除本月草稿、首次方案和首次整单记录？','Clear both original submissions and your draft?')))return;
- try{localStorage.removeItem(draftKey)}catch{unavailable()}
+ return serialized(reset);
+};
+function reset(){
+ if(review){compare();return}
+ try{
+   if(JSON.stringify(read())!==JSON.stringify(base)){
+    save();
+    if(!review)get('[data-local]').textContent=t('另一页已更新。请核对合并内容后再清空。','Another tab made changes. Review the merged entries before clearing.');
+    return;
+   }
+   localStorage.removeItem(draftKey);
+ }catch{unavailable();return}
  for(const field of fields(host)){
   field.value='';field.removeAttribute('aria-invalid');field.nextElementSibling.textContent='';
  }
- delete state.first;delete state.plan;
+ delete state.first;delete state.plan;base=null;
+ clearReview();
  receipt.hidden=true;
  get('#phase-2 [data-notice]').textContent='';
  history.replaceState(null,'','#phase-1');
  update();move(get('#phase-1 h2'));
-};
+}
 update();

@@ -33,7 +33,9 @@
       const sharedCase = target.hash.startsWith('#case-') && document.getElementById(target.hash.slice(1));
       const lab = [...document.querySelectorAll('#mail-lab, #experiment, #retrieval, #energy-check, #energy-plot, #energy-recap')]
         .find(node => node.getBoundingClientRect().top < innerHeight / 2 && node.getBoundingClientRect().bottom > 100);
-      if (prose && lab) target.hash = lab.id;
+      const gps = document.querySelector('#experiment[data-lab="gps-four-satellites"]');
+      if (gps && location.hash === '#experiment' && (gps.hidden || document.readyState !== 'complete')) target.hash = 'experiment';
+      else if (prose && lab) target.hash = lab.id;
       else if (prose && !sharedCase && target.pathname !== location.pathname) {
         const headings = [...prose.querySelectorAll('h2[id],h3[id]')];
         const current = headings.filter(h => h.getBoundingClientRect().top <= 130).length - 1;

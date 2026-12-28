@@ -128,7 +128,23 @@ const title = t('代码实训','Code playground');
           <div class="lab-foot">
             <button id="lab-save" title="Ctrl / ⌘ + S">{t('保存到本机','Save locally')}</button>
             <button id="lab-reset">{t('重置','Reset')}</button>
+            <button id="lab-discard" hidden>{t('放弃修改','Discard edits')}</button>
             <span id="lab-saved" role="status"></span>
+          </div>
+          <div id="lab-conflict" hidden>
+            <p>{t('另一页改过这份草稿。你的代码仍在编辑器中。','This draft changed in another tab. Your code is still in the editor.')}</p>
+            <details id="lab-compare">
+              <summary>{t('对比两版','Compare versions')}</summary>
+              <div>
+                <section><strong>{t('本机最新','Latest on device')}</strong><pre id="lab-latest" tabindex="0"></pre></section>
+                <section><strong>{t('当前编辑','Your edits')}</strong><pre id="lab-mine" tabindex="0"></pre></section>
+              </div>
+            </details>
+            <div>
+              <button id="lab-download">{t('另存副本','Download a copy')}</button>
+              <button id="lab-accept">{t('使用本机版','Use latest')}</button>
+              <button id="lab-overwrite">{t('确认覆盖','Overwrite')}</button>
+            </div>
           </div>
         </div>
         <aside class="lab-out" id="lab-result" tabindex="-1">
@@ -140,6 +156,8 @@ const title = t('代码实训','Code playground');
           <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
           <div class="lab-check">
             <p id="lab-state" role="status"></p>
+            <p id="lab-code-status" hidden></p>
+            <button id="lab-save-next" hidden>{t('保存并继续','Save and continue')}</button>
             <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
             <QuestionDraft lang={lang} mode="lab"/>
             <div id="lab-expected">
@@ -171,7 +189,7 @@ const title = t('代码实训','Code playground');
         'Python uses CPython 3.15 on WASI with common standard modules and 96 MiB of linear memory. Java uses javac and TeaVM with a subset of the JDK. It requires WebAssembly GC. Read scratchpad arguments from args in main. Scanner and third-party packages are unavailable.')}</p>
       <p>{t('题库按公开用例逐行核对返回值。浏览器只记录通过的题号，可在题库清除进度。','The bank compares return values against the cases shown. It stores solved IDs in your browser. Clear them on the problems page.')}</p>
       <a href="/lab-assets/20261226/NOTICE.txt">{t('运行组件与许可','Runtime credits and licenses')}</a>
-      <p>{t('代码只在本机处理。选择保存后，同一浏览器的使用者能看到这份草稿。重置会清除当前练习和语言的本地副本。请勿输入密码或密钥。','Code stays on this device. Saved drafts are visible to anyone using this browser profile. Reset deletes the saved copy for this exercise and language. Keep passwords and keys out of the editor.')}</p>
+      <p>{t('修改暂存在当前标签页，刷新可恢复。放弃修改会清除临时稿。手动保存后，同一浏览器的使用者也能看到代码。重置会清除本题当前语言和练习模式的草稿。另存副本会下载文件。请勿输入密码或密钥。','This tab keeps temporary edits across reloads. Discard edits to remove them. Saved code is visible to anyone using this browser profile. Reset clears this exercise in the current language and study mode. Downloaded copies are separate files. Keep passwords and keys out of the editor.')}</p>
     </details>
   </div>
 </BaseLayout>

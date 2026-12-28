@@ -80,6 +80,24 @@ const t = communityCopy[lang];
     const open = panel.querySelector<HTMLButtonElement>('[data-community-open]')!;
     let requested = !panel.dataset.thread && location.hash === '#community';
     let loading = false;
+    let focusReply = false;
+    function focusComposer() {
+      if (!focusReply) return;
+      const guest = panel.querySelector<HTMLElement>('[data-community-guest]');
+      const target = panel.querySelector<HTMLElement>(guest && !guest.hidden
+        ? '[data-community-login-tab]' : '[data-community-compose] textarea[name=body]');
+      if (!target || target.closest('[hidden],[inert]')) return;
+      focusReply = false;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'center'});
+    }
+    if (panel.dataset.thread) {
+      document.querySelector('.question-draft [data-view-messages]')?.addEventListener('click', () => {
+        focusReply = true;
+        open.click();
+        requestAnimationFrame(focusComposer);
+      });
+    }
     function onOpen() {
       requested = true;
       void mount();
@@ -97,6 +115,7 @@ const t = communityCopy[lang];
         open.removeEventListener('click', onOpen);
         startCommunity(panel, requested);
         panel.querySelector<HTMLElement>('.community-compose')!.inert = false;
+        if (focusReply) requestAnimationFrame(focusComposer);
       } catch {
         loading = false;
         const status = panel.querySelector<HTMLElement>('[data-community-status]')!;

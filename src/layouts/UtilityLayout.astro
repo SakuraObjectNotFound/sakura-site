@@ -8,6 +8,7 @@ const { title, description, stylesheet } = Astro.props;
 const zh = Astro.url.pathname.startsWith('/zh/');
 const path = zh ? Astro.url.pathname.slice(3) : Astro.url.pathname;
 const section = path.startsWith('/tool/') ? 'tool' : 'play';
+const image = new URL(path==='/tool/energy/month/' ? `/share/solar-${zh?'zh':'en'}.jpg` : '/og-default.png', Astro.site);
 ---
 <!doctype html>
 <html lang={zh ? 'zh-CN' : 'en'} class="utility-page">
@@ -33,7 +34,9 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
     <meta property="og:site_name" content={AUTHOR} />
-    <meta property="og:image" content={new URL('/og-default.png', Astro.site)} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
     <title>{title}</title>
   </head>
   <body class:list={[section + "-page"]}>

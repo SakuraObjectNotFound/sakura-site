@@ -1,5 +1,6 @@
 ---
 import EnergyLaunch from "./EnergyLaunch.astro";
+import { learningMenu } from '../data/learning-menu';
 import {readingPicks} from '../data/reading-picks';
 import { getCollection } from 'astro:content';
 import { isRecord } from '../data/series.mjs';
@@ -42,6 +43,11 @@ const shortcuts=[
  ['flask-conical','labs/',t('对比实验','Compare samples'),t('6 个专题 · '+(posts.length-list.length-1).toLocaleString('en-US')+' 条样本','6 collections · '+(posts.length-list.length-1).toLocaleString('en-US')+' samples')],
 ];
 const toolCount=(await catalog(zh)).length;
+const tasks=[
+ ['code-xml','ai/lab/code/?path=java#net-change/java',t('运行 Java','Run Java')],
+ ['book-open','blog/ai-prompt-acceptance/#mail-lab',t('核对 AI 邮件','Check AI mail')],
+ ['calculator','tool/energy/#runtime',t('算供电时长','Find runtime')],
+];
 const quick=[['braces','json/','JSON'],['calendar-clock','cron/','Cron'],['clock-3','lab/#timestamp',t('时间戳','Time')],['regex','lab/#regex',t('正则测试','Regex')],['image','lab/#image',t('图片压缩','Images')]];
 const routes=[
  ['practice','learn/#java',t('Java 起步','Java basics'),t('在线写第一段程序','Write your first loop')],
@@ -55,7 +61,11 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
  <div class="shell front">
   <LibrarySearch {lang}/>
-  <div class="home-resume" data-recent-work></div>
+  <div class="home-resume" data-recent-work data-learning-menu={JSON.stringify(learningMenu(zh))}></div>
+  <nav class="start-now" aria-label={t('动手试试','Try a task')}>
+    <strong>{t('在浏览器里学编程、AI 和储能','Learn coding, AI and energy storage in your browser')}</strong>
+    <div>{tasks.map(([icon,path,label])=><a href={root+path}><Icon name={icon} size={17}/>{label}</a>)}</div>
+  </nav>
   <section data-public-feed class="hero" aria-label={t('本期选读','Editor’s pick')}>
    <picture><source media="(max-width:680px)" srcset="/design/satellite-small.webp"/><img src="/design/satellite.webp" width="1080" height="584" fetchpriority="high" alt=""/></picture>
    <div class="feature-text">
@@ -161,11 +171,40 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
  } else document.querySelectorAll('.desk-art').forEach(el=>el.classList.add('near'));
  const tabs=document.querySelectorAll<HTMLButtonElement>('[data-feed]');
  const more=document.querySelector<HTMLAnchorElement>('[data-more-feed]')!;
- tabs.forEach(tab=>tab.onclick=()=>{
+ function showFeed(tab:HTMLButtonElement){
    tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));
    const filter=tab.dataset.feed;
    document.querySelectorAll<HTMLElement>('.feed-row').forEach((row,i)=>row.hidden=filter==='all'?i>3:row.dataset.type!==filter);
    more.href=(zh?'/zh/':'/')+(filter==='energy'?'energy/':filter==='ai'?'ai/':'blog/');
    more.textContent=(filter==='energy'?(zh?'储能专题全部教程':'All energy lessons'):filter==='ai'?(zh?'更多 AI 内容':'More from AI Desk'):(zh?'浏览更多技术文章':'More tech articles'))+' →';
+ }
+ function restoreFeed(){
+   const filter=new URLSearchParams(location.search).get('feed');
+   showFeed([...tabs].find(tab=>tab.dataset.feed===filter)??tabs[0]);
+ }
+ tabs.forEach(tab=>tab.onclick=()=>{
+   showFeed(tab);
+   const url=new URL(location.href);
+   if(tab.dataset.feed==='all')url.searchParams.delete('feed');
+   else url.searchParams.set('feed',tab.dataset.feed!);
+   history.replaceState({...history.state,feedReturn:null},'',url);
+ });
+ const entries=document.querySelectorAll<HTMLAnchorElement>('.feed-row a, [data-more-feed]');
+ entries.forEach(entry=>entry.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.defaultPrevented)return;
+   history.replaceState({...history.state,feedReturn:entry.pathname},'');
+ }));
+ restoreFeed();
+ window.addEventListener('popstate',restoreFeed);
+ window.addEventListener('pageshow',()=>{
+   restoreFeed();
+   const target=[...entries].find(a=>a.pathname===history.state?.feedReturn && !a.closest('[hidden]'));
+   if(!target)return;
+   history.replaceState({...history.state,feedReturn:null},'');
+   requestAnimationFrame(()=>{
+     target.focus({preventScroll:true});
+     const box=target.getBoundingClientRect();
+     if(box.top<65||box.bottom>innerHeight-74)target.scrollIntoView({block:'center'});
+   });
  });
 </script>

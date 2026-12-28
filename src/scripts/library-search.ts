@@ -10,13 +10,14 @@ const more = results.querySelector<HTMLButtonElement>('[data-more-results]')!;
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const zh = lang === 'zh';
 const home = location.pathname===(zh?'/zh/':'/');
-const shared = document.documentElement.classList.contains('utility-page');
+const shared = !import.meta.env.DEV && document.documentElement.classList.contains('utility-page');
 const updateAssistant = home ? attachAssistant(search, lang) : () => {};
 const destinations = Object.values(navigation(zh));
 const labels:Record<string,string> = zh ? {pages:'直达',tools:'工具箱',games:'游戏厅',problems:'练习',samples:'对比实验'} :
   {pages:'Open page',tools:'Toolbox',games:'Arcade',problems:'Practice',samples:'Experiments'};
-type Extra = [string,string,string,string];
+type Extra = [string,string,string,string,string?];
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
+const compact = (s:string) => s.replace(/[^\p{Letter}\p{Number}]+/gu,'');
 const paths=search.dataset.index?.split(' ');
 type Packed = [string,string,string?,string[]?,string?,boolean?,Chapter[]?];
 function unpack(rows:Packed[],record:boolean):ArticleRecord[] {
@@ -57,7 +58,8 @@ const articles=records(false), samples=records(true);
 const links=once(async()=>{
   const data=paths ? await read<Extra[]>(paths[2]) : (await original())[1];
   return data.map(item=>({
-    item,label:normalize(item[0]),fields:normalize([item[0],item[3],labels[item[2]]].join(' '))
+    item,label:normalize(item[0]),fields:normalize([item[0],item[3],labels[item[2]]].join(' ')),
+    tool:item[2]==='tools'?compact(normalize([item[3],item[0],item[4]].join(' '))):''
   }));
 });
 async function catalogue(scope:string) {
@@ -81,12 +83,12 @@ function icon(name:string) {
   svg.append(use);
   return svg;
 }
-function resource([title,href,kind]:Extra, symbol=icons[kind]){
+function resource([title,href,kind,_,action]:Extra, symbol=icons[kind]){
   const li=document.createElement('li'),link=document.createElement('a');
   const name=document.createElement('span'),meta=document.createElement('small');
   link.href=(zh?'/zh/':'/')+href;
   name.textContent=title;
-  meta.textContent=labels[kind];
+  meta.textContent=action || labels[kind];
   if(kind==='pages')link.dataset.direct='';
   link.append(icon(symbol),name,meta);li.append(link);
   return li;
@@ -185,11 +187,13 @@ async function update() {
         matches.push({score:exact?10:2,group:'pages',create:()=>resource([label,href,'pages',keys],icon)});
       }
     }
-    for(const {item,label,fields} of extras){
+    const terms=words.map(compact).filter(Boolean);
+    for(const {item,label,fields,tool} of extras){
       const group=item[2];
       if(scope!=='all'&&scope!==group)continue;
       const number=group==='problems' && /^\d{1,3}$/.test(needle) && label.startsWith(needle.padStart(3,'0')+' ');
-      if(number||words.every(w=>fields.includes(w)))matches.push({
+      const toolMatch=tool && terms.length && terms.every(w=>tool.includes(w));
+      if(number||toolMatch||words.every(w=>fields.includes(w)))matches.push({
         score:number || label===needle || label.replace(/^\d+\s+/,'')===needle?8:label.startsWith(needle)?5:label.includes(needle)?3:1,
         group:group==='samples'?'series':group,create:()=>resource(item)
       });
@@ -197,7 +201,8 @@ async function update() {
     matches.sort((a,b)=>Number(a.group==='samples')-Number(b.group==='samples')||b.score-a.score);
     summary.textContent = matches.length
       ? (zh ? '找到 ' + matches.length + ' 项' : matches.length + (matches.length === 1 ? ' result' : ' results'))
-      : (zh ? '没有找到结果，换个关键词或选择全部。' : 'No matches. Try a title, author or topic.');
+      : scope==='all' ? (zh ? '没有找到结果。试试较短的词，或用空格分开关键词。' : 'No results. Try a shorter phrase or separate the keywords with spaces.')
+      : (zh ? '当前分类没有结果，试试「全部」。' : 'No results in this category. Try All.');
     list.replaceChildren(...firstPage(matches).slice(0, limit).map(entry=>entry.create()));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
@@ -222,11 +227,25 @@ for (const tab of results.querySelectorAll<HTMLButtonElement>('[data-scope]')){
     void update();
   };
 }
+// Only an activated result gets a return point. Never put header queries in another page's URL.
+type ReturnPoint = { query:string; scope:string; limit:number; href:string };
+function forgetReturn(){
+  if(!history.state?.libraryReturn)return;
+  const {libraryReturn,...rest}=history.state;
+  history.replaceState(rest,'');
+}
+list.addEventListener('click',event=>{
+  const link=(event.target as Element).closest('a');
+  if (!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const libraryReturn:ReturnPoint={query:search.value.trim(),scope,limit,href:link.href};
+  history.replaceState({...history.state,libraryReturn},'');
+});
 function allScopes(){
   scope='all';
   results.querySelectorAll<HTMLElement>('[data-scope]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.scope==='all')));
 }
 function clear() {
+  forgetReturn();
   allScopes();
   search.value = '';
   limit = batch;
@@ -245,6 +264,7 @@ more.addEventListener('click', async () => {
   list.querySelectorAll('a')[before]?.focus();
 });
 function schedule(){
+  forgetReturn();
   cancelDelay();
   revision++;
   limit=batch;
@@ -282,8 +302,8 @@ search.addEventListener('keydown', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || (event.key==='/' && document.getElementById('tool-search-input'))) return;
-  if (event.isComposing || event.altKey || (event.ctrlKey || event.metaKey ? event.key.toLowerCase()!=='k' : event.key!=='/')) return;
-  if ((event.target as Element).closest('input,textarea,select,[contenteditable]')) return;
+  if (event.isComposing || event.keyCode===229 || event.altKey || (event.ctrlKey || event.metaKey ? event.key.toLowerCase()!=='k' : event.key!=='/')) return;
+  if (!(event.target instanceof Element) || event.target.closest('input,textarea,select,[contenteditable],[role="textbox"]')) return;
   event.preventDefault();
   search.focus();
 });
@@ -301,6 +321,31 @@ if (!home) {
   });
   search.addEventListener('focus',()=>{if(search.value)void update()});
 }
-if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
-if (location.hash === '#library-search') search.focus();
-void update();
+async function restoreSearch(){
+  const point=history.state?.libraryReturn as ReturnPoint|undefined;
+  forgetReturn();
+  if(point && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type==='back_forward'){
+    search.value=point.query.slice(0,100);
+    scope=point.scope;
+    limit=point.limit;
+    results.querySelectorAll<HTMLElement>('[data-scope]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.scope===scope)));
+    const task=update(),seq=revision;
+    await task;
+    if(seq!==revision)return;
+    const link=[...list.querySelectorAll('a')].find(el=>el.href===point.href);
+    if(link){link.focus({preventScroll:true});link.scrollIntoView({block:'nearest'});}
+    else search.focus();
+    return;
+  }
+  if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
+  if (location.hash === '#library-search') search.focus();
+  void update();
+}
+window.addEventListener('pageshow',e=>{
+  if(e.persisted && history.state?.libraryReturn){
+    const link=[...list.querySelectorAll('a')].find(el=>el.href===history.state.libraryReturn.href);
+    forgetReturn();
+    link?.focus({preventScroll:true});
+  }
+});
+void restoreSearch();

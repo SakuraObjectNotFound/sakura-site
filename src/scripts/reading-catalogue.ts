@@ -46,8 +46,31 @@ async function setup(library: HTMLElement) {
     list.append(chunk); shown = list.children.length; more.hidden = shown >= matches.length;
     if (focus) first?.focus();
   }
+  // Save only a catalogue link and its viewport position on this history entry.
+  type Place = { href:string; shown:number; top:number };
+  list.addEventListener('click',event=>{
+    const link=(event.target as Element).closest('a');
+    if (!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const readingPlace:Place={href:link.href,shown,top:link.getBoundingClientRect().top};
+    history.replaceState({...history.state,readingPlace},'');
+  });
+  function takePlace():Place|undefined {
+    if(!history.state?.readingPlace)return;
+    const {readingPlace,...rest}=history.state;
+    history.replaceState(rest,'');
+    return readingPlace;
+  }
+  function refocus(place:Place){
+    const target=[...list.querySelectorAll('a')].find(a=>a.href===place.href);
+    if(!target)return;
+    target.focus({preventScroll:true});
+    const rect=target.getBoundingClientRect();
+    const y=Math.max(90,Math.min(place.top,innerHeight-rect.height-80));
+    window.scrollBy({top:rect.top-y,behavior:'instant'});
+  }
   async function filter() {
     const request = ++revision;
+    const place=takePlace();
     const q = search.value.trim();
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
@@ -70,12 +93,22 @@ async function setup(library: HTMLElement) {
         ? (zh ? `找到 ${matches.length} 篇` : `${matches.length} matching selection${matches.length === 1 ? '' : 's'}`)
         : (zh ? '没有找到，试试作者名或较短的关键词。' : 'No matches. Try an author or a shorter search term.');
       append();
+      if(place && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type==='back_forward'){
+        while(shown<Math.min(place.shown,matches.length))append();
+        requestAnimationFrame(()=>{if(request===revision)refocus(place)});
+      }
     } catch {
       if (request !== revision) return;
       status.value = zh ? '搜索索引暂时未能载入。你也可以按下方分类浏览。' : 'The search index could not load. You can browse the shelves below.';
       retry.hidden = false;
     }
   }
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted){
+      const place=takePlace();
+      if(place)requestAnimationFrame(()=>refocus(place));
+    }
+  });
   search.addEventListener('input', filter);
   more.addEventListener('click', () => append(true));
   retry.addEventListener('click', filter);

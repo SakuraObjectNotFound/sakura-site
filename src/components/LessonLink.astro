@@ -18,7 +18,7 @@ const next=path?.steps[index+1];
    <p>{current.check}</p>
  </details>:<p>{current.task}</p>}
  <div>
-   <label hidden><input type="checkbox" data-lesson-done={current.id}/>{t('已学完','Done')}</label>
+   <label hidden><input type="checkbox" data-lesson-done={current.id}/>{path.id==='ai'?t('已读','Read'):t('已学完','Done')}</label>
    <a data-complete-next={path.id==='ai'?'ai':undefined} href={root+(next?.href??path.next)}><span>{t('下一步','Next')}</span> · {next?.title??path.nextLabel} →</a>
  </div>
  {path.id==='ai'&&!next&&<p class="branches">{t('还没写过程序？','New to programming?')} <a href={root+'learn/#java'}>{t('Java 起步','Java basics')}</a> · <a href={root+'learn/#coding'}>{t('Python 起步','Python basics')}</a></p>}
@@ -49,7 +49,7 @@ const next=path?.steps[index+1];
    const zh=document.documentElement.lang.startsWith('zh');
    function action(){
      if(label) label.textContent=box!.checked||box!.parentElement!.hidden
-       ?(zh?'下一步':'Next'):(zh?'学完并继续':'Mark done and continue');
+       ?(zh?'下一步':'Next'):(zh?'标为已读并继续':'Mark as read and continue');
    }
    function refresh(){
      try{box!.checked=read().has(id);box!.parentElement!.hidden=false}

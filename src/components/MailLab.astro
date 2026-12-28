@@ -44,16 +44,46 @@ const options = [
     {options.map(([id, label]) => <button type="button" data-answer={id} aria-pressed="false">{label}</button>)}
   </div>
   <p role="status" aria-atomic="true"></p>
+  <small data-mail-score aria-live="polite"></small>
+  <button type="button" data-mail-clear hidden>{t('清除实验记录','Clear lab results')}</button>
   <noscript>{t('先在纸上写下判断，再与下文的表格核对。','Write down your answer and compare it with the table below.')}</noscript>
 </section>
 <script>
+  import { mailKeys, mailProgress } from '../scripts/mail-progress';
   const mailLab = document.getElementById('mail-lab');
   if (mailLab) {
     const messages = [...mailLab.querySelectorAll<HTMLElement>('[data-mail]')];
     const toggle = mailLab.querySelector<HTMLButtonElement>('[data-switch]')!;
     const choices = [...mailLab.querySelectorAll<HTMLButtonElement>('[data-answer]')];
     const feedback = mailLab.querySelector<HTMLElement>('[role=status]')!;
-    let index = 0;
+    const zh=mailLab.dataset.lang==='zh';
+    const score=mailLab.querySelector<HTMLElement>('[data-mail-score]')!;
+    const clear=mailLab.querySelector<HTMLButtonElement>('[data-mail-clear]')!;
+    const local=new Map<string,string>();
+    function renderScore(){
+      const result=mailProgress(key=>{
+        if(local.has(key))return local.get(key);
+        try{return localStorage.getItem(key)}catch{return null}
+      },zh);
+      score.textContent=result.label+(local.size?(zh?' · 仅本页':' · This page only'):'');
+      clear.hidden=result.count===0&&result.index===0&&!result.retry;
+      return result.index;
+    }
+    let index = Math.max(0,renderScore());
+    messages.forEach((el,i)=>el.hidden=i!==index);
+    toggle.textContent=messages[index].dataset.next!;
+    window.addEventListener('pageshow',renderScore);
+    clear.onclick=()=>{
+      if(!confirm(zh?'清除两封邮件的答题记录？已读标记不变。':'Clear both email results and keep your reading progress?'))return;
+      try{for(const key of mailKeys)localStorage.removeItem(key)}
+      catch{score.textContent=zh?'无法清除本机记录。':'Could not clear local results.';return}
+      local.clear();select();renderScore();
+      feedback.textContent='';
+      delete feedback.dataset.result;
+    };
+    window.addEventListener('storage',event=>{
+      if(event.key===null||mailKeys.some(k=>k===event.key))renderScore();
+    });
     function select(choice?: HTMLButtonElement) {
       for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
     }
@@ -74,6 +104,10 @@ const options = [
         const current = messages[index].dataset;
         const ok = choice.dataset.answer === current.answerKey;
         feedback.dataset.result = ok ? 'correct' : 'retry';
+        const key=mailKeys[index];
+        try{localStorage.setItem(key,feedback.dataset.result);local.delete(key)}
+        catch{local.set(key,feedback.dataset.result)}
+        renderScore();
         feedback.textContent = ok ? current.feedback! : choice.dataset.answer === 'assigned'
           ? (mailLab!.dataset.lang === 'zh'
               ? '林琳接到的是核对海报的任务。试着只看印刷厂那一句。'
@@ -90,6 +124,7 @@ const options = [
     font: 1rem/1.65 var(--desk-sans); color:var(--desk-text); overflow-wrap:anywhere;
   }
   #mail-lab [hidden]{display:none}
+  #mail-lab [data-mail-clear]{margin-left:.75rem;min-height:40px;background:none;border:0;color:var(--desk-green);text-decoration:underline;cursor:pointer}
   .mail-head {display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;justify-content:space-between}
   .mail-head strong {color:var(--desk-ink);font-size:1.12em;line-height:1.3}
   #mail-lab p {font:inherit;color:inherit;margin:8px 0 12px}

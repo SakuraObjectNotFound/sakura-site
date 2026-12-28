@@ -102,6 +102,30 @@ a.desk-primary:hover,.front .desk-primary:hover {background:#a53820;color:white}
 .handy-tools a:hover {background:var(--surface-2)}
 .handy-tools svg {color:var(--accent)}
 .home-resume {display:none}
+.front .home-resume[data-learning]{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--desk-side);font-size:15px
+}
+.front .home-resume[data-learning] a:first-child{color:var(--desk-green);font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.front .home-resume[data-learning] a+a{flex:none;font-size:13px}
+.home-resume[data-learning]+.start-now{display:none}
+.start-now,.start-now div,.start-now a{display:flex;align-items:center;gap:8px}
+.start-now{justify-content:space-between;font-size:16px;margin:-7px 0 12px}
+.start-now div{gap:clamp(14px,2.2vw,36px)}
+.start-now a{font-size:15px;min-height:40px;color:var(--desk-green);font-weight:600}
+.start-now a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:920px){
+ .start-now{display:block;font-size:15px;margin:0 0 7px}
+ .start-now div{justify-content:space-between;max-width:445px}
+ .start-now a{font-size:14px;gap:5px}
+}
+@media(max-width:415px){
+ .start-now div{gap:4px}
+ .start-now a,.front .home-resume[data-learning]{font-size:13px}
+}
+@media(max-width:374px){
+ .start-now a svg{display:none}
+}
 [data-theme=dark] .hero {--sky:#222a34;color:#fff2db;background:var(--sky)}
 
 [data-theme=dark] .hero picture {filter:brightness(.77)}

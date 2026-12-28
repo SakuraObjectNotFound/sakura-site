@@ -12,6 +12,22 @@ toggle?.addEventListener('click', () => {
 });
 
 const siteHeader = document.querySelector('.site-header');
+if (location.pathname === '/' && /^zh(?:-|$)/i.test(navigator.language)) {
+  const language = siteHeader?.querySelector('[data-language-target="zh"]');
+  function showLanguageChoice() {
+    if (!language) return;
+    try {
+      const suggest = !localStorage.getItem('site-language');
+      language.textContent = suggest ? '用中文阅读' : '中文';
+      language.toggleAttribute('data-suggest', suggest);
+    } catch { /* Keep the ordinary language switch. */ }
+  }
+  showLanguageChoice();
+  window.addEventListener('pageshow', showLanguageChoice);
+  window.addEventListener('storage', event => {
+    if (event.key === 'site-language' || event.key === null) showLanguageChoice();
+  });
+}
 const navToggle = document.getElementById('nav-toggle');
 const siteNav = document.getElementById('site-nav');
 if (siteHeader?.hasAttribute('data-shared-section')) {

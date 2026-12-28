@@ -1,3 +1,4 @@
+import {energySearch} from './energy-search.js';
 const hub=document.querySelector<HTMLElement>('[data-energy]')!;
 const zh=hub.dataset.lang==='zh';
 const t=(a:string,b:string)=>zh?a:b;
@@ -19,23 +20,30 @@ time.oninput=update;
 get('.meter-control').hidden=false;
 update();
 const query=get<HTMLInputElement>('[data-energy-search]');
-const groups=[...hub.querySelectorAll<HTMLElement>('[data-series]')];
+const groups=[...hub.querySelectorAll<HTMLElement>('[data-series]')].map(group=>({
+  group,list:group.querySelector('ol')!,
+  articles:[...group.querySelectorAll('li')].map(li=>({
+    li,title:li.querySelector('b')!.textContent,keywords:li.dataset.tags??'',
+    summary:li.querySelector('small')!.textContent+' '+(li.dataset.extra??'')
+  }))
+}));
 const reset=()=>{
   query.value='';
   search();
 };
 function search(){
-  const terms=query.value.trim().toLowerCase().split(/\s+/);
+  const score=energySearch(query.value);
   let count=0;
-  for(const group of groups){
-    let n=0;
-    for(const li of group.querySelectorAll('li')){
-      const text=(li.textContent+' '+li.dataset.tags).toLowerCase();
-      li.hidden=!terms.every(term=>text.includes(term));
-      if(!li.hidden)n++;
-    }
-    group.hidden=n===0;
-    count+=n;
+  for(const {group,articles,list} of groups){
+    const ranked=articles.map(({li,title,keywords,summary})=>({
+      li,rank:score(title,keywords,summary,group.dataset.category??'')
+    })).sort((a,b)=>b.rank-a.rank);
+    group.hidden=ranked[0].rank<0;
+    ranked.forEach(({li,rank},i)=>{
+      li.hidden=rank<0;
+      if(rank>=0)count++;
+      if(list.children[i]!==li)list.insertBefore(li,list.children[i]);
+    });
   }
   get('[data-found]').textContent=count?count+t(' 篇',' articles'):t('没有匹配，试试换个词。','No matches. Try a shorter term.');
 }

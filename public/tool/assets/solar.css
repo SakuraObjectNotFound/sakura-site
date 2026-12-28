@@ -1,5 +1,11 @@
 .solar{
  margin:auto;max-width:1080px;padding:26px clamp(14px,3vw,40px) 64px;color:var(--desk-ink);font:16px/1.65 var(--desk-sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+ & #leave-month{width:min(480px,92vw);box-sizing:border-box;background:var(--desk-bg);color:var(--desk-ink);border-radius:12px;border:1px solid var(--desk-line);padding:20px;max-height:90dvh;overflow:auto}
+ & #leave-month::backdrop{background:#14242766}
+ & .s-plan{padding:10px 16px;background:var(--desk-side);border-radius:10px;margin-block:12px}
+ & .s-plan p,& .s-plan details{margin:5px 0}
+ & .s-plan ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:4px 20px;padding-inline-start:20px;margin:8px 0}
+ & #bills{scroll-margin-top:100px}
  & [hidden]{display:none!important}
  & :is(p,h1,h2,h3){margin:0}
  & p{color:var(--desk-text);margin-block:8px 15px}

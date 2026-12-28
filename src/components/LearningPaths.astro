@@ -37,7 +37,14 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
 <BaseLayout {lang} {title} {description}>
  <div class="shell learning" data-ai-key={aiProgressKey} data-code-key={codeStepKey}>
   <header class="learn-intro">
-   <div><h1>{title}</h1><p>{description}</p></div>
+   <div>
+    <h1>{title}</h1><p>{description}</p>
+    <div class="learn-resume" hidden>
+     <strong data-resume-title></strong>
+     <a data-resume-step></a>
+     <button type="button">{t('换路线','Change path')}</button>
+    </div>
+   </div>
    <svg class="flight" viewBox="0 0 318 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
     <path d="M8 85Q57 35 108 68C185 119 181 17 140 45C96 76 205 95 242 52" stroke-dasharray="5 7" stroke="var(--desk-green)"/>
     <circle cx="9" cy="86" r="6" fill="#efb965" stroke="#16323c"/>
@@ -49,7 +56,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
   <div class="learn-grid">
    <aside class="learn-picker">
     <nav aria-label={title}>
-    {lessons.map(item=><a href={'#'+item.id} data-path-choice={item.id}>
+    {lessons.map(item=><a href={'#'+item.id} data-path-choice={item.id} data-name={item.name}>
       <Icon name={item.icon} size={21}/><span>{item.name}<small>{item.level}</small></span>
       <b data-total>{'0/'+item.steps.length}</b>
     </a>)}
@@ -93,9 +100,10 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
           <div class="step-main">
            <div class="step-title"><strong>{step.title}</strong>
              {graded?<span class="passed" hidden>{t('已通过','Passed')}</span>:
-               <label hidden><input type="checkbox" />{t('已学完','Done')}</label>}
+               <label hidden><input type="checkbox" />{item.id==='ai'?t('已读','Read'):t('已学完','Done')}</label>}
            </div>
            <p>{step.task}</p>
+           {step.id==='mail'&&<a class="mail-progress" data-mail-progress href={root+step.href+'#mail-lab'} hidden></a>}
            {step.topic&&<a class="lesson-reading" href={root+step.topic}><Icon name="book-open" size={16}/>{t('配套文章','Reading')} · {step.article}</a>}
            <div class="step-actions">
             <a data-open-step href={root+step.href}>{graded?t('打开练习','Open exercise'):step.href.startsWith('tool/')?t('打开工具','Open tool'):t('读文章','Read')} <Icon name="arrow-right" size={15}/></a>

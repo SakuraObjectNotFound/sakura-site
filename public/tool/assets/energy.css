@@ -48,6 +48,10 @@
 .energy-tools [data-breakdown] div{overflow-wrap:anywhere}
 
 .energy-tools .basis{display:block;margin-top:12px}
+.energy-tools :is(.ticket,.reference) details{margin-top:12px}
+.energy-tools :is(.ticket,.reference) summary{cursor:pointer;color:var(--desk-green);font-weight:600}
+.energy-tools :is(.ticket,.reference) details div,.energy-tools [data-changes]{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42dvh;overflow:auto;margin-top:8px;font-size:.95rem}
+.energy-tools [data-changes]{color:var(--desk-green)}
 .energy-tools .reference{margin:16px 0;padding:14px;border:1px solid var(--desk-line);border-radius:10px}
 .energy-tools [data-previous]{max-height:265px;overflow:auto;white-space:pre-wrap;font-size:.95rem;margin-top:8px}
 .energy-tools [data-remove]{margin-inline-start:12px}

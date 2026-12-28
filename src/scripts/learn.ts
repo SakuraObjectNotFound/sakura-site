@@ -1,4 +1,6 @@
 import { practiceHref, practiceLanguage, rememberLanguage } from '../lab/practice-language';
+import { mailProgress } from './mail-progress';
+import { choosePath } from './learning-resume';
 
 const hub=document.querySelector<HTMLElement>('.learning')!;
 const paths=[...hub.querySelectorAll<HTMLElement>('[data-path]')];
@@ -7,6 +9,13 @@ const zh=document.documentElement.lang.startsWith('zh');
 const t=(a:string,b:string)=>zh?a:b;
 const marks='sakura:steps:v1', last='sakura:last-path:v1';
 const hint=hub.querySelector('[data-local]')!;
+const resume=hub.querySelector<HTMLElement>('.learn-resume')!;
+const mail=hub.querySelector<HTMLAnchorElement>('[data-mail-progress]')!;
+resume.querySelector('button')!.onclick=()=>{
+  const active=choices.find(a=>a.hasAttribute('aria-current'))??choices[0];
+  active.focus({preventScroll:true});
+  hub.querySelector('.learn-picker')!.scrollIntoView({block:'start'});
+};
 const session=new Map<string,string>();
 function storageError(){
   hint.textContent=t('浏览器存储不可用，离开后进度可能丢失。','Storage unavailable. Progress may be lost on leaving this page.');
@@ -49,6 +58,10 @@ function sync(){
     ? t('检查示例输出。通过后可再试下方的边界情况。','Checks the sample output. Try the boundary case afterwards.')
     : t('检查示例和另外两组输入。','Checks the sample and two extra inputs.');
   const manual=values(marks);
+  const experiment=mailProgress(read,zh);
+  mail.hidden=false;
+  mail.textContent=experiment.label+(experiment.index<0?t(' · 再练一次',' · Repeat'):
+    t(' · 回到第'+(experiment.index+1)+'封',' · Open email '+(experiment.index+1)))+' →';
   const code=values(hub.dataset.codeKey!+suffix);
   const ai=values(hub.dataset.aiKey!+suffix);
   for(const [i,section] of paths.entries()){
@@ -83,7 +96,8 @@ function sync(){
     }
     choices[i].querySelector('[data-total]')!.textContent=count+'/'+steps.length;
     section.querySelector('progress')!.value=count;
-    section.querySelector('[data-count]')!.textContent=(section.dataset.mark==='graded'?t('已通过 ','Passed '):t('已学完 ','Completed '))+count+' / '+steps.length;
+    section.querySelector('[data-count]')!.textContent=(section.dataset.mark==='graded'?t('已通过 ','Passed '):
+      id==='ai'?t('已读 ','Read '):t('已学完 ','Completed '))+count+' / '+steps.length;
     const link=section.querySelector<HTMLAnchorElement>('[data-continue]')!;
     const end=section.querySelector<HTMLAnchorElement>('[data-next]')!;
     if (id==='practice') {
@@ -100,17 +114,36 @@ function sync(){
     link.href=next?.dataset.href??end.href;
     link.textContent=next?(count?t('继续 · ','Resume · ')+next.querySelector('strong')!.textContent:t('开始第一步','Start here'))+' →':end.textContent;
   }
+  updateResume();
+}
+function inProgress(section:HTMLElement){
+  const bar=section.querySelector('progress')!;
+  return bar.value>0&&bar.value<bar.max;
+}
+function updateResume(){
+  const active=paths.find(section=>!section.hidden&&inProgress(section));
+  resume.hidden=!active;
+  if(!active)return;
+  const bar=active.querySelector('progress')!;
+  const next=active.querySelector<HTMLAnchorElement>('[data-continue]')!;
+  const solo=active.dataset.mark==='graded'&&new URLSearchParams(location.search).get('study')==='solo';
+  resume.querySelector('[data-resume-title]')!.textContent=choices[paths.indexOf(active)].dataset.name+
+    ' · '+bar.value+'/'+bar.max+(solo?t(' · 独立练习',' · Solo'):'');
+  const link=resume.querySelector<HTMLAnchorElement>('[data-resume-step]')!;
+  link.setAttribute('href',next.getAttribute('href')!);
+  link.textContent=next.textContent;
 }
 function select(focus=false){
   const hash=location.hash.slice(1);
   const target=document.getElementById(hash);
-  const selected=target?.closest<HTMLElement>('[data-path]')??paths.find(row=>row.id===read(last))??paths[0];
+  const selected=target?.closest<HTMLElement>('[data-path]')??choosePath(paths,read(last),inProgress);
   for(const [i,row] of paths.entries()){
     row.hidden=row!==selected;
     if(!row.hidden)choices[i].setAttribute('aria-current','page');
     else choices[i].removeAttribute('aria-current');
   }
   write(last,selected.id);
+  updateResume();
   if(target?.matches('.stage-name'))target.scrollIntoView();
   else if(focus){
     selected.querySelector('h2')!.focus({preventScroll:true});

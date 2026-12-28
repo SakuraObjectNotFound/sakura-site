@@ -145,6 +145,8 @@ const lab = labs[slug];
         case 'gps-four-satellites': {
           const left = 300 + a, right = 700 + a + b;
           message = t('测得 ', 'Measured ') + left + ' m / ' + right + ' m · ' + t('估计离左端 ', 'Estimate from left ') + ((1000+left-right)/2) + ' m';
+          if (b) message += t(`。右侧多算 ${b} 米，为什么位置只偏了 ${b/2} 米？`,
+            `. Why does an extra ${b} m on the right shift the position by only ${b/2} m?`);
           break;
         }
         case 'why-wheels-turn-backwards': {
@@ -168,6 +170,27 @@ const lab = labs[slug];
         }
       }
       lab.querySelector('output')!.textContent = message;
+    }
+    if (lab.dataset.lab === 'gps-four-satellites') {
+      // Only carry the two public example values across a language switch in this tab.
+      const key='gps:language:v1';
+      try {
+        const handoff=JSON.parse(sessionStorage.getItem(key) || 'null');
+        sessionStorage.removeItem(key);
+        if (handoff?.path === location.pathname && Date.now() - handoff.time < 120000 &&
+            inputs.every((el,i) => Number.isInteger(handoff.values?.[i]) &&
+              handoff.values[i] >= Number(el.min) && handoff.values[i] <= Number(el.max))) {
+          inputs.forEach((el,i) => el.valueAsNumber=handoff.values[i]);
+        }
+      } catch { /* Keep defaults when storage is unavailable. */ }
+      document.addEventListener('click', event => {
+        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        try {
+          sessionStorage.setItem(key, JSON.stringify({path:link.pathname,time:Date.now(),values:inputs.map(el=>el.valueAsNumber)}));
+        } catch { /* Language switching also works without storage. */ }
+      });
+      window.addEventListener('pageshow',update);
     }
     for (const range of inputs) {
       const group = range.closest('.measure')!;

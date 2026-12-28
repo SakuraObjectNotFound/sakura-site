@@ -21,7 +21,7 @@ const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   type = 'website',
-  image = '/og-default.png',
+  image,
   lang = 'en',
   rss = '/rss.xml',
 } = Astro.props;
@@ -36,7 +36,12 @@ const chinesePath = englishPath === '/' ? '/zh/' : '/zh' + englishPath;
 const hasLanguagePair = !['/404', '/404/'].includes(englishPath);
 const englishAlternate = new URL(englishPath, site);
 const chineseAlternate = new URL(chinesePath, site);
-const ogImage = new URL(image, site);
+const card = new Map([
+  ['/blog/gps-four-satellites/', 'gps'],
+  ['/blog/trace-a-loop/', 'java'],
+  ['/energy/solar/', 'solar'],
+]).get(englishPath);
+const ogImage = new URL(image ?? (card ? `/share/${card}-${lang}.jpg` : '/og-default.png'), site);
 ---
 
 <!doctype html>
@@ -67,6 +72,7 @@ const ogImage = new URL(image, site);
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />

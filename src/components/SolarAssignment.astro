@@ -63,6 +63,21 @@ const files=[['raw','原始月表','Source data'],['evidence','补录凭证','Re
    </aside>
    <div>
     <p class="mc-local" data-local>{t('草稿只存在本浏览器，中英文共用。数值不写单位和千位分隔符，可保留两位小数。','Drafts stay in this browser across languages. Omit units and thousands separators. Two decimal places are enough.')}</p>
+    <div class="mc-review" hidden data-review role="status">
+     <span>{t('其他页面也改过这些字段，本页保留副本。','Another tab changed these fields. This tab has a separate copy.')}</span>
+     <button type="button" data-compare>{t('核对两份草稿','Compare drafts')}</button>
+    </div>
+    <dialog data-conflict aria-labelledby="mc-conflict-title">
+     <h2 id="mc-conflict-title">{t('核对草稿差异','Review draft changes')}</h2>
+     <p data-conflict-tip></p>
+     <div data-differences></div>
+     <div class="mc-files">
+      <button type="button" data-backup>{t('导出两份副本','Export both copies')}</button>
+      <button type="button" data-defer>{t('稍后处理','Decide later')}</button>
+      <button type="button" data-choose="remote">{t('采用另一个页面','Use other tab')}</button>
+      <button type="button" data-choose="local">{t('采用本页','Use this tab')}</button>
+     </div>
+    </dialog>
     {[0,1].map(i=><section id={'phase-'+(i+1)} hidden={i===1}>
       <h2 tabindex="-1">{i===0?t('提交运行方案','File your operating plan'):t('核表与经营复盘','Reconcile and review')}</h2>
       <p>{i===0?t('用月度工作台载入江湾原表，按凭证补空。自行选择样机并运行全月。','Load Jiangwan’s raw records in the workbench and apply receipts. Choose your unit and run the entire month before using the meter.'):t('用独立双向电表核对推演。两方向记录都是时段电量，任一方向误差大于 0.000001 kWh 就算该格不符。','Check your replay against the independent interval meter. Flag an interval if either direction differs by more than 0.000001 kWh.')}</p>

@@ -1,5 +1,6 @@
 ---
 import UtilityLayout from '../layouts/UtilityLayout.astro';
+import {groups} from '../data/solar-assignment.js';
 import {solarTools} from '../data/solar-tools';
 import {terms,cabinets} from '../scripts/solar-month';
 interface Props {lang:'zh'|'en'}
@@ -40,6 +41,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
     </div>
     <div class="s-panel s-custom">
      <h3>{t('用自己的月表','Use your own month')}</h3>
+     <p class="s-fine">{t('本地文件只在本页处理。离开或切换语言前，请下载结果。','Local files stay on this page. Download results before leaving or switching languages.')}</p>
      <label>{t('月表 CSV','Monthly CSV')}<input id="source" type="file" accept=".csv,text/csv"/></label>
      <label>{t('补录凭证 CSV，可选','Optional receipt CSV')}<input id="proof" type="file" accept=".csv,text/csv" disabled/></label>
      <details><summary>{t('格式、单位与限制','Formats, units and limits')}</summary>
@@ -74,7 +76,16 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
    <p role="status" data-status="run">{t('须先通过月表校验。','Validate a complete month first.')}</p>
    <div id="results" hidden>
     <div class="s-totals" id="metrics"></div>
-    <a class="s-return" href="#bill">{t('继续核对电表','Continue to meter check')} ↓</a>
+    <div id="plan-next" class="s-plan" hidden>
+     <a class="s-return" href={root+'energy/solar/#phase-1'} target="_blank" rel="noopener">{t('返回工单提交方案','Return to file your plan')} ↗</a>
+     <p>{t('若工单已打开，切回原标签即可。提交后在本页核表。','Already have the worksheet open? File there, then check the meter here.')}</p>
+     <details><summary id="remaining"></summary>
+      <ul>{groups.slice(0,2).flatMap(group=>group.items).map(([key,cn,en])=>
+       <li data-entry={key}>{t(cn as string,en as string)}</li>)}</ul>
+     </details>
+    </div>
+    <a id="next-meter" class="s-return" href="#bill" hidden>{t('继续核对电表','Continue to meter check')} ↓</a>
+    <a id="next-results" class="s-return" href="#bills">{t('查看月度对照','View monthly comparison')} ↓</a>
     <h3>{t('每天的最高购电功率','Daily peak grid imports')} · kW</h3>
     <p>{t('选一根柱看当天 96 点。斜纹表示当天有停机。','Select a bar for 96 intervals. Hatching marks days with downtime.')}</p>
     <div id="days"></div>
@@ -101,7 +112,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
    <h2>{t('把结算表和计划分开看','Compare meter and model')}</h2>
    <p>{t('三列为时段起点、正向购电量、反向上网电量，单位 kWh，逐格填电量，不填累计表底。任一方向相差超过 0.000001 kWh 就标记待核。','Use start, imported kWh and exported kWh in each interval. Use interval energy, not cumulative registers. Hold differences above 0.000001 kWh in either direction.')}</p>
    <code>time,import_kwh,export_kwh</code>
-   <p id="locked" hidden>{t('请在原工单提交运行方案后再来核表。','File the plan in your original project tab to unlock meter checks.')}</p>
+   <p id="locked" hidden>{t('先回原工单提交方案。','File your plan before checking the meter.')} <a href={root+'energy/solar/#phase-1'} target="_blank" rel="noopener">{t('打开工单','Open worksheet')} ↗</a></p>
    <div class="s-actions" id="meter-controls"><button id="meter-demo" disabled>{t('核对江湾双向表','Check Jiangwan meter')}</button>
    <label>{t('或选择表计 CSV','Or choose meter CSV')}<input id="meter" type="file" accept=".csv,text/csv" disabled/></label></div>
    <p data-status="meter" role="status">{t('请先推演。','Run dispatch first.')}</p>
@@ -121,8 +132,18 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
     </details>
     <button type="button" id="summary-file" class="s-alt">{t('导出月度对照','Export comparison')} ↓</button>
    </div>
-   <p class="s-fine">{t('模拟合同，简化为固定效率。无自耗、衰减、税费或余额折价，不推算回本期。切换页面会清空本页文件与计算，请先下载。','Simulated contract and fixed efficiencies. No auxiliary load, degradation, tax or terminal credit. No payback projection. Download before leaving. Files and calculations stay on this page.')}</p>
+   <p class="s-fine">{t('模拟合同，简化为固定效率。无自耗、衰减、税费或余额折价，不推算回本期。换语言可复算内置样例。导入文件后请先下载结果。','Simulated contract and fixed efficiencies. No auxiliary load, degradation, tax or terminal credit. No payback projection. Built-in examples replay across languages. Download results before leaving if you import files.')}</p>
   </section>
+  <dialog id="leave-month" aria-labelledby="leave-heading">
+   <h2 id="leave-heading">{t('离开月度工作台？','Leave this workbench?')}</h2>
+   <p>{t('文件只留在本页。离开后需要重新导入和计算。','Files stay on this page. Leaving requires importing and running again.')}</p>
+   <div class="s-actions">
+    <button type="button" id="stay">{t('取消','Cancel')}</button>
+    <button type="button" class="s-alt" id="save-first">{t('先下载','Download first')}</button>
+    <button type="button" class="s-alt" id="leave">{t('确认离开','Leave page')}</button>
+   </div>
+   <p id="save-note" role="status" class="s-fine"></p>
+  </dialog>
  </main>
 </UtilityLayout>
 <script>import '../scripts/solar-tools.js';</script>

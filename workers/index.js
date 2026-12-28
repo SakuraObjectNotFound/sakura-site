@@ -16,7 +16,22 @@ export default {
     if (controller.cron === '15 0 * * *') await runDaily(env);
   },
   async fetch(request, env, ctx) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
+    // A shared editor also hosts Python, algorithms and scratchpads. Only Java course links get this card.
+    if (path === '/ai/lab/code/' || path === '/zh/ai/lab/code/') {
+      const response = await env.ASSETS.fetch(request);
+      if (request.method !== 'GET' || response.status !== 200 || url.searchParams.get('path') !== 'java') return response;
+      const zh = path.startsWith('/zh/');
+      const image = 'https://objectnotfound.top/share/java-' + (zh ? 'zh' : 'en') + '.jpg';
+      const title = (zh ? 'Java 起步 · 在线编程' : 'Java basics · Code in your browser') + ' | objectnotfound';
+      const content = value => ({ element: element => { element.setAttribute('content', value); } });
+      return new HTMLRewriter()
+        .on('meta[property="og:image"], meta[name="twitter:image"]', content(image))
+        .on('meta[property="og:title"], meta[name="twitter:title"]', content(title))
+        .on('meta[property="og:url"]', content('https://objectnotfound.top' + path + '?path=java'))
+        .transform(response);
+    }
     if (path === '/api/energy') return energyIndex(request, env.NEWS_INBOX);
     if (path === '/api/codex-reset') return codexEvents(request, ctx, env);
     if (path.startsWith('/sakura-data/')) return new Response(null,{status:404});

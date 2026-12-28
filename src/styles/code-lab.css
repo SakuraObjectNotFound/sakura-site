@@ -161,3 +161,14 @@
 #lab-solo{color:var(--desk-green);padding-inline-end:.75rem}
 #lab-basics{display:block;font-size:.87rem;margin-top:.35rem}
 .workbench #lab-basics[hidden],.workbench #lab-solution[hidden],.workbench #lab-demo[hidden]{display:none}
+#lab-conflict{padding:.8rem;background:var(--desk-soft);color:var(--desk-ink);font:14px/1.6 var(--desk-sans);scroll-margin-top:calc(var(--bar) + 66px)}
+#lab-conflict p{margin:0}
+#lab-compare summary{padding-block:10px}
+#lab-conflict>div{display:flex;flex-wrap:wrap;gap:8px}
+#lab-compare>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+#lab-compare section{min-width:0}
+#lab-compare pre{max-height:32dvh;background:var(--desk-bg);white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;padding:8px;font:13px/1.5 monospace}
+#lab-save-next{margin:0 0 .65rem;background:var(--desk-green);color:var(--desk-bg);border-color:transparent;font-weight:600}
+#lab-save-next:not([hidden])~#lab-next{border-color:var(--desk-line);font-weight:400}
+#lab-code-status{font-size:14px;font-weight:600}
+.lab-foot button,#lab-conflict button,#lab-save-next,#lab-next{min-height:42px}

@@ -65,13 +65,16 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
       <div class="ticket">
        <div role="status" aria-live="polite"><strong data-total></strong><div data-breakdown></div></div>
        {tool.id!=='topics'&&<small>{t('结果最多显示六位小数。','Results show up to six decimal places.')}</small>}
+       <details data-assumptions hidden><summary>{t('完整输入与计算条件','All inputs and assumptions')}</summary><div></div></details>
        <button type="button" data-copy>{t('复制结果','Copy result')}</button>
        <button type="button" data-pin>{t('留作对照','Keep for comparison')}</button>
        <small data-copied role="status"></small>
       </div>
       <aside class="reference" hidden><b>{t('上次保留的结果','Saved comparison')}</b>
        <button type="button" data-remove>{t('移除','Remove')}</button>
+       <p data-changes></p>
        <div data-previous></div>
+       <details><summary>{t('保留的输入与计算条件','Saved inputs and assumptions')}</summary><div data-saved></div></details>
       </aside>
       <div class="handback">
        {tool.lessons.filter(id=>id.startsWith('station-')).map(id=><a href={root+'energy/station/#step-'+Number(id.slice(-2))}>{t('整站实战','Site project')} · {posts.find(x=>x.id===id)!.title} →</a>)}
@@ -125,12 +128,31 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   const basis=box.querySelector<HTMLSelectElement>('[data-basis]');
   const pin=box.querySelector<HTMLButtonElement>('[data-pin]')!;
   const reference=box.querySelector<HTMLElement>('.reference')!;
+  const assumptions=box.querySelector<HTMLDetailsElement>('[data-assumptions]')!;
+  const description=assumptions.querySelector('div')!;
+  const changes=reference.querySelector('[data-changes]')!;
+  const saved=reference.querySelector('[data-saved]')!;
+  let report='',inputs:Map<string,string>=new Map(),previous:Map<string,string>|undefined;
+  function compare(){
+    if(!previous)return;
+    const lines:string[]=[];
+    for(const name of new Set([...previous.keys(),...inputs.keys()])){
+      const before=previous.get(name)??'—',now=inputs.get(name)??'—';
+      if(before!==now)lines.push(name+' · '+(before.length+now.length>90?t('已更改','Changed'):before+' → '+now));
+    }
+    changes.textContent=lines.length?t('保留值 → 当前值','Saved → current')+'\n'+lines.join('\n'):t('输入相同','Same inputs');
+  }
   pin.onclick=()=>{
+    previous=new Map(inputs);
     reference.querySelector('[data-previous]')!.textContent=report;
+    saved.textContent=description.textContent;
     reference.hidden=false;
+    compare();
   };
-  box.querySelector<HTMLButtonElement>('[data-remove]')!.onclick=()=>{reference.hidden=true};
-  let report='';
+  box.querySelector<HTMLButtonElement>('[data-remove]')!.onclick=()=>{
+    reference.hidden=true;previous=undefined;saved.textContent=changes.textContent='';
+    reference.querySelector('[data-previous]')!.textContent='';
+  };
   if(basis){
     const label=box.querySelector('[data-parameter="0"] span')!;
     const value=form.querySelector('input')!;
@@ -148,7 +170,8 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   }
   function update(){
     note.textContent='';
-    pin.hidden=copy.hidden=true;
+    pin.hidden=copy.hidden=assumptions.hidden=true;
+    changes.textContent='';
     detail.textContent='';
     try{
       const fields=[...form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select')];
@@ -164,7 +187,15 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
         detail.append(row);
       });
       report=[title,heading,...lines].join('\n');
-      pin.hidden=copy.hidden=false;
+      inputs=new Map();
+      if(basis)inputs.set(t('口径','Basis'),basis.selectedOptions[0].text);
+      for(const field of fields){
+        const label=field.closest('label')!;
+        if(!label.hidden)inputs.set(label.querySelector('span')!.textContent,field.value.trim());
+      }
+      description.textContent=[...Array.from(inputs,([k,v])=>k+' · '+v),box.querySelector('[data-model]')!.textContent].join('\n');
+      compare();
+      pin.hidden=copy.hidden=assumptions.hidden=false;
     }catch(error){
       total.classList.add('error');
       total.textContent=(error as Error).message;
@@ -190,7 +221,12 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     sizeInputs();update();
   },0);
   copy.onclick=async()=>{
-    try{await navigator.clipboard.writeText(report);note.textContent=t('已复制','Copied')}
+    // Do not add pasted source rows or message payloads to the clipboard.
+    const numeric=!form.querySelector('textarea,[inputmode=text]');
+    const current=numeric?report+'\n'+description.textContent:report;
+    const withSaved=numeric&&previous?current+'\n\n'+t('上次保留的结果','Saved comparison')+'\n'+
+       reference.querySelector('[data-previous]')!.textContent+'\n'+saved.textContent:current;
+    try{await navigator.clipboard.writeText(withSaved);note.textContent=t('已复制','Copied')}
     catch{note.textContent=t('请选中结果手动复制。','Select the result and copy manually.')}
   };
   update();
