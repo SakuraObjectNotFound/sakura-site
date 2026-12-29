@@ -1,4 +1,5 @@
 import { practiceLanguage } from '../lab/practice-language';
+import { searchTerm, correction } from './search-terms';
 import { handOffSearch, readSearch, saveSearch } from './search-state';
 import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
@@ -9,6 +10,14 @@ const results = document.querySelector<HTMLElement>('#library-results')!;
 const summary = results.querySelector('output')!;
 const list = results.querySelector('ul')!;
 const more = results.querySelector<HTMLButtonElement>('[data-more-results]')!;
+const edit = results.querySelector<HTMLButtonElement>('[data-edit-query]');
+const suggest = results.querySelector<HTMLButtonElement>('[data-correct-query]')!;
+edit?.addEventListener('click',()=>search.focus());
+suggest.onclick=()=>{
+  search.value=suggest.dataset.term!;
+  schedule();
+  search.focus();
+};
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const zh = lang === 'zh';
 const home = location.pathname===(zh?'/zh/':'/');
@@ -180,6 +189,8 @@ function cancelDelay(){
 async function update() {
   cancelDelay();
   const query = search.value.trim();
+  if(edit) edit.querySelector('bdi')!.textContent=query;
+  suggest.hidden=true;
   const seq = ++revision;
   if (home) saveSearch(rememberResults());
   results.hidden = !query;
@@ -192,7 +203,7 @@ async function update() {
   try {
     const [rows,records,extras] = await catalogue(scope);
     if (seq !== revision) return;
-    const needle=normalize(query);
+    const needle=searchTerm(query);
     const words=needle.split(/\s+/);
     const matches=rank(rows.concat(records),needle,words).flatMap(({row,score,chapter})=>{
       const group=row.record?'samples':row.id.startsWith('reading:')?'reading':'articles';
@@ -206,7 +217,7 @@ async function update() {
         matches.push({score:exact?10:2,group:'pages',create:()=>resource([label,href,'pages',keys],icon)});
       }
     }
-    const terms=words.map(compact).filter(Boolean);
+    const terms=words.some(word=>/[+#]/.test(word)) ? [] : words.map(compact).filter(Boolean);
     for(const {item,label,fields,tool} of extras){
       const group=item[2];
       if(scope!=='all'&&scope!==group)continue;
@@ -222,6 +233,12 @@ async function update() {
       ? (zh ? '找到 ' + matches.length + ' 项' : matches.length + (matches.length === 1 ? ' result' : ' results'))
       : scope==='all' ? (zh ? '没有找到结果。试试较短的词，或用空格分开关键词。' : 'No results. Try a shorter phrase or separate the keywords with spaces.')
       : (zh ? '当前分类没有结果，试试「全部」。' : 'No results in this category. Try All.');
+    const alternative=!matches.length && correction(needle);
+    if (alternative) {
+      suggest.dataset.term=alternative;
+      suggest.textContent=(zh?'改搜 ':'Try ')+alternative;
+      suggest.hidden=false;
+    }
     list.replaceChildren(...firstPage(matches).slice(0, limit).map(entry=>entry.create()));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
@@ -278,13 +295,15 @@ document.querySelector('[data-search-close]')?.addEventListener('click',()=>{
 results.querySelector('[data-clear-query]')!.addEventListener('click', clear);
 const share = results.querySelector<HTMLButtonElement>('[data-share-query]');
 share?.addEventListener('click', async () => {
+  if (!search.value.trim()) return;
+  const label=zh?'复制含搜索词的链接':'Copy link with search term';
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('q', search.value.trim());
   if (scope !== 'all') url.searchParams.set('scope',scope);
   try {
     await navigator.clipboard.writeText(url.href);
     share.textContent = zh ? '已复制' : 'Copied';
-    setTimeout(() => { share.textContent = zh ? '复制搜索链接' : 'Copy search link'; }, 1500);
+    setTimeout(() => { share.textContent = label; }, 1500);
   } catch {
     window.prompt(zh ? '复制含搜索词的链接' : 'Copy link with your search term', url.href);
   }
@@ -296,6 +315,8 @@ more.addEventListener('click', async () => {
   list.querySelectorAll('a')[before]?.focus();
 });
 function schedule(){
+  if(edit) edit.querySelector('bdi')!.textContent=search.value.trim();
+  suggest.hidden=true;
   forgetReturn();
   cancelDelay();
   revision++;

@@ -60,6 +60,10 @@ for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
    if(row.passed&&!row.again)show(t('答对了。','Correct.'),true);
    else if(row.seen)show(row.passed?t('已看解法，保留原成绩。','Solution viewed. Earlier credit kept.'):
      t('已看解法，重新做对后计入进度。','Solution viewed. Retry to earn credit.'),true);
+   else if(row.incorrect&&value){
+     show(field?t('再核对一下单位和计算顺序。可以先看提示。','Check the units and the order of operations. Try the hint.'):t('这项和题设有冲突。再读一遍条件。','That conflicts with the setup. Check the conditions again.'),false,true);
+     reveal.hidden=false;
+   }
    else show(row.passed?t('重练中，保留原成绩。','Practicing again. Earlier credit kept.'):'');
  }
  function accept(latest:RecordState){
@@ -91,7 +95,7 @@ for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
  const credit=():RecordState=>row.passed?{passed:true,again:true}:{};
  form.oninput=()=>{
    write({...credit(),draft:raw()});
-   show('');
+   show('');refresh();
  };
  form.onsubmit=event=>{
    event.preventDefault();
@@ -105,8 +109,8 @@ for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
      restore();
      refresh();
    }else{
-     show(field?t('再核对一下单位和计算顺序。可以先看提示。','Check the units and the order of operations. Try the hint.'):t('这项和题设有冲突。再读一遍条件。','That conflicts with the setup. Check the conditions again.'),false,true);
-     reveal.hidden=false;
+     write({...credit(),draft:raw(),incorrect:true});
+     restore();refresh();
    }
  };
  reveal.onclick=()=>{

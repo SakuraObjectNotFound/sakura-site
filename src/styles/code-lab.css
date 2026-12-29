@@ -12,10 +12,10 @@
 #lab-meta {font-size:.85rem;display:block;color:var(--pine);margin-bottom:.25rem;font-weight:600}
 #lab-notice,#lab-stdin {color:var(--muted);font-size:.85rem;padding:.55rem .9rem;border-bottom:1px solid var(--line)}
 #lab-stdin {border-top:1px solid var(--line);border-bottom:0}
-#lab-switch {width:min(28rem,calc(100% - 2rem));border:1px solid var(--line);background:var(--desk-bg);color:var(--desk-ink);padding:1rem;border-radius:12px;font:1rem/1.55 var(--desk-sans)}
-#lab-switch::backdrop {background:#0e233f73}
-#lab-switch>div {display:flex;flex-wrap:wrap;gap:8px}
-#lab-switch button {min-height:44px}
+:is(#lab-switch,#lab-leave) {width:min(28rem,calc(100% - 2rem));border:1px solid var(--line);background:var(--desk-bg);color:var(--desk-ink);padding:1rem;border-radius:12px;font:1rem/1.55 var(--desk-sans)}
+:is(#lab-switch,#lab-leave)::backdrop {background:#0e233f73}
+:is(#lab-switch,#lab-leave)>div {display:flex;flex-wrap:wrap;gap:8px}
+:is(#lab-switch,#lab-leave) button {min-height:44px}
 #lab-switch-keep {background:var(--desk-green);color:var(--desk-bg)}
 #lab-switch-warning {color:var(--desk-red)}
 #lab-input {margin-top:.6rem;min-height:5rem;resize:vertical;width:100%;border-radius:.3rem;padding:.6rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);font:1rem/1.5 Consolas,monospace}
@@ -183,3 +183,14 @@
 #lab-progress-status{font-size:14px}
 #lab-retry-progress{min-height:42px;margin:0 .5rem .65rem 0}
 .lab-foot button,#lab-conflict button,#lab-save-next,#lab-next{min-height:42px}
+#lab-exit-focus{display:none}
+@media (max-width:820px) and (max-height:480px) and (orientation:landscape){
+ body:has(.code-lab[data-focused]) :is(.site-header,.phone-bar){display:none}
+ .code-lab[data-focused] #lab-exit-focus{display:block}
+ .code-lab[data-focused] .work-jump{top:0;padding:3px 0}
+ .code-lab[data-focused] .workbench :is(.lab-pane,.lab-out){scroll-margin-top:46px}
+ .code-lab[data-focused] .lab-pane>.lab-bar{padding:4px 8px}
+ .code-lab[data-focused] #lab-notice{display:none}
+ .code-lab[data-focused] #lab-editor .cm-content{padding:.2rem 0}
+ .code-lab[data-focused] :is(#lab-editor .cm-editor,#lab-source){min-height:112px;max-height:calc(100dvh - 104px)}
+}

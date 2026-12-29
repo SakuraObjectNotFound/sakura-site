@@ -1,4 +1,5 @@
 import { handOffSearch, readSearch, saveSearch } from './search-state';
+import { searchTerm } from './search-terms';
 type Article = { alternate?: string; record?: boolean; href: string; title: string; description: string; tags: string[]; date: string; label: string };
 document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(directory => {
   const search = directory.querySelector<HTMLInputElement>('[data-article-search]')!;
@@ -14,15 +15,21 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   const initialCards = [...grid.children];
   const initial = readSearch();
   const params = new URLSearchParams(location.search);
-  const pairs = [['科普','Explainers'], ['技术长文','Deep dives']];
+  const topicList=directory.querySelector<HTMLElement>('[data-topic-list]')!;
+  const panel=directory.querySelector<HTMLElement>('[data-topic-panel]')!;
+  const filter=directory.querySelector<HTMLInputElement>('[data-topic-filter]')!;
+  const options=directory.querySelector<HTMLElement>('[data-topic-options]')!;
+  const foreign=directory.querySelector<HTMLElement>('[data-foreign-topic]')!;
+  const fallback=new Map<string,{tag:string;paths:string[]}>(Object.entries(JSON.parse(topicList.dataset.fallback!)));
   const tag = params.get('topic') ?? '';
-  const local = pairs.find(pair=>pair.includes(tag))?.[zh ? 0 : 1] ?? tag;
-  let topic = topics.some(b => b.dataset.articleTopic === local) ? local : '';
+  const byID=topics.find(b=>b.dataset.topicId===tag);
+  const byLabel=topics.find(b=>b.dataset.articleTopic===tag);
+  let topic=byID?.dataset.topicId??byLabel?.dataset.topicId??(fallback.has(tag)?tag:'');
   const kind = directory.querySelector<HTMLSelectElement>('[data-article-kind]')!;
   kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? 'tutorial';
   search.value = initial.query;
   const visibleTopics = topics.filter(button => !button.hidden).length;
-  let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
+  let expanded = false;
   // Keep the expanded list on this history entry only. New searches start at page one.
   const restored = history.state?.articleList;
   const returning = restored?.url === location.href && restored.query === search.value;
@@ -57,24 +64,41 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   }
 
   function markTopics() {
+    panel.hidden=!expanded;
+    const query=filter.value.trim().toLowerCase();
+    const source=fallback.get(topic);
+    foreign.hidden=!source;
+    foreign.textContent=source ? (zh?'保留英文分类 · ':'Keeping Chinese topic · ')+source.tag : '';
     topics.forEach((button, index) => {
-      const active = button.dataset.articleTopic === topic;
-      button.hidden = index >= visibleTopics && !expanded && !active;
+      const active = (button.dataset.topicId??'') === topic;
+      if (index>=visibleTopics) {
+        if(active) topicList.insertBefore(button,foreign);
+        else options.append(button);
+      }
+      button.hidden = index >= visibleTopics && !active && (!expanded || !button.textContent!.toLowerCase().includes(query));
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+    directory.querySelector<HTMLElement>('[data-topic-none]')!.hidden=!!options.querySelector('button:not([hidden])');
     if (expand) {
       expand.setAttribute('aria-expanded', String(expanded));
       expand.textContent = expanded ? (zh ? '收起主题 −' : 'Fewer topics −') : (zh ? '更多主题 +' : 'More topics +');
     }
   }
 
-  async function update() {
+  function pending() {
+    status.textContent = zh ? '正在读取文章目录…' : 'Loading articles…';
+    grid.replaceChildren();
+    next.hidden=true;
+    empty.hidden=true;
+  }
+  async function update(append=false) {
     const current = ++revision;
-    const query = search.value.trim();
+    const query = searchTerm(search.value);
     const url = new URL(location.href);
-    const tag = pairs.find(pair=>pair.includes(topic))?.[1] ?? topic;
-    for (const [k, v] of [['topic', tag], ['kind', kind.value === 'tutorial' ? '' : kind.value]]) {
+    const local=topics.find(b=>b.dataset.topicId===topic)?.dataset.articleTopic;
+    const kept=fallback.get(topic);
+    for (const [k, v] of [['topic', topic], ['kind', kind.value === 'tutorial' ? '' : kind.value]]) {
       if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
     }
     saveSearch({query:search.value,limit},url);
@@ -84,7 +108,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     if (!query && !topic && kind.value === 'tutorial' && limit === pageSize) {
       grid.replaceChildren(...initialCards);
     } else {
-      status.textContent = zh ? '正在读取文章目录…' : 'Loading articles…';
+      if (!append) pending();
       try {
         catalogue ??= fetch(directory.dataset.catalogue!).then(response => {
           if (!response.ok) throw new Error(String(response.status));
@@ -95,7 +119,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         const words = query.toLowerCase().split(/\s+/).filter(Boolean);
         const results = all.filter(a =>
           (kind.value === 'all' || (kind.value === 'experiment') === Boolean(a.record)) &&
-          (!topic || a.tags.includes(topic)) &&
+          (!topic || (kept ? kept.paths.includes(a.href) : !!local && a.tags.includes(local))) &&
           words.every(word => [a.title, a.description, ...a.tags, a.alternate].join(' ').toLowerCase().includes(word)));
         matching = results.length;
         const visible = results.slice(0, limit);
@@ -125,30 +149,54 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     next.textContent = zh ? '显示更多文章' : 'Show more articles';
   }
   topics.forEach(button => button.addEventListener('click', () => {
-    topic = button.dataset.articleTopic ?? '';
+    window.clearTimeout(searchTimer);
+    topic = button.dataset.topicId ?? '';
+    const fromPanel=expanded;
+    expanded=false;
+    filter.value='';
     limit = pageSize;
     void update();
+    if(fromPanel) {
+      button.focus({preventScroll:true});
+      topicList.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }));
-  kind.addEventListener('change', () => { limit = pageSize; void update(); });
-  expand?.addEventListener('click', () => { expanded = !expanded; markTopics(); });
+  kind.addEventListener('change', () => { window.clearTimeout(searchTimer);limit = pageSize; void update(); });
+  filter.oninput=markTopics;
+  panel.onkeydown=event=>{
+    if(event.key==='Escape') {event.preventDefault();expanded=false;markTopics();expand?.focus();}
+  };
+  expand?.addEventListener('click', () => {
+    expanded=!expanded;
+    filter.value='';
+    markTopics();
+    options.scrollTop=0;
+    if(expanded)filter.focus();
+  });
   search.addEventListener('input', () => {
     window.clearTimeout(searchTimer);
     saveSearch({query:search.value,limit:pageSize});
     revision++;
+    pending();
     limit = pageSize;
     searchTimer = window.setTimeout(update, 120);
   });
   directory.querySelector('[data-article-reset]')?.addEventListener('click', () => {
     window.clearTimeout(searchTimer);
-    topic = search.value = '';
+    expanded=false;
+    topic = search.value = filter.value = '';
     kind.value = 'tutorial';
     limit = pageSize;
     void update();
     search.focus();
   });
-  next.addEventListener('click', () => {
-    if (!next.dataset.retry) limit += pageSize;
-    void update();
+  next.addEventListener('click', async event => {
+    const start=grid.children.length;
+    const append=!next.dataset.retry;
+    if (append) limit += pageSize;
+    const task=update(append), seq=revision;
+    await task;
+    if(event.detail===0 && seq===revision) grid.children[start]?.querySelector('a')?.focus();
   });
   void update();
 });

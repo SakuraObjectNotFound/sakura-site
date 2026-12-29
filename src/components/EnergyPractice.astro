@@ -49,7 +49,7 @@ const series=courses.map(x=>{
    ))}
   </section>
   <p data-local>{t('只在本浏览器记进度。看过解法的题，重新做对才计入。','Progress stays in this browser. After viewing a solution, retry to earn credit.')}</p>
-  <div class="options">{series.map(s=><div><b>{zh?s.zh:s.en}</b><a data-resume={s.key} href={'#'+s.key+'-01'}>{t('开始练习','Practice')}</a></div>)}</div>
+  <div class="options">{series.map(s=><div><b>{zh?s.zh:s.en}</b><a data-resume={s.key} href={'#'+s.key+'-01'}>{t('开始练习','Practice')}</a><a data-gap={s.key} hidden></a></div>)}</div>
  </div>
 </BaseLayout>
 <style>
@@ -61,6 +61,7 @@ const series=courses.map(x=>{
  .back{display:block;margin:12px 0;padding:5px 0}
  .options,nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--desk-line);padding-top:16px}
  nav a,.options a{display:block;min-height:38px}
+ .options a[hidden]{display:none}
  .options{margin-top:16px}
  [data-local]{font-size:.92rem;color:var(--desk-dim)}
 </style>

@@ -1,3 +1,9 @@
+import { visit } from './arcade/storage.js';
+let started = false;
+function markPlayed() {
+  if (!started) visit(game);
+  started = true;
+}
 const zh = document.documentElement.lang.startsWith('zh');
 const game = document.querySelector('[data-game]')?.dataset.game;
 
@@ -90,6 +96,7 @@ if (game === '2048') {
       });
     }
     if (!changed) return;
+    markPlayed();
     board = next;
     score += gained;
     if (score > best) {
@@ -240,6 +247,7 @@ if (game === 'minesweeper') {
   }
 
   function toggleFlag(index) {
+    markPlayed();
     if (finished || cells[index].opened) return;
     cells[index].flagged = !cells[index].flagged;
     render();
@@ -273,6 +281,7 @@ if (game === 'minesweeper') {
   function openCell(index) {
     const cell = cells[index];
     if (finished || cell.opened || cell.flagged) return;
+    markPlayed();
     if (!planted) placeMines(index);
     if (cell.mine) {
       cell.opened = true;

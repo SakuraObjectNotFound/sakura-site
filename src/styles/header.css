@@ -88,6 +88,12 @@ html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
 #library-results {font:14px/1.65 var(--desk-sans);color:var(--desk-ink);padding:15px 20px 20px;overflow:auto;overscroll-behavior:contain;max-height:65dvh;border:1px solid var(--desk-line);border-radius:14px;background:var(--desk-bg)}
 .desk-search #library-results {position:absolute;top:calc(100% + 5px);right:max(2.5%,(100% - 1320px)/2);box-shadow:0 12px 60px #0d1d3630;width:min(680px,95%)}
 .result-summary output{flex:1 1 auto}
+#library-results [data-edit-query]{display:none}
+@media(max-width:700px){
+ #library-results [data-edit-query]{display:flex;gap:8px;align-items:baseline;min-height:30px;text-align:left;max-width:100%;margin-bottom:4px}
+ #library-results [data-edit-query] span{white-space:nowrap}
+ #library-results [data-edit-query] bdi{color:var(--desk-ink);overflow-wrap:anywhere}
+}
 .result-summary,.result-tabs,#library-results li a {display:flex;align-items:center;gap:8px}
 .result-summary {flex-wrap:wrap;justify-content:space-between;color:var(--desk-dim);font-size:13px}
 #library-results button {color:var(--desk-red)}

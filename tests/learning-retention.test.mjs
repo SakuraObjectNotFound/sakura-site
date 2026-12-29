@@ -65,6 +65,10 @@ test('mail results target the latest mistake, independently of reading marks', (
   assert.equal(progress('retry', 'correct').count, 1);
   assert.equal(progress('correct', 'retry').index, 1);
   assert.equal(progress('correct', 'correct').index, -1);
+  const repeat = progress('correct','review');
+  assert.equal(repeat.index, 1);
+  assert.equal(repeat.count, 2);
+  assert.match(repeat.label,/Lab complete.*2\/2.*Review/);
 });
 
 test('home resume uses local course progress, ignores solo and drops completed courses', t => {

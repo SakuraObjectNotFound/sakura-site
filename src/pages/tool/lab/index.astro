@@ -1,4 +1,5 @@
 ---
+import ToolGuard from '../../../components/ToolGuard.astro';
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
@@ -99,7 +100,9 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="explain-card"><h2>{zh ? "运行方式" : "How these tools work"}</h2><p>{zh ? "所有工具都在浏览器中处理输入。正则计算通过 Web Worker 执行并可在超时后终止；图片转换使用浏览器 Canvas；UUID 和密码使用 Web Crypto。" : "All tools run in your browser. Regular expressions run in a Web Worker with a time limit. Image conversion uses Canvas. UUIDs and passwords use Web Crypto."}</p><p>{zh ? "本页不加载第三方运行时代码、字体、分析脚本或业务 API。托管平台会收到页面资源请求。" : "This page uses no third-party runtime code, fonts, analytics or application APIs. The hosting provider receives requests for page assets."}</p></section>
-  </main>
+    <ToolGuard/>
+ </main>
   <footer class="site-footer"><span>{zh ? "计算发生在当前浏览器" : "Runs in your browser"}</span><span><a href="../privacy/">{zh ? "隐私说明" : "Privacy"}</a> · <a href="../">{zh ? "全部工具" : "All tools"}</a></span></footer>
+  <script>import '../../../toolkit/lab-guard';</script>
   <script is:inline src="/tool/assets/tool.js" defer></script>
 </UtilityLayout>

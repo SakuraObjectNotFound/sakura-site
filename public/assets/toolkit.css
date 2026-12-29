@@ -145,3 +145,13 @@
 }
 
 .kit-filters button:disabled,.kit-top button:disabled,.kit-head button:disabled,.kit-hero input:disabled,.kit-card button:disabled{opacity:.58;cursor:wait}
+
+#tool-guard{box-sizing:border-box;width:min(440px,94vw);max-height:88dvh;padding:20px;background:var(--surface,#fff);color:var(--ink,#132f46);border:1px solid var(--line,#aabcc4);border-radius:14px;overflow:auto;overflow-wrap:anywhere}
+ #tool-guard::backdrop{background:#041f3680}
+ #tool-guard h2{font-size:1.2rem;margin:0}
+ #guard-message{white-space:pre-line;margin:.7em 0}
+ #guard-files,.guard-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #guard-files a,.guard-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;max-width:100%;background:none;color:inherit;border:1px solid currentColor;border-radius:8px;font:inherit;cursor:pointer;box-sizing:border-box}
+ #guard-files a{font-size:.9rem}
+ .guard-actions{margin-top:12px}
+ #guard-cancel{background:#016761;color:white}

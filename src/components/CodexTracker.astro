@@ -67,7 +67,9 @@ const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
               <button type="submit">{t('保存时间','Save time')}</button>
               <button data-start type="button">{t('刚刚重置','Just reset')}</button>
               <button data-clear type="button" hidden>{t('清除','Clear')}</button>
+              <button data-reload type="button" hidden>{t('放弃编辑，使用最新记录','Discard edits and use latest')}</button>
             </div>
+            <p data-change role="alert" hidden></p>
             <div class="compare" hidden>
               <label>{t('额度已用','Usage')}<progress max="100" value="0"></progress><span></span></label>
               <label>{t('时间已过','Elapsed')}<progress max="100" value="0"></progress><span></span></label>

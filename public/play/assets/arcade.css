@@ -794,3 +794,6 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+
+#game-save-error { grid-column:1/-1; padding: .6rem; border:1px solid currentColor; border-radius:.5rem; }
+  #game-retry { min-height: 40px; margin-inline-start: .6rem; cursor:pointer; }

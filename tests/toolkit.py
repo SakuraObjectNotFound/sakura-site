@@ -87,6 +87,8 @@ class Toolkit(unittest.TestCase):
                     page.click("#kit-run")
                     page.wait_for_selector(".kit-output")
                 page.click("#kit-clear")
+                if name == "json-pointer":
+                    page.click("#guard-proceed")
                 check_empty()
                 self.assertEqual(page.locator("#kit-form input[type=file]").evaluate_all(
                     "nodes => nodes.reduce((n, el) => n + el.files.length, 0)"), 0)

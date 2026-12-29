@@ -1,4 +1,5 @@
-import { listed, visit, write } from './storage.js';
+import { listed } from './storage.js';
+
 
 const zh = document.documentElement.lang.startsWith('zh');
 
@@ -8,10 +9,13 @@ const filters = [...document.querySelectorAll('[data-filter]')];
 const cards = [...catalog.querySelectorAll('[data-game]')];
 const count = document.querySelector('#game-count');
 const empty = document.querySelector('#game-empty');
-const favorites = new Set(listed('favorites'));
+let favorites = new Set(listed('favorites'));
 const url = new URL(location.href);
-let filter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
-search.value = url.searchParams.get('q') || '';
+const restored = history.state?.arcade || {};
+let filter = filters.find(button => button.dataset.filter === (restored.filter || url.searchParams.get('filter')))?.dataset.filter || 'all';
+search.value = url.searchParams.get('q') ?? restored.query ?? '';
+let focus = restored.focus;
+const selection = () => ({query:search.value, filter, focus});
 let previousOrder = '';
 
 function update() {
@@ -27,10 +31,11 @@ function update() {
     }
     previousOrder = order;
   }
-  for (const [key, value] of [['q', search.value.trim()], ['filter', filter === 'all' ? '' : filter]]) {
-    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
-  }
-  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  const current = new URL(location.href);
+  current.searchParams.delete('q');
+  if (filter === 'all') current.searchParams.delete('filter');
+  else current.searchParams.set('filter',filter);
+  history.replaceState({...history.state,arcade:selection()},'',current);
   for (const option of filters) option.setAttribute('aria-pressed', String(option.dataset.filter === filter));
   let visible = 0;
   for (const card of cards) {
@@ -50,30 +55,81 @@ function update() {
   }
   count.textContent = (zh ? `${visible} 款游戏` : visible === 1 ? '1 game' : `${visible} games`);
   empty.textContent = filter === 'favorites' && !query ? (zh ? '点游戏卡片右上角的星星添加收藏。' : "Select the star on a game card to save it here.") :
-    filter === 'recent' && !query ? (zh ? '打开一款游戏后，这里会显示游玩记录。' : "Games you open will appear here.") : (zh ? '试试其他名称、分类或玩法。' : "Try a different name, category or style of play.");
+    filter === 'recent' && !query ? (zh ? '开始游戏后，这里会显示游玩记录。' : "Games you start will appear here.") : (zh ? '试试其他名称、分类或玩法。' : "Try a different name, category or style of play.");
   empty.hidden = visible > 0;
 }
 
-catalog.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-favorite]');
-  if (button) {
-    const id = button.dataset.favorite;
-    if (favorites.has(id)) favorites.delete(id);
-    else favorites.add(id);
-    write('favorites', [...favorites]);
-    update();
+const failure = document.getElementById('game-save-error');
+const retry = document.getElementById('game-retry');
+const favoriteKey = 'sakura-arcade-favorites';
+let pending;
+function refresh() {
+  favorites = new Set(listed('favorites'));
+  update();
+}
+async function setFavorite(button, selected) {
+  const save = () => {
+    const stored = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+    if (!Array.isArray(stored)) throw new Error('Invalid favorites');
+    const next = new Set(stored);
+    if (selected) next.add(button.dataset.favorite);
+    else next.delete(button.dataset.favorite);
+    localStorage.setItem(favoriteKey, JSON.stringify([...next]));
+  };
+  try {
+    if (navigator.locks) await navigator.locks.request(favoriteKey, save);
+    else save();
+    failure.hidden = true;
+    pending = undefined;
+    refresh();
     if (button.closest('article').hidden) filters.find(option => option.dataset.filter === filter)?.focus();
-    else button.focus({ preventScroll: true });
-    return;
+    else button.focus({ preventScroll:true });
+  } catch {
+    pending = {button,selected};
+    failure.hidden = false;
+    button.closest('article').after(failure);
+    retry.focus();
   }
-  const link = event.target.closest('.tile-link');
-  if (link) visit(link.closest('article').dataset.game);
+}
+retry.onclick = () => { if (pending) void setFavorite(pending.button,pending.selected); };
+catalog.addEventListener('click', event => {
+  const button = event.target.closest('[data-favorite]');
+  if (button) void setFavorite(button,button.getAttribute('aria-pressed')!=='true');
+});
+document.addEventListener('click',event=>{
+  const link=event.target.closest('.tile-link, .spotlight');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  focus=link.closest('article')?.dataset.game || 'spotlight';
+  history.replaceState({...history.state,arcade:selection()},'');
 });
 for (const button of filters) {
+  button.disabled = false;
   button.addEventListener('click', () => {
+    focus = undefined;
     filter = button.dataset.filter;
     update();
   });
 }
-search.addEventListener('input', update);
+search.disabled = false;
+for(const star of catalog.querySelectorAll('[data-favorite]')) star.disabled=false;
+search.addEventListener('input', () => { focus=undefined; update(); });
+window.addEventListener('storage',event=>{
+  if (!event.key || event.key===favoriteKey || event.key==='sakura-arcade-recent') refresh();
+});
+function resume() {
+  refresh();
+  if (!focus) return;
+  const link=focus==='spotlight'?document.querySelector('.spotlight'):
+    cards.find(card=>card.dataset.game===focus && !card.hidden)?.querySelector('.tile-link');
+  focus=undefined;
+  if (!link) return;
+  requestAnimationFrame(()=>{
+    link.focus({preventScroll:true});
+    link.scrollIntoView({block:'center',behavior:'instant'});
+  });
+}
+window.addEventListener('pageshow',event=>{
+  if (event.persisted) focus=history.state?.arcade?.focus;
+  resume();
+});
 update();

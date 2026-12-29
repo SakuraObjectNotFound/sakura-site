@@ -1,7 +1,8 @@
 ---
 import { readingIcons } from '../data/navigation';
 import Icon from './Icon.astro';
-import type { CollectionEntry } from 'astro:content';
+import { chapters } from '../data/guide-chapters';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { readingOrder, catalogueEntry, readingShelves, type ReadingLanguage, type Shelf } from '../data/reading';
 import { forumHref } from '../community/boards';
 import '../styles/catalogue.css';
@@ -13,7 +14,12 @@ interface Props { entries: CollectionEntry<'reading'>[]; lang?: ReadingLanguage;
 const { entries, lang = 'en', shelf } = Astro.props;
 const zh = lang === 'zh';
 const home = zh ? '/zh/reading/' : '/reading/';
-const rows = [...entries].sort(readingOrder).map(entry => catalogueEntry(entry, lang));
+const translated=shelf?.id==='technology' && zh
+  ? new Map((await getCollection('readingZh')).map(r=>[r.id,r.body])) : undefined;
+const rows = [...entries].sort(readingOrder).map(entry => ({
+  ...catalogueEntry(entry, lang),
+  chapters: shelf && chapters(translated?translated.get(entry.id):entry.body,lang),
+}));
 const picks = readingPicks.flatMap((id, i) => {
   const item = rows.find(row => row.href === home + id + '/');
   return item ? [{...item, cover: i + 3}] : [];
@@ -57,7 +63,7 @@ const shelves = shelf ? [shelf] : readingShelves;
           <a href={shelf ? forumHref(lang, s.id) : home + 'shelf/' + s.id + '/'}>{shelf ? zh ? '进入本栏讨论' : 'Discuss this shelf' : zh ? `查看全部 ${group.length} 篇` : `Browse all ${group.length}`} →</a>
         </div>
         <ul class:list={['catalogue-list', { 'catalogue-preview': !shelf }]}>
-          {(shelf ? group : preview).map(row => <li><a href={row.href} data-alternate={shelf?row.alternate:undefined}>
+          {(shelf ? group : preview).map(row => <li><a href={row.href} data-chapters={row.chapters && JSON.stringify(row.chapters)} data-alternate={shelf?row.alternate:undefined}>
             <strong>{row.title}</strong>
             <span>{row.description}</span>
             <small>{row.author} · {row.signal} · {row.action} →</small>

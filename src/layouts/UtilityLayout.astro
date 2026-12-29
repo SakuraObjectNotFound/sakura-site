@@ -15,6 +15,7 @@ const image = new URL(path==='/tool/energy/month/' ? `/share/solar-${zh?'zh':'en
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="strict-origin" />
+    {section==='play' && path!=='/play/privacy/' && <script is:inline src="/play/assets/arcade/transfer.js"></script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)" />
@@ -43,8 +44,9 @@ const image = new URL(path==='/tool/energy/month/' ? `/share/solar-${zh?'zh':'en
   <body class:list={[section + "-page"]}>
     <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <Header sharedSection />
+
     <slot />
-    {section==='tool' && path!=='/tool/' && path!=='/tool/privacy/' && <script is:inline src="/tool/assets/recent.js" defer></script>}
+    {section==='tool' && path!=='/tool/' && path!=='/tool/privacy/' && <script is:inline src="/tool/assets/recent.js?v=2" defer></script>}
     <nav class="utility-info" aria-label={zh ? '站点信息' : 'Site information'}>
       <a href={zh ? '/zh/about/' : '/about/'}>{zh ? '关于本站' : 'About'}</a>
       <a href={zh ? '/zh/contact/' : '/contact/'}>{zh ? '联系我们' : 'Contact'}</a>

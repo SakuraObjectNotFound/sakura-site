@@ -18,9 +18,11 @@ export function mountLab() {
   const get = <T extends HTMLElement = HTMLElement>(id:string) => root.querySelector<T>('#lab-'+id)!;
   // Keep the exercise hash intact while moving around the mobile editor.
   const jump = root.querySelector<HTMLElement>('.work-jump')!;
-  const sections = [...jump.querySelectorAll<HTMLButtonElement>('button')].map(button => {
+  const landscape=window.matchMedia('(max-width:820px) and (max-height:480px) and (orientation:landscape)');
+  const sections = [...jump.querySelectorAll<HTMLButtonElement>('[data-jump]')].map(button => {
     const section = get(button.dataset.jump!);
     button.onclick = () => {
+      root.toggleAttribute('data-focused',landscape.matches && section.id==='lab-code');
       section.focus({preventScroll:true});
       section.scrollIntoView({block:'start'});
     };
@@ -28,6 +30,12 @@ export function mountLab() {
   });
   jump.hidden = false;
   get('go-code').onclick=()=>jump.querySelector<HTMLButtonElement>('[data-jump=code]')!.click();
+  get('exit-focus').onclick=()=>{
+    root.removeAttribute('data-focused');
+    get('code').focus({preventScroll:true});
+    get('code').scrollIntoView({block:'start'});
+  };
+  landscape.addEventListener('change',()=>root.removeAttribute('data-focused'));
   function updateJump() {
     if (!jump.offsetHeight) return;
     const top = jump.getBoundingClientRect().bottom + 28;
@@ -90,6 +98,7 @@ export function mountLab() {
   let destination:HTMLAnchorElement|undefined;
   let switching=false;
   window.addEventListener('click',event=>{
+    if(guardLeave(event))return;
     const link=languageLink(event);
     if(!link||switching||stdin.hidden||!input.value)return;
     event.preventDefault();
@@ -176,14 +185,62 @@ export function mountLab() {
   let deleted = false;
   const drafts = tabDrafts();
   const read = () => editor ? editor.read() : native.value;
+  const leave = get<HTMLDialogElement>('leave');
+  let leaving:HTMLAnchorElement|undefined;
+  function guardLeave(event:MouseEvent){
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return false;
+    const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+    if(!link || link.hasAttribute('download') || (link.target && link.target!=='_self'))return false;
+    if(link.origin===location.origin && link.pathname===location.pathname && link.search===location.search && link.hash)return false;
+    const unsaved=drafts.unsafe(key)?key:drafts.firstUnsafe();
+    if(!unsaved)return false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    // Protect earlier tasks too, even if the learner moved on in this tab.
+    if(unsaved!==key){
+      const [id,lang]=unsaved.slice('sakura:code:v1:'.length).split(':');
+      task.value=id;
+      mode.value=lang;
+      select();
+    }
+    leaving=link;
+    get('leave-message').textContent=task.selectedOptions[0].text+' · '+mode.selectedOptions[0].text;
+    leave.showModal();
+    return true;
+  }
+  get('leave-cancel').onclick=()=>leave.close();
+  get('leave-download').onclick=()=>downloadDraft(read(),task.value,language(),solo);
+  get('leave-save').onclick=async()=>{
+    await persist('save');
+    if(!conflict.hidden){leave.close();revealConflict();return}
+    if(drafts.unsafe(key)||committed!==read()){
+      get('leave-message').textContent=t('保存失败。请下载代码或留在本页。','Save failed. Download your code or stay here.');
+      return;
+    }
+    leave.close();
+    leaving?.click();
+  };
+  get('leave-drop').onclick=()=>{
+    if(!stdin.hidden) inputs.set(key,input.value);
+    drafts.put(key,null);
+    open(true);
+    leave.close();
+    leaving?.click();
+  };
+  const progressCleared = () => challenge
+    ? !completed.has(challenge.id) || (!!course && !coursePasses.has(language()+':'+challenge.id))
+    : !passed.has(task.value);
 
   function resultActions(newPass=false) {
     const success=state.dataset.status==='pass';
     const dirty=read()!==committed;
-    const temporary=pendingPass();
+    const cleared=success && progressCleared();
+    const temporary=!cleared && pendingPass();
     progressStatus.hidden=!success;
     retryProgress.hidden=!success||!temporary;
-    progressStatus.textContent=temporary
+    progressStatus.textContent=cleared
+      ? t('进度已在另一页清除。重新运行并通过才会再记进度。','Progress was cleared in another tab. Run and pass again to record it.')
+      :temporary
       ? t('进度未完整保存，仅本页可见。请重试或仅继续。','Progress not fully saved. Unsaved scores last only on this page. Retry or continue.')
       : t('进度已保存到本机。','Progress saved locally.');
     resultStatus.hidden=!success;
@@ -191,9 +248,9 @@ export function mountLab() {
     if(!success)return;
     if(newPass)next.dataset.proceed=next.textContent??'';
     const label=next.dataset.proceed??'';
-    const regular=dirty||temporary?t('仅继续','Continue without saving')+' · '+label:label;
+    const regular=dirty||temporary||cleared?t('仅继续','Continue without saving')+' · '+label:label;
     next.textContent=regular;
-    saveNext.textContent=temporary?t('仅保存代码','Save code only'):next.hidden?t('保存到本机','Save locally'):t('保存并继续','Save and continue');
+    saveNext.textContent=temporary||cleared?t('仅保存代码','Save code only'):next.hidden?t('保存到本机','Save locally'):t('保存并继续','Save and continue');
     resultStatus.textContent=!conflict.hidden?t('测试通过 · 本机版已更新，请核对','Tests passed · Compare the latest draft'):
       dirty?t('测试通过 · 代码未保存','Tests passed · Code not saved'):t('测试通过 · 代码已保存','Tests passed · Code saved locally');
   }
@@ -656,7 +713,8 @@ export function mountLab() {
     else native.focus();
   };
   get('back').onclick = () => {
-    get('editor').closest('.lab-pane')?.scrollIntoView({block:'start'});
+    if(landscape.matches) get('go-code').click();
+    else get('editor').closest('.lab-pane')?.scrollIntoView({block:'start'});
     mode.focus({preventScroll:true});
   };
   get('clear').onclick = () => {output.textContent='';if (!worker) { end(); results(); }};
@@ -694,7 +752,7 @@ export function mountLab() {
           localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000}));
         }catch{ /* Last-used shortcut is optional. */ }
         updateDraft(source);
-        if(action==='next'&&!next.hidden&&!pendingPass())advance();
+        if(action==='next'&&!next.hidden&&!pendingPass()&&!progressCleared())advance();
       });
     }catch{
       saved.textContent=t('浏览器未允许保存。','Storage unavailable.');

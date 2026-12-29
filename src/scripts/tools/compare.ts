@@ -1,22 +1,10 @@
 import { diffLines } from 'diff';
 import { parseJSON, tr, UserError } from './input';
 
-function normalized(text:string, side:string) {
-  const value = parseJSON(text,side);
-  try {
-    return JSON.stringify(value, (_key,v) => {
-      if (!v || typeof v!=='object' || Array.isArray(v)) return v;
-      return Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]]));
-    },2);
-  } catch {
-    throw new UserError(side+tr('JSON 嵌套过深。','JSON is too deeply nested.'));
-  }
-}
-
 export function compare(original:string,revised:string,json:boolean,trim:boolean) {
   if (json) {
-    original = normalized(original,tr('原始版本 · ','Original · '));
-    revised = normalized(revised,tr('新版本 · ','Revised · '));
+    original = parseJSON(original,tr('原始版本 · ','Original · '),true);
+    revised = parseJSON(revised,tr('新版本 · ','Revised · '),true);
   }
   if ([original,revised].some(text=>text.length>1_500_000 || text.split('\n',5001).length>5000))
     throw new UserError(tr('每份最多 5000 行，JSON 按整理后的行数计算。','Each version can have at most 5,000 lines after formatting.'));

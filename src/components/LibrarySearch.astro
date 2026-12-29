@@ -36,9 +36,11 @@ const scopes=zh?['全部','直达','文章','阅读室','题目','工具','游�
   </aside>
 </>}
 <section id="library-results" hidden aria-label={zh ? '搜索结果' : 'Search results'}>
+  {home && <button type="button" data-edit-query><span>{zh?'编辑':'Edit'}</span> <bdi /></button>}
   <div class="result-summary">
     <output for="library-search" aria-live="polite"></output>
-    {home && <button type="button" data-share-query>{zh ? '复制搜索链接' : 'Copy search link'}</button>}
+    <button type="button" data-correct-query hidden></button>
+    {home && <button type="button" data-share-query>{zh ? '复制含搜索词的链接' : 'Copy link with search term'}</button>}
     <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
   </div>
   <div class="result-tabs">

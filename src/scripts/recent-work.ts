@@ -1,4 +1,4 @@
-// Tool history contains IDs only. A favorite does not imply a visit.
+// Only tool IDs and the latest visit time are stored.
 import { resumeLearning } from './learning-resume';
 import { draftHref } from '../lab/code-drafts';
 const zh=document.documentElement.lang.startsWith('zh');
@@ -84,13 +84,18 @@ async function restore(){
     const tool=used??first(tools);
     if(tool){
       const shortcut=used?t('重新打开工具','Reopen tool'):t('收藏快捷入口','Favorite shortcut');
-      extra.push({title:tool[0],hint:shortcut,href:root+tool[1],when:0,shortcut});
+      let when=0;
+      try{
+        const last=JSON.parse(localStorage.getItem(recentKey+':last')||'null');
+        if(used && last?.id===recent[0] && Number.isFinite(last?.when))when=last.when;
+      }catch{ /* Older visits lack a timestamp. */ }
+      extra.push({title:tool[0],hint:shortcut,href:root+tool[1],when,shortcut});
     }
     draw();
   }catch{ /* Storage and connectivity are optional. */ }
 }
 window.addEventListener('pageshow',()=>void restore());
 window.addEventListener('storage',e=>{
-  if(['desk-last-draft','sakura-toolbox-favorites',recentKey,null].includes(e.key))void restore();
+  if(['desk-last-draft','sakura-toolbox-favorites',recentKey,recentKey+':last',null].includes(e.key))void restore();
   else if(e.key?.startsWith('sakura:'))draw();
 });

@@ -11,6 +11,7 @@ const zh = Astro.props.lang === 'zh';
       <span>{zh ? '正文进度' : 'Reading progress'}</span>
       <output data-reader-progress-text>0%</output>
     </div>
+    <small data-reading-approximate hidden role="status">{zh?'近似位置':'Approx. position'}</small>
     <button type="button" class="type-size" aria-pressed="false" hidden>
       {zh ? '大字阅读' : 'Large text'}
     </button>
@@ -48,6 +49,7 @@ const zh = Astro.props.lang === 'zh';
   </div>
 )}
 <script>
+  import { readingPlace } from '../scripts/reading-place';
   const article = document.querySelector('article.post, article.reading-article')!;
   const text = article.querySelector<HTMLElement>('.prose')!;
   const size = article.querySelector<HTMLButtonElement>('.type-size')!;
@@ -115,6 +117,7 @@ const zh = Astro.props.lang === 'zh';
   }
   size.hidden = false;
   if (toolbar) {
+    const place=readingPlace(text,()=> (header?.offsetHeight??0)+toolbar.offsetHeight+20);
     const font = toolbar.querySelector<HTMLSelectElement>('[data-reader-size]')!;
     const spacing = toolbar.querySelector<HTMLSelectElement>('[data-reader-spacing]')!;
     const settings = toolbar.querySelector<HTMLDetailsElement>('[data-reader-settings]')!;
@@ -126,10 +129,12 @@ const zh = Astro.props.lang === 'zh';
       if ([...spacing.options].some(option => option.value === saved?.spacing)) spacing.value = saved.spacing;
     } catch {}
     function apply(save: boolean) {
+      const anchor=save ? place.current() : undefined;
       article.dataset.textSize = font.value;
       article.dataset.lineSpacing = spacing.value;
       const large = font.value === 'large' || font.value === 'extra-large';
       resize(large);
+      place.restore(anchor);
       if (save) {
         try {
           localStorage.setItem(key, JSON.stringify({ size: font.value, spacing: spacing.value }));
@@ -147,6 +152,7 @@ const zh = Astro.props.lang === 'zh';
     });
     settings.addEventListener('keydown', event => {
       if (event.key === 'Escape' && settings.open) {
+        event.stopPropagation();
         settings.open = false;
         settings.querySelector('summary')?.focus();
       }

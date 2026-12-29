@@ -13,6 +13,7 @@ interface Props {
 
 const { lang = 'en', thread, board } = Astro.props;
 const t = communityCopy[lang];
+const zh = lang === 'zh';
 ---
 <section id="community" class="community" data-community data-lang={lang} data-thread={thread}
          aria-label={thread ? t.comments : t.forum}>
@@ -51,6 +52,11 @@ const t = communityCopy[lang];
         <button type="button" data-community-cancel>{t.cancelReply}</button>
       </div>
       <label>{t.message}<textarea name="body" rows="5" maxlength="3000" required></textarea></label>
+      <div data-community-guest-note hidden>
+        <p class="community-note">{zh ? '访客草稿仅在本页。登录或离开前请先复制。' : 'Guest drafts stay on this page. Copy yours before signing in or leaving.'}</p>
+        <button type="button" class="community-secondary" data-community-copy-draft>{zh ? '复制草稿' : 'Copy draft'}</button>
+        <span data-community-copy-status role="status"></span>
+      </div>
       <p class="community-note">{t.reviewNote}</p>
       <button type="submit" disabled>{t.submit}</button>
       <p class="community-status" data-community-feedback role="status"></p>

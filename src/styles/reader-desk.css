@@ -10,6 +10,10 @@ article.shell .focus-reading:not([hidden]),article.shell .article-view .type-siz
 }
 article.shell .article-view button[aria-pressed=true],article.shell .focus-reading:not([hidden]):hover{color:var(--desk-red);background:var(--desk-tint)}
 article.shell .reader-toolbar:not([hidden]){flex-wrap:wrap}
+/* Reflow text in one paint even if several settings change together. */
+@media(prefers-reduced-motion:reduce){
+ article[data-reader] .prose,article[data-reader] .prose *{transition-duration:0s!important}
+}
 article.shell .reader-progress-label{display:flex;gap:5px}
 article.shell .reading-progress{left:var(--rail);right:0;width:auto}
 article.shell .post-body-grid{column-gap:clamp(26px,4vw,64px)}

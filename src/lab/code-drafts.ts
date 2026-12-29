@@ -68,7 +68,7 @@ export function tabDrafts() {
       if(typeof item?.text==='string'&&(item.base===null||typeof item.base==='string'))return item;
     }catch{ /* 不可用时只在页面内恢复。 */ }
   }
-  return {put,get};
+  return {put,get,unsafe:(key:string)=>unprotected.has(key),firstUnsafe:()=>unprotected.values().next().value};
 }
 
 // 同源标签共享同一把锁。旧浏览器仍在写入前核对草稿。

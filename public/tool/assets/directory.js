@@ -50,7 +50,7 @@ if (page === 'directory') {
     }catch{}
     return [];
   };
-  clear.onclick=()=>{try{localStorage.removeItem(recentKey)}catch{}renderDirectory()};
+  clear.onclick=()=>{try{localStorage.removeItem(recentKey);localStorage.removeItem(recentKey+':last')}catch{}renderDirectory()};
 
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();

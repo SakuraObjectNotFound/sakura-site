@@ -1,6 +1,6 @@
 import type { sampleOf } from '../data/lab-samples.mjs';
 
-import { keepEstimate } from './study-switch';
+import { readSearch, saveSearch, handOffSearch, type SearchState } from './search-state';
 
 type Row = ReturnType<typeof sampleOf>['row'];
 type Detail = ReturnType<typeof sampleOf>['detail'];
@@ -10,6 +10,9 @@ const rows:Row[] = JSON.parse(find('#lab-index').textContent!);
 const lang = root.dataset.lang;
 const t = (cn:string, en:string) => lang === 'zh' ? cn : en;
 const params = new URLSearchParams(location.search);
+type LabState = SearchState & { estimate?:string[]; control?:string };
+const initial = readSearch() as LabState;
+const filters = new URLSearchParams(initial.filters ?? location.search);
 const primary = rows.find(r => r.slug === root.dataset.primary)!;
 const secondary = rows.find(r => r.slug === params.get('with') && r.slug !== primary.slug);
 const message = find('[data-message]');
@@ -19,7 +22,23 @@ const query = find<HTMLInputElement>('[data-query]');
 const list = find('[data-picks]');
 const next = find<HTMLButtonElement>('[data-next]');
 const selected = secondary ? [primary, secondary] : [primary];
-let limit = 6;
+let limit = initial.limit ?? 6;
+let control = initial.control;
+let estimate = initial.estimate;
+
+function current():LabState {
+  const filters = new URLSearchParams();
+  if (group.value) filters.set('group', group.value);
+  if (month.value) filters.set('month', month.value);
+  return {query:query.value, filters:filters.toString(), limit, control, estimate};
+}
+function remember(){
+  const url = new URL(location.href);
+  if (url.searchParams.has('month') && !url.searchParams.has('case')) url.searchParams.set('case',primary.slug);
+  url.searchParams.delete('group');
+  url.searchParams.delete('month');
+  saveSearch(current(),url);
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag:K, text?:string) {
   const node = document.createElement(tag);
@@ -40,9 +59,6 @@ function target(row:Row, compare = false) {
   const url = new URL(location.pathname,location.origin);
   url.searchParams.set('case', compare ? primary.slug : row.slug);
   if (compare) url.searchParams.set('with',row.slug);
-  if (group.value) url.searchParams.set('group',group.value);
-  if (month.value) url.searchParams.set('month',month.value);
-  if (query.value.trim()) url.searchParams.set('q',query.value.trim());
   url.hash = 'inspect';
   return url.href;
 }
@@ -78,15 +94,40 @@ function update(){
 for (const name of [...new Set(rows.map(r=>r.group))].sort()) group.add(new Option(name,name));
 for (const date of [...new Set(rows.map(r=>r.date.slice(0,7)))].sort().reverse()) month.add(new Option(date,date));
 for (const [field,key] of [[month,'month'],[group,'group']] as const) {
-  const value = params.get(key);
+  const value = filters.get(key);
   if(value && [...field.options].some(o => o.value === value)) field.value = value;
 }
-query.value = params.get('q') || '';
+query.value = initial.query;
 find('.lab-controls').hidden = false;
-for (const control of [query,group,month]) control.addEventListener('input',()=>{limit=6;update();});
-find('[data-clear]').onclick=()=>{query.value=group.value=month.value='';limit=6;update();query.focus()};
-next.onclick=()=>{limit+=12;update()};
+const controls = new Map<string,HTMLElement>(Object.entries({query,group,month,next}));
+for (const [key,node] of controls) {
+  node.onfocus=()=>{control=key;remember()};
+  if(node!==next)node.oninput=()=>{control=key;limit=6;update();remember()};
+}
+list.addEventListener('focusin',event=>{
+  if(!(event.target instanceof HTMLAnchorElement))return;
+  control=event.target.search;
+  remember();
+});
+find('[data-clear]').onclick=()=>{query.value=group.value=month.value='';limit=6;update();query.focus();remember()};
+next.onclick=()=>{control='next';limit+=12;update();remember()};
 update();
+remember();
+handOffSearch('[data-language-switch], .comparison [data-picks] a, .comparison p[data-primary] a, .comparison .lab-action',link=>{
+  const state=current();
+  if(!link.hasAttribute('data-language-switch')) delete state.control;
+  return state;
+});
+const targetControl=control && (controls.get(control) || [...list.querySelectorAll('a')].find(link=>link.search===control));
+if(targetControl && !targetControl.hidden){
+  // A previous comparison may still have an #inspect fragment.
+  const restore=()=>requestAnimationFrame(()=>{
+    targetControl.focus({preventScroll:true});
+    targetControl.scrollIntoView({block:'center'});
+  });
+  if(document.readyState==='complete')restore();
+  else window.addEventListener('pageshow',restore,{once:true});
+}
 if (params.has('case') && params.get('case') !== primary.slug) {
   message.textContent = t('找不到指定样本，已显示默认项。','Sample not found. Showing the default selection.');
 }
@@ -191,9 +232,11 @@ function calculator(samples:Detail[]) {
   const first = samples[0].prices;
   inputs[0].defaultValue = String(first[0][0]);
   inputs[1].defaultValue = String(first[1][0]);
-  keepEstimate(selected.map(row=>row.slug).join('/'),inputs);
+  const previous=estimate;
+  if(previous?.length===inputs.length) inputs.forEach((field,i)=>field.value=previous[i]);
   const money = (amount:number) => 'USD '+amount.toLocaleString('en-US',{maximumSignificantDigits:10});
   function compute(){
+    estimate=inputs.map(i=>i.value);
     if (!inputs.every(i => i.validity.valid)) {
       output.value=t('请检查数量','Check the counts');
       return;
@@ -204,12 +247,17 @@ function calculator(samples:Detail[]) {
       const limits = s.tables[0].slice(3).map(row => Number(row.at(-1)?.replaceAll(',','')));
       return (limits[0]>0 && prompt+completion>limits[0]) || (limits[1]>0 && completion>limits[1]);
     });
-    output.value = '≈ '+costs.map((cost,i) => (secondary ? (i ? 'B ' : 'A ') : '')+money(cost)).join(' / ') +
+    output.value = (secondary ? calls+t(' 次请求 · ',' requests · ') : '')+'≈ '+costs.map((cost,i) => (secondary ? (i ? 'B ' : 'A ') : '')+money(cost)).join(' / ') +
       (costs.length>1 ? t(' · 相差 ',' · difference ')+money(Math.abs(costs[0]-costs[1])) : '') +
       (tooLarge ? t(' · 超出快照上限，请核对输入与输出',' · Check the snapshot limits before using this estimate') : '');
   }
-  form.oninput = compute;
-  form.onreset = ()=>setTimeout(compute,0);
+  function recalculate(){
+    control=undefined;
+    compute();
+    remember();
+  }
+  form.oninput = recalculate;
+  form.onreset = ()=>setTimeout(recalculate,0);
   form.onsubmit = event=>event.preventDefault();
   form.hidden=false;
   compute();

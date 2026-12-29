@@ -104,6 +104,8 @@ class SearchPrivacy(unittest.TestCase):
                 expect(more).to_be_visible()
                 more.click()
             expect(more).to_be_hidden()
+            # Loading also hides the More button and clears obsolete cards.
+            expect(grid.first).to_be_visible()
             before = ids()
             self.assertTrue(before)
             p.locator('.lang-switch').click()

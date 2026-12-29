@@ -123,7 +123,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
     </section>
    </div>
    <aside class="home-side">
-    <section class="home-box quick-quiz">
+    <section class="home-box quick-quiz" id="quick-quiz">
      <div class="section-row"><h2><Icon name="square-terminal"/> {t('随手一题','Quick challenge')}</h2><small>{t('数组扫描 · 入门','Arrays · Easy')}</small></div>
      <h3>{t('002　连续在线','002　Online streak')}</h3>
      <p>{t('1 表示在线，0 表示断开。最长连续在线几分钟？','1 means online, 0 means offline. How long is the longest streak in minutes?')}</p>
@@ -197,6 +197,16 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    }
    listDrafts();
  }
+ const quizKey='desk:quiz-language';
+ try {
+   const entry=JSON.parse(sessionStorage.getItem(quizKey)||'null');
+   sessionStorage.removeItem(quizKey);
+   if(entry?.path===location.pathname && Date.now()-entry.time<60000 &&
+      (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type==='navigate'){
+     history.replaceState({...history.state,streak:entry.streak},'');
+     if(location.hash==='#quick-quiz')requestAnimationFrame(()=>quiz.scrollIntoView({block:'center'}));
+   }
+ } catch { /* The current history entry still retains the answer. */ }
  restoreQuiz();
  window.addEventListener('pageshow',restoreQuiz);
  window.addEventListener('popstate',restoreQuiz);
@@ -219,6 +229,17 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    if(!switcher||event.defaultPrevented)return;
    const area=feed.getBoundingClientRect();
    const bar=document.querySelector('.site-header')!.getBoundingClientRect().bottom;
+   if(history.state?.streak && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+     try {
+       sessionStorage.setItem(quizKey,JSON.stringify({path:switcher.pathname,time:Date.now(),streak:history.state.streak}));
+     } catch { /* Optional tab storage. */ }
+     const box=quiz.querySelector('.quiz-actions')!.getBoundingClientRect();
+     if(box.bottom>bar && box.top<innerHeight-60){
+       switcher.hash=quiz.id;
+       return;
+     }
+   }
+   if(switcher.hash==='#quick-quiz')switcher.hash='';
    const browsing=area.top<innerHeight*.62 && area.bottom>bar+60 && window.scrollY>0;
    if(browsing)switcher.hash=feed.id;
    else if(switcher.hash==='#'+feed.id)switcher.hash='';

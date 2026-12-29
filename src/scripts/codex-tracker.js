@@ -185,10 +185,17 @@ for (const form of root.querySelectorAll('.window')) {
   const part = name => form.querySelector('[data-'+name+']');
   const bars = form.querySelector('.compare');
   const storage = 'window:'+hours;
-  let record = load(storage), localOnly = false;
-  if (!Number.isFinite(record?.end) || Math.abs(record.end)>8640000000000000 || (record.used!==null &&
-      (!Number.isFinite(record.used) || record.used<0 || record.used>100))) record = null;
+  function latest() {
+    const entry = load(storage);
+    if (!Number.isFinite(entry?.end) || Math.abs(entry.end)>8640000000000000 || (entry.used!==null &&
+        (!Number.isFinite(entry.used) || entry.used<0 || entry.used>100))) return null;
+    return entry;
+  }
+  let baseline = latest(), record = baseline, localOnly = false;
+  let dirty = false, conflict = false;
   function fill() {
+    dirty = conflict = false;
+    date.setCustomValidity('');
     date.value = record ? new Date(record.end-new Date(record.end).getTimezoneOffset()*60000).toISOString().slice(0,16) : '';
     usage.value = record?.used ?? '';
   }
@@ -198,7 +205,8 @@ for (const form of root.querySelectorAll('.window')) {
     const clock = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
     part('clock').textContent = !record ? '—' : left ? clock : t('时间已到','Time reached');
     part('clear').hidden = !record;
-    part('ics').hidden = left<=0;
+    part('ics').hidden = left<=0 || conflict;
+    part('reload').hidden = part('change').hidden = !conflict;
     bars.hidden = !left || record.used===null;
     let message = !record ? t('保存后可下载日历提醒。','Save to download a calendar reminder.') :
       !left ? t('请核对账号，再填写新的时间。','Check your account and enter the next time.') :
@@ -218,11 +226,31 @@ for (const form of root.querySelectorAll('.window')) {
     if (localOnly) message += t(' · 仅本页有效',' · This tab only');
     if (part('advice').textContent!==message) part('advice').textContent=message;
   }
+  function reconcile() {
+    const recent = latest();
+    if (recent?.end===baseline?.end && recent?.used===baseline?.used) return false;
+    conflict = dirty || localOnly;
+    baseline = record = recent;
+    localOnly = false;
+    if (conflict) {
+      part('change').textContent = recent
+        ? t('另一页已更新。输入框保留你的修改，下方显示最新记录。','Another tab updated this window. Your edits are above, the latest record below.')
+        : t('另一页已清空。你的输入尚未保存。','Another tab cleared this window. Your edits are not saved.');
+    } else fill();
+    tick();
+    return true;
+  }
   function update(next) {
+    const changed = reconcile();
+    if (changed && !conflict) return;
+    if (conflict && !confirm(t('另一页已更改记录。仍要用本次操作替换最新状态？','Another tab changed this window. Replace its latest state?'))) return;
+    if (reconcile()) return;
     record = next;
     localOnly = !save(storage,next);
-    date.setCustomValidity('');fill();tick();
+    if (!localOnly) baseline = next;
+    fill();tick();
   }
+  form.oninput = () => { dirty = true; };
   date.oninput = () => date.setCustomValidity('');
   form.onsubmit = e => {
     e.preventDefault();
@@ -235,6 +263,13 @@ for (const form of root.querySelectorAll('.window')) {
   };
   part('start').onclick = () => update({end:Date.now()+span,used:0});
   part('clear').onclick = () => update(null);
-  part('ics').onclick = () => calendar(record.end,hours);
+  part('reload').onclick = () => { reconcile();fill();tick(); };
+  part('ics').onclick = () => {
+    if (!reconcile() && !conflict && record?.end>Date.now()) calendar(record.end,hours);
+  };
+  window.addEventListener('storage',event=>{
+    if (!event.key || event.key===key+storage) reconcile();
+  });
+  window.addEventListener('pageshow',reconcile);
   fill();tick();setInterval(tick,1000);
 }

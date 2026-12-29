@@ -64,6 +64,7 @@
 
 .energy-tracks li span:first-child{min-width:2.3em;flex:none}
 .series-resume{margin-top:12px}
+.series-resume a[hidden]{display:none}
 .series-resume a{display:inline-block;min-height:40px;padding:6px 12px;border:1px solid var(--desk-line);border-radius:7px}
 .energy-tracks em{display:inline-block;font:600 .85rem var(--desk-sans);color:var(--desk-green);margin-inline-start:8px}
 .energy-jumps a[href*="practice"]{color:var(--desk-green)}

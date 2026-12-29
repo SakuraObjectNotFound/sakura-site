@@ -1,4 +1,5 @@
 ---
+import ToolGuard from './ToolGuard.astro';
 import {getCollection} from 'astro:content';
 import {postSlug} from '../utils';
 import {tracks,energyPart} from '../data/energy';
@@ -52,7 +53,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
         </label>)}
        </div>
        {tool.fields.some(a=>a[3]==='lines')&&tool.id!=='topics'&&<small>{t('每行一组，用逗号或制表符分列，最多 200 行。数字不加千位分隔符。','Use commas or tabs, up to 200 rows. Omit thousands separators.')}</small>}
-       <div class="actions"><button type="submit">{t('计算','Calculate')}</button><button type="reset">{t('恢复样例','Reset example')}</button></div>
+       <div class="actions"><button type="submit">{t('计算','Calculate')}</button><button type="reset">{tool.id==='runtime'?t('恢复当前口径样例','Reset this basis'):t('恢复样例','Reset example')}</button></div>
       </form>
       <p hidden data-long role="alert">
        {t('这次粘贴超过输入框容量，原值未变。整月数据请用','Paste exceeds this field. Original input kept. For a whole month use')}
@@ -87,9 +88,11 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     <b>{t('整月光储 · 每天 96 点','Monthly solar · 96 intervals a day')}</b>
     {solarTools.map(tool=><a href={root+'tool/energy/month/#'+tool.id}>{tool.title[l]} →</a>)}
   </div>
+   <ToolGuard/>
  </main>
 </UtilityLayout>
 <script>
+ import {ask} from '../toolkit/guard';
  import {calculate} from '../scripts/energy-math.js';
  const zh=document.documentElement.lang.startsWith('zh');
  const t=(a:string,b:string)=>zh?a:b;
@@ -101,9 +104,11 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
    });
  };
  const engines=[...document.querySelectorAll<HTMLElement>('[data-engine]')];
- type Case={values:string[],basis?:string};
+ type Case={values:string[],basis?:string,alternate?:string};
+ type Pair={current:Case,pinned?:Case};
+ const calculators:Array<()=>{id:string,title:string,data:Pair,transferable:boolean,changed:boolean,backup:string}>=[];
  const handoffKey='energy:calculator:language';
- let transfer:{zh:boolean,id:string,current:Case,pinned?:Case}|undefined;
+ let transfer:{zh:boolean,entries:Record<string,Pair>}|undefined;
  try{
    const raw=sessionStorage.getItem(handoffKey);
    sessionStorage.removeItem(handoffKey);
@@ -143,7 +148,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   const detail=box.querySelector<HTMLElement>('[data-breakdown]')!;
   const copy=box.querySelector<HTMLButtonElement>('[data-copy]')!;
   const note=box.querySelector('[data-copied]')!;
-  const title=box.querySelector('h2')!.textContent;
+  const title=box.querySelector('h2')!.textContent!;
   const basis=box.querySelector<HTMLSelectElement>('[data-basis]');
   const pin=box.querySelector<HTMLButtonElement>('[data-pin]')!;
   const reference=box.querySelector<HTMLElement>('.reference')!;
@@ -154,9 +159,10 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   let report='',inputs:Map<string,string>=new Map(),previous:Map<string,string>|undefined;
   const fields=[...form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select')];
   const numeric=!form.querySelector('textarea,[inputmode=text]');
-  const snapshot=()=>({values:fields.map(el=>el.value),basis:basis?.value});
+  let alternate=basis?'10':undefined;
+  const snapshot=()=>({values:fields.map(el=>el.value),basis:basis?.value,alternate});
   const valid=(entry:Case)=>Array.isArray(entry?.values)&&entry.values.length===fields.length&&
-   entry.values.every(v=>typeof v==='string'&&v.length<=25&&/^[0-9.＋－０-９+,，。％%ｅeE\s-]*$/.test(v));
+   [...entry.values,entry.alternate??''].every(v=>typeof v==='string'&&v.length<=25&&/^[0-9.＋－０-９+,，。％%ｅeE\s-]*$/.test(v));
   let pinned:Case|undefined;
   function compare(){
     if(!previous)return;
@@ -184,13 +190,12 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     const value=form.querySelector('input')!;
     const note=box.querySelector('[data-model]')!;
     const original=[label.textContent,note.textContent];
-    let other='10';
     basis.onchange=()=>{
       const ac=basis.value==='ac';
       for(const i of [1,2,3])box.querySelector<HTMLElement>('[data-parameter="'+i+'"]')!.hidden=ac;
       label.textContent=ac?t('交流端可交付量 (kWh)','Available AC energy (kWh)'):original[0];
       note.textContent=ac?t('这份电量已扣转换损耗。按交流端总功率分摊给用户与站内负荷，无需再填 SOC 或效率。','The available energy already accounts for conversion losses. It supplies both loads. No further SOC or efficiency factor applies.'):original[1];
-      [value.value,other]=[other,value.value];
+      [value.value,alternate]=[alternate!,value.value];
       update();
     };
   }
@@ -259,30 +264,59 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
      basis.dispatchEvent(new Event('change'));
     }
     fields.forEach((el,i)=>el.value=entry.values[i]);
+    if(basis&&entry.alternate!==undefined)alternate=entry.alternate;
     update();
   }
   update();
-  if(numeric&&transfer?.zh===zh&&transfer.id===box.dataset.engine&&valid(transfer.current)){
-    if(transfer.pinned&&valid(transfer.pinned)){
-      apply(transfer.pinned);
+  const id=box.dataset.engine!;
+  const received=transfer?.zh===zh?transfer.entries?.[id]:undefined;
+  if(numeric&&received&&valid(received.current)){
+    if(received.pinned&&valid(received.pinned)){
+      apply(received.pinned);
       if(!pin.hidden)pin.click();
     }
-    apply(transfer.current);
+    apply(received.current);
   }
-  document.addEventListener('click',event=>{
-    if(box.hidden||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    if(!(event.target instanceof Element)||!event.target.closest('a[data-language-switch]'))return;
+  calculators.push(()=>{
     const current=snapshot();
-    if(numeric&&valid(current)&&(!pinned||valid(pinned))){
-      try{
-        sessionStorage.setItem(handoffKey,JSON.stringify({zh:!zh,id:box.dataset.engine,current,pinned}));
-        return;
-      }catch{}
-    }
-    const changed=fields.some(el=>el instanceof HTMLSelectElement?el.selectedIndex!==0:el.value!==el.defaultValue);
-    if((changed||pinned)&&!confirm(t('这组输入不能随语言切换。请先复制结果。继续切换？','These inputs cannot transfer. Copy the result first. Switch anyway?'))){
-      event.preventDefault();event.stopImmediatePropagation();
-    }
-  },true);
+    const changed=!!pinned||basis?.value==='ac'||(basis&&alternate!=='10')||
+      fields.some(el=>el instanceof HTMLSelectElement?el.selectedIndex!==0:el.value!==el.defaultValue);
+    const transferable=numeric&&valid(current)&&(!pinned||valid(pinned));
+    const backup=[title,...fields.map((el,i)=>el.closest('label')!.querySelector('span')!.textContent+' · '+current.values[i]),
+      basis?current.basis+' / '+t('另一口径','Other basis')+' · '+alternate:'',
+      total.textContent,detail.innerText,pinned?reference.querySelector('[data-previous]')!.textContent:'',pinned?saved.textContent:''].join('\n');
+    return {id,title,data:{current,pinned},transferable,changed:Boolean(changed),backup};
+  });
  }
+ let confirmed=false;
+ document.addEventListener('click',event=>{
+   if(confirmed||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   const link=event.target instanceof Element&&event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
+   if(!link)return;
+   const edited=calculators.map(read=>read()).filter(c=>c.changed);
+   if(!edited.length)return;
+   // Only bounded numeric fields can travel. Pasted rows stay in this page.
+   const safe=edited.filter(c=>c.transferable);
+   const stage=()=>{
+     try{
+       const entries=Object.fromEntries(safe.map(c=>[c.id,c.data]));
+       if(safe.length)sessionStorage.setItem(handoffKey,JSON.stringify({zh:!zh,entries}));
+       return true;
+     }catch{return false}
+   };
+   let losses=edited.filter(c=>!c.transferable);
+   if(!losses.length){
+     if(stage())return;
+     losses=edited;
+   }
+   event.preventDefault();event.stopImmediatePropagation();
+   const prompt=()=>ask(t('放弃并切换','Discard and switch'),
+     losses.map(c=>({name:c.id+'.txt',text:c.backup,label:c.title})),()=>{
+       if(losses.length!==edited.length&&!stage()){losses=edited;prompt();return}
+       confirmed=true;
+       link.click();
+       confirmed=false;
+     },t('下列工具的输入和对照无法保留，可先下载。','These inputs and comparisons cannot transfer. Download a copy first.')+'\n'+losses.map(c=>c.title).join('\n'));
+   prompt();
+ },true);
 </script>

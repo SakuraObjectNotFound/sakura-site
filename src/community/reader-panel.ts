@@ -132,6 +132,18 @@ export function startReader(root: HTMLElement) {
       const needsCatalog = view === 'home' || (view === 'account' && p.items.length > 0);
       if (needsCatalog && !catalog.length) {
         loadingCatalog = true;
+        if(view==='account' && !openedLibrary && ['#saved','#recent'].includes(location.hash)) {
+          const saved=location.hash==='#saved';
+          const count=p.items.filter(item=>saved?item.saved>0:item.seconds>0).length;
+          const section=element('section');
+          section.id=saved?'saved':'recent';
+          section.append(element('h3',(saved?tr('收藏列表','Saved articles'):tr('最近阅读','Recently read'))+' ('+count+')'));
+          body.replaceChildren(section);
+          message.textContent=tr('正在加载文章标题…','Loading article titles…');
+          root.hidden=false;
+          section.scrollIntoView({block:'start'});
+          openedLibrary=true;
+        }
         const rows = await loadLibrary(lang);
         loadingCatalog = false;
         if (seq !== revision) return;

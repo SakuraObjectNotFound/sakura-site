@@ -1,0 +1,12 @@
+---
+const zh = Astro.url.pathname.startsWith('/zh/');
+---
+<dialog id="tool-guard" aria-labelledby="guard-title" aria-describedby="guard-message">
+ <h2 id="guard-title">{zh?'要保留当前内容吗？':'Keep your work?'}</h2>
+ <p id="guard-message"></p>
+ <div id="guard-files"></div>
+ <div class="guard-actions">
+   <button type="button" id="guard-cancel" autofocus>{zh?'取消':'Cancel'}</button>
+   <button type="button" id="guard-proceed"></button>
+ </div>
+</dialog>

@@ -12,6 +12,7 @@
       const stored=JSON.parse(localStorage.getItem(key)||'[]');
       const recent=Array.isArray(stored)?stored.filter(x=>typeof x==='string'&&x!==id):[];
       localStorage.setItem(key,JSON.stringify([id,...recent].slice(0,12)));
+      localStorage.setItem(key+':last',JSON.stringify({id,when:Date.now()/1000}));
     }catch{}
   }
   remember();

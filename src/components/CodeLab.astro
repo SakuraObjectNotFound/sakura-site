@@ -37,6 +37,7 @@ const title = t('代码实训','Code playground');
       <button type="button" data-jump="problem">{t('题目','Problem')}</button>
       <button type="button" data-jump="code">{t('代码','Code')}</button>
       <button type="button" data-jump="result">{t('结果','Results')}</button>
+      <button type="button" id="lab-exit-focus">{t('退出专注','Exit focus')}</button>
     </nav>
     <div class="workbench">
       <div class="lab-material">
@@ -138,6 +139,16 @@ const title = t('代码实训','Code playground');
               <button id="lab-switch-cancel" type="button" autofocus>{t('取消','Cancel')}</button>
               <button id="lab-switch-keep" type="button">{t('保留并切换','Keep and switch')}</button>
               <button id="lab-switch-drop" type="button">{t('不保留','Switch without input')}</button>
+            </div>
+          </dialog>
+          <dialog id="lab-leave" aria-labelledby="lab-leave-title">
+            <strong id="lab-leave-title">{t('代码未暂存，离开会丢失修改','Unsaved code will be lost if you leave')}</strong>
+            <p id="lab-leave-message" role="status"></p>
+            <div>
+              <button id="lab-leave-cancel" type="button" autofocus>{t('留在本页','Stay here')}</button>
+              <button id="lab-leave-download" type="button">{t('下载代码','Download code')}</button>
+              <button id="lab-leave-save" type="button">{t('保存后离开','Save and leave')}</button>
+              <button id="lab-leave-drop" type="button">{t('放弃修改并离开','Discard edits and leave')}</button>
             </div>
           </dialog>
           <div class="lab-foot">

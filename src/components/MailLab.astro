@@ -51,6 +51,7 @@ const options = [
 </section>
 <script>
   import { mailKeys, mailProgress } from '../scripts/mail-progress';
+  import { languageLink, passStudyState, takeStudyState } from '../scripts/study-switch';
   const mailLab = document.getElementById('mail-lab');
   if (mailLab) {
     const messages = [...mailLab.querySelectorAll<HTMLElement>('[data-mail]')];
@@ -62,16 +63,22 @@ const options = [
     const score=mailLab.querySelector<HTMLElement>('[data-mail-score]')!;
     const clear=mailLab.querySelector<HTMLButtonElement>('[data-mail-clear]')!;
     const local=new Map<string,string>();
+    function read(key:string){
+      if(local.has(key))return local.get(key);
+      try{return localStorage.getItem(key)}catch{return null}
+    }
     function renderScore(){
-      const result=mailProgress(key=>{
-        if(local.has(key))return local.get(key);
-        try{return localStorage.getItem(key)}catch{return null}
-      },zh);
+      const result=mailProgress(read,zh);
       score.textContent=result.label+(local.size?(zh?' · 仅本页':' · This page only'):'');
       clear.hidden=result.count===0&&result.index===0&&!result.retry;
       return result.index;
     }
     let index = Math.max(0,renderScore());
+    const incoming=takeStudyState<number>('mail');
+    if(incoming===0||incoming===1)index=incoming;
+    document.addEventListener('click',event=>{
+      if(languageLink(event)?.hash==='#mail-lab')passStudyState('mail',index);
+    });
     messages.forEach((el,i)=>el.hidden=i!==index);
     toggle.textContent=messages[index].dataset.next!;
     function refreshResults(){
@@ -121,8 +128,10 @@ const options = [
         const ok = choice.dataset.answer === current.answerKey;
         feedback.dataset.result = ok ? 'correct' : 'retry';
         const key=mailKeys[index];
-        try{localStorage.setItem(key,feedback.dataset.result);local.delete(key)}
-        catch{local.set(key,feedback.dataset.result)}
+        const last=read(key);
+        const result=ok?'correct':last==='correct'||last==='review'?'review':'retry';
+        try{localStorage.setItem(key,result);local.delete(key)}
+        catch{local.set(key,result)}
         renderScore();
         feedback.textContent = ok ? current.feedback! : choice.dataset.answer === 'assigned'
           ? (mailLab!.dataset.lang === 'zh'

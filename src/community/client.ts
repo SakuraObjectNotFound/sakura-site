@@ -104,8 +104,59 @@ export function startCommunity(root: HTMLElement, opened = false) {
   }
 
   const draftKey = () => draftScope + ':account:' + user?.member;
+  const guestNote = find('guest-note');
+  const copyStatus = find('copy-status');
+  const guestText = () => user?.member ? '' : [title.value,body.value].filter(Boolean).join('\n\n');
+  let copied = '';
+  const unsaved = () => !!guestText() && guestText() !== copied;
+  function warnGuest(event: BeforeUnloadEvent) {
+    if (!unsaved()) return;
+    event.preventDefault();
+    event.returnValue = true;
+  }
+  function updateGuestNote() {
+    guestNote.hidden = !guestText();
+    window.removeEventListener('beforeunload',warnGuest);
+    if (unsaved()) window.addEventListener('beforeunload',warnGuest);
+  }
+  find('copy-draft').addEventListener('click',async () => {
+    const draft = guestText();
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft);
+      if (guestText() !== draft) return;
+      copied = draft;
+      copyStatus.textContent = lang==='zh'?'已复制':'Copied';
+      updateGuestNote();
+    } catch {
+      copyStatus.textContent = lang==='zh'?'复制失败，请手动复制。':'Copy failed. Please copy manually.';
+    }
+  });
+  function protectGuest(event: Event) {
+    if (!unsaved() || event.defaultPrevented) return;
+    if (!window.confirm(lang==='zh'?'继续将丢弃访客草稿。取消可返回复制。':'Discard the guest draft? Cancel to go back and copy it.')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      body.focus();
+      return;
+    }
+    window.removeEventListener('beforeunload',warnGuest);
+    window.setTimeout(updateGuestNote,1000);
+  }
+  document.addEventListener('click',event=>{
+    const a=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+    if(!a||a.target==='_blank'||a.hasAttribute('download')||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const url=new URL(a.href);
+    if(!/^https?:$/.test(url.protocol)||url.origin+url.pathname+url.search===location.origin+location.pathname+location.search)return;
+    protectGuest(event);
+  },true);
+  root.addEventListener('submit', event=>{
+    if(event.target instanceof Element && event.target.matches('[data-community-login],[data-community-register]'))protectGuest(event);
+  },true);
   function restoreDraft() {
     title.value = body.value = '';
+    copied = copyStatus.textContent = '';
+    updateGuestNote();
     boardSelect.value = board || 'general';
     replyTo();
     submissionId = crypto.randomUUID();
@@ -122,6 +173,8 @@ export function startCommunity(root: HTMLElement, opened = false) {
   let submissionId = crypto.randomUUID();
   function saveDraft() {
     submissionId = crypto.randomUUID();
+    copied = copyStatus.textContent = '';
+    updateGuestNote();
     try {
       if (!user?.member || localStorage.getItem('community-drafts-disabled') === '1') return;
       if (title.value || body.value) {

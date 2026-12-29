@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/directories.css';
 import LabLinks from './LabLinks.astro';
 import { postSlug } from '../utils';
-import { comparePosts, isRecord } from '../data/series.mjs';
+import { comparePosts, isRecord, labHref } from '../data/series.mjs';
+import { topicIndex } from '../data/article-topic-index';
 import PostCard from './PostCard.astro';
 
 interface Props { lang: 'zh' | 'en' }
@@ -18,6 +19,12 @@ const posts = (await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.d
   comparePosts
 );
 const articles = posts.filter(post => !isRecord(postSlug(post)));
+const other=await getCollection(zh?'blog':'blogZh',({data})=>!data.draft&&!data.ai);
+const entries=(list:typeof posts)=>list.map(post=>({slug:postSlug(post),tags:post.data.tags}));
+const index=topicIndex(entries(zh?posts:other),entries(zh?other:posts));
+const fallback=Object.fromEntries([...index[zh?'en':'zh']].filter(([,item])=>item.id.includes(':')).map(([tag,item])=>[
+  item.id, {tag,paths:item.slugs.map(id=>isRecord(id)?labHref(id,lang):prefix+'/blog/'+id+'/')},
+]));
 const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b));
 const priority = [zh ? '科普' : 'Explainers', zh ? '技术长文' : 'Deep dives', 'Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
@@ -40,10 +47,16 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       <a href={prefix+'/energy/'}><Icon name="lightbulb" size={18}/>{zh?'储能与电力交易':'Storage and power markets'}</a>
     </nav>
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
-    <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
+    <div class="article-topics" data-topic-list data-fallback={JSON.stringify(fallback)} aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
-      {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false" hidden={i >= priority.length}>{topic}</button>)}
+      {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} data-topic-id={index[lang].get(topic)?.id} aria-pressed="false" hidden={i >= priority.length}>{topic}</button>)}
+      <span data-foreign-topic hidden></span>
       {ordered.length > 7 && <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">{zh ? '更多主题 +' : 'More topics +'}</button>}
+    </div>
+    <div data-topic-panel hidden>
+      <input type="search" class="directory-query" data-topic-filter aria-label={zh?'查找主题':'Find topic'} placeholder={zh?'查找主题':'Find topic'} />
+      <div class="article-topics" data-topic-options></div>
+      <p data-topic-none hidden>{zh?'没有匹配的主题。':'No matching topics.'}</p>
     </div>
     <div class="article-filter-row">
       <p class="article-count" data-article-count aria-live="polite">{articles.length} {zh ? '篇文章' : 'articles'}</p>

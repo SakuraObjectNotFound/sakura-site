@@ -119,6 +119,7 @@ const labels = {
         <div id="wb-downloads"></div>
       </div>
       <p role="status" aria-live="polite" id="wb-status"></p>
+      {id==='diff' && <button id="wb-raw" type="button" hidden>{t('按原文比较','Compare as plain text')}</button>}
       {id==='diff' && <div id="wb-diff" hidden>
         <label><input type="checkbox" id="wb-changes"/>{t('只看变化','Changes only')}</label>
         <pre id="wb-lines" tabindex="0" aria-label={t('逐行差异','Line differences')}></pre>
@@ -139,7 +140,7 @@ const labels = {
       <div>
         <strong>{t('仅在本机处理','Processed on this device')}</strong>
         {id==='pdf' && <p>{t('请使用普通、未加密的 PDF。表单、书签和数字签名可能丢失或失效。保存原件，下载后核对页数与方向。','Use ordinary, unencrypted PDFs. Forms, bookmarks and digital signatures may be lost or invalidated. Keep the originals and check the downloaded pages.')}</p>}
-        {id==='diff' && <p>{t('每份最多 512 KB、5000 行。JSON 模式保留数组顺序，重复键只取最后一项。要核对数字原文、空格或重复键，请选逐行比较。','Up to 512 KB and 5,000 lines per side. JSON mode keeps array order and the last occurrence of duplicate keys. Use plain text for exact numeric spelling, spaces or duplicate keys.')}</p>}
+        {id==='diff' && <p>{t('每份最多 512 KB、5000 行。JSON 模式保留数组顺序，按十进制数值比较，重复键须按原文比较。','Up to 512 KB and 5,000 lines per side. JSON mode keeps array order and compares decimal values exactly. Use plain text for duplicate keys.')}</p>}
         {id==='csv' && <p>{t('上限 1 MB、5000 行数据、100 列。首行为列名，CSV 单元格按文本保留。JSON 需为扁平对象数组，缺失或 null 输出为空。疑似公式前会加单引号。','Limit of 1 MB, 5,000 records and 100 columns. CSV headers come first and cells remain strings. Use a flat JSON object array. Missing and null values become blank. Formula-like text gets a leading apostrophe.')}</p>}
         {id==='qr' && <p>{t('支持 1200 个 UTF-8 字节。图片本身包含输入内容，扫码者可直接读取。分享前请试扫，不要放入密码或私密信息。','Up to 1,200 UTF-8 bytes. Anyone who scans the image can read the contents. Test it before sharing and keep private information out.')}</p>}
         <p><a href={(zh?'/zh/':'/')+'blog/'+tool.article+'/'}>{t('延伸阅读','Read more')} · {reading.data.title} →</a></p>

@@ -14,22 +14,24 @@ async function setup(library: HTMLElement) {
   const more = results.querySelector<HTMLButtonElement>('[data-more]')!;
   const retry = results.querySelector<HTMLButtonElement>('[data-retry]')!;
   const pageSize = 24;
-  let data: Promise<CatalogueEntry[]> | undefined;
+  type Row=CatalogueEntry & {chapters?:import('../data/reader').Chapter[]};
+  let data: Promise<Row[]> | undefined;
   let revision = 0;
-  let matches: CatalogueEntry[] = [];
+  let matches: Row[] = [];
   let shown = 0;
   const initial = readSearch();
   handOffSearch('a[data-language-switch]',()=>({query:search.value,limit:shown}));
   function readIndex() {
     if (library.dataset.shelf) {
       data ??= Promise.resolve(Array.from(shelves.querySelectorAll<HTMLAnchorElement>('li a'), a => ({
+        chapters:a.dataset.chapters ? JSON.parse(a.dataset.chapters) : undefined,
         alternate: a.dataset.alternate??'', title: a.querySelector('strong')!.textContent!, href: a.href, description: a.querySelector('span')!.textContent!,
         author: a.querySelector('small')!.textContent!, signal: '', action: '', category: library.dataset.shelf as CatalogueEntry['category'],
       })));
     } else {
       data ??= fetch('/reading/catalogue/' + lang + '.json', {signal: AbortSignal.timeout(9000)}).then(async response => {
         if (!response.ok) throw new Error(String(response.status));
-        return await response.json() as CatalogueEntry[];
+        return await response.json() as Row[];
       }).catch(error => { data = undefined; throw error; });
     }
     return data;
@@ -93,9 +95,14 @@ async function setup(library: HTMLElement) {
       const rows = await readIndex();
       if (request !== revision) return;
       const words = q.toLowerCase().split(/\s+/);
-      matches = rows.filter(row => {
+      matches = rows.flatMap(row => {
         const text = [row.title, row.author, row.description, row.signal, row.alternate].join(' ').toLowerCase();
-        return words.every(word => text.includes(word));
+        const hit=row.chapters?.find(chapter=>{
+          const names=chapter.join(' ').toLowerCase();
+          return words.every(word=>names.includes(word));
+        });
+        if(hit) return [{...row,href:row.href+'#case-'+hit[0],title:hit[1],description:row.title}];
+        return words.every(word => text.includes(word)) ? [row] : [];
       });
       shelves.hidden = true;
       status.value = matches.length

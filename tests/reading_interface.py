@@ -663,6 +663,7 @@ class ReadingInterface(unittest.TestCase):
             page.locator("#run-regex").click()
             expect(page.locator("#regex-status")).to_contain_text("表达式错误" if zh else "Pattern error")
             page.locator(".lang-switch").click()
+            page.locator("#guard-proceed").click()
             expect(page).to_have_url(self.base + ("" if zh else "/zh") + "/tool/lab/#regex")
             expect(page.locator("#regex-pattern")).to_be_visible()
             expect(page.locator("#tab-regex")).to_be_in_viewport()

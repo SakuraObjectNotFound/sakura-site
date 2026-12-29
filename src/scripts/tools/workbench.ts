@@ -22,6 +22,7 @@ const urls:string[] = [];
 
 function say(text:string,error=false) {
   el('status').textContent = text;
+  if (kind==='diff') el('raw').hidden=!error||mode.value!=='json';
   el('status').classList.toggle('wb-error',error);
 }
 function busy(working:boolean) {
@@ -184,6 +185,11 @@ async function processInput() {
   }
 }
 run.onclick=processInput;
+if (kind==='diff') el('raw').onclick=()=>{
+  mode.value='text';
+  trim.checked=false;
+  void processInput();
+};
 if (copy) copy.onclick=async()=>{
   const seq=current;
   try {

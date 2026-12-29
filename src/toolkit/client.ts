@@ -1,3 +1,4 @@
+import {ask,guardLinks,type Backup} from './guard';
 import {loaders} from './loaders';
 import type {Result,Tool,Values} from './types';
 import {regionPicker} from './region';
@@ -55,6 +56,24 @@ async function setup(page:HTMLElement) {
   window.addEventListener('pageshow',refresh);
   window.addEventListener('storage',refresh);
   const ctrl=(k:string)=>$<HTMLInputElement>('#k-'+k);
+  const dirty=()=>form.dataset.edited==='true';
+  const backups=()=>{
+    const files:Backup[]=[];
+    for(const el of form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('textarea,input[type=text]')){
+      if(el.value)files.push({name:el.id+'.txt',text:el.value,label:el.labels?.[0]?.firstChild?.textContent||el.id});
+    }
+    if(!files.length) {
+      const values=[...form.querySelectorAll<HTMLInputElement>('input:not([type=file]),select')]
+        .map(el=>el.id+' = '+(el.type==='checkbox'?el.checked:el.value));
+      if(values.length)files.push({name:id+'-settings.txt',text:values.join('\n'),label:t('输入参数','Input settings')});
+    }
+    const links=[...downloads.querySelectorAll<HTMLAnchorElement>('a[download]')];
+    files.push(...links);
+    if(!links.length&&copied)files.push({name:id+'-result.txt',text:copied,label:t('下载结果','Download result')});
+    return files;
+  };
+  guardLinks(dirty,backups);
+  form.addEventListener('input',()=>form.dataset.edited='true');
   let tool:Tool;
   busy(true);
   const module=await loaders[page.dataset.group!]().catch(()=>null);
@@ -112,14 +131,19 @@ async function setup(page:HTMLElement) {
       picker.accept='.txt,.csv,.tsv,.srt,.vtt,.json,.xml,.md,.yaml,.yml,.env,.log,text/*';
       picker.onchange=async()=>{
         const file=picker.files?.[0];if(!file)return;
-        reset();const ticket=current;
+        const ticket=current;
         try{
           const limit=dest.maxLength;
           if(file.size>limit*4)throw Error(t('文件过大。','File too large.'));
           const s=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
           if(ticket!==current)return;
           if(s.length>limit||s.includes('\0'))throw Error(t('请选择较小的 UTF-8 文本文件。','Choose a smaller UTF-8 text file.'));
-          dest.value=s;form.dataset.edited='true';dest.focus();
+          const replace=()=>{
+            if(ticket!==current)return;
+            reset();dest.value=s;form.dataset.edited='true';dest.focus();
+          };
+          if(dest.value||!output.hidden)ask(t('确认替换','Replace input'),backups(),replace);
+          else replace();
         }catch{if(ticket===current)say(t('请选择 UTF-8 文本，最多 ','Use UTF-8 text with at most ')+dest.maxLength+t(' 个字符。',' characters.'),true)}
       };
       picker.click();
@@ -247,8 +271,11 @@ async function setup(page:HTMLElement) {
     }catch(e){if(ticket===current)error(e)}
     finally{if(ticket===current)busy(false)}
   };
-  form.addEventListener('input',()=>form.dataset.edited='true');
-  $('#kit-clear').onclick=()=>{clear();form.dataset.edited='';ctrl(tool.fields[0].key).focus()};
+  $('#kit-clear').onclick=()=>{
+    const discard=()=>{clear();form.dataset.edited='';ctrl(tool.fields[0].key).focus()};
+    if(dirty())ask(t('确认清空','Clear tool'),backups(),discard);
+    else discard();
+  };
   say('');
   $<HTMLButtonElement>('#kit-clear').disabled=false;
   busy(false);

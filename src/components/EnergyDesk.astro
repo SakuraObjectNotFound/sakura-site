@@ -80,7 +80,7 @@ for(const unit of units) if(unit.rows.length!==(courseLength(unit.key)===17?19:c
       <small>{unit.key==='solar'?t('3 课 + 整月工单','3 lessons + a monthly project'):unit.key==='station'?t('6 课 + 2 座模拟电站','6 lessons + 2 case studies'):t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
       <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
       <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从零开始','Start from scratch')} →</a>
-      <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/{courseLength(unit.key)}</a></div>
+      <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/{courseLength(unit.key)}</a> <a data-gap={unit.key} hidden></a></div>
       <a class="project-launch" href={root+(projectPath(unit.key))}>{unit.key==='solar'?t('接手一个月的工单','Run the month'):t('做实训，换场景','Try both projects')} →</a>
     </div>
     <ol>

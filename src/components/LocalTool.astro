@@ -1,4 +1,5 @@
 ---
+import ToolGuard from './ToolGuard.astro';
 import Icon from './Icon.astro';
 import UtilityLayout from '../layouts/UtilityLayout.astro';
 import {categories,type Card} from '../toolkit/catalog';
@@ -75,6 +76,7 @@ const related=cards.filter(c=>c.id!==id&&c.category.split(' ').includes(category
   <nav class="kit-related" aria-label={t('相关工具','Related tools')}>
    {related.map(c=><a href={'../'+c.href}><Icon name={c.icon} size={16}/>{c.title} →</a>)}
   </nav>
+   <ToolGuard/>
  </main>
 </UtilityLayout>
 <script>

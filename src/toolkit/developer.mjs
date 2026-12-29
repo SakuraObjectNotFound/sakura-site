@@ -1,3 +1,4 @@
+import {checkedJSON,checkDecimal} from './json-values.mjs';
 const INPUT_LIMIT = 100_000;
 const OUTPUT_LIMIT = 800_000;
 const DEPTH = 32;
@@ -25,25 +26,11 @@ function validateTree(value, t) {
 }
 
 function parseJson(text, t) {
-  let value;
-  try { value = JSON.parse(text); }
-  catch {
+  try { return validateTree(checkedJSON(text,t),t); }
+  catch(error) {
+    if (!(error instanceof SyntaxError)) throw error;
     throw new Error(t('JSON 无效。请检查双引号、括号和末尾逗号。', 'Invalid JSON. Check double quotes, brackets and trailing commas.'));
   }
-  // JSON.parse accepts duplicate keys. Check the original tokens before returning
-  // an object that would silently discard a value, including escaped key names.
-  const stack = [];
-  for (const token of text.matchAll(/("(?:[^"\\]|\\.)*")(\s*:)?|[{}]/g)) {
-    if (token[0] === '{') stack.push(new Set());
-    else if (token[0] === '}') stack.pop();
-    else if (token[2]) {
-      const name = JSON.parse(token[1]);
-      const seen = stack.at(-1);
-      check(!seen.has(name), t('同一个对象中有重复字段，请先消除歧义。', 'Duplicate key in a JSON object. Remove it before continuing.'));
-      seen.add(name);
-    }
-  }
-  return validateTree(value, t);
 }
 
 const jsonResult = (value, file) => ({text: JSON.stringify(value, null, 2), name: file + '.json'});
@@ -57,17 +44,31 @@ async function yamlJson({source, direction}, t) {
   }
   const empty = t('请输入一份 YAML 文档。', 'Enter one YAML document.');
   check(source.split(/\r?\n/).some(line=>!/^(?:#.*|---|\.\.\.)?$/.test(line.trim())),empty);
-  let value, nodes = 0;
+  let value, nodes = 0, precision;
+  const offsets=[];
   const tooComplex = new Error(t('请移除 YAML 锚点和别名，并减少层数或条目。', 'Remove YAML anchors and aliases and reduce the number of entries or nested levels.'));
   try {
     value = load(source, {
       schema: JSON_SCHEMA, maxDepth: DEPTH, maxTotalMergeKeys: 0,
       listener(event, state) {
-        if (event === 'close' && (state.anchor != null || ++nodes > 2 * NODES)) throw tooComplex;
+        if(event==='open'){offsets.push(state.position);return}
+        const offset=offsets.pop();
+        if(state.anchor!=null || ++nodes>2*NODES)throw tooComplex;
+        if(state.kind==='scalar'&&typeof state.result==='number'){
+          const raw=source.slice(offset,state.position).trim().replaceAll('_','').replace(/^\+/,'');
+          if(/^-?[\d.]+(?:e[-+]?\d+)?$/i.test(raw)){
+            try{checkDecimal(raw,state.result,t,'')}
+            catch(error){
+              const line=source.slice(0,offset).split('\n').length;
+              precision=new Error(t('第 '+line+' 行 · ','Line '+line+' · ')+error.message);
+              throw precision;
+            }
+          }
+        }
       }
     });
   } catch (error) {
-    if (error === tooComplex) throw error;
+    if (error === tooComplex || error === precision) throw error;
     const location = error.mark ? t(' 行列',' Line, column') + ' (' + (error.mark.line + 1) + ', ' + (error.mark.column + 1) + ')' : '';
     throw new Error(t('YAML 解析失败。检查缩进、重复键和文档数量。', 'Invalid YAML. Check indentation, duplicate keys and document count.') + location);
   }
