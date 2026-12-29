@@ -151,6 +151,7 @@ async function setup(page:HTMLElement) {
       picker.click();
     };
   }
+  const initialSelections: Array<()=>Promise<void>>=[];
   for(const box of form.querySelectorAll<HTMLElement>('[data-drop]')){
     const el=box.querySelector('input')!;
     let selection=0;
@@ -176,6 +177,11 @@ async function setup(page:HTMLElement) {
       }finally{if(attempt===selection&&version===current)busy(false)}
     }
     el.onchange=()=>void replace([...(el.files??[])]);
+    // The native picker works while the tool module is still downloading.
+    if(el.files?.length){
+      form.dataset.edited='true';
+      initialSelections.push(()=>replace([...(el.files??[])]));
+    }
     box.ondragover=e=>{e.preventDefault();box.classList.add('over')};
     box.ondragleave=()=>box.classList.remove('over');
     box.ondrop=e=>{
@@ -300,4 +306,5 @@ async function setup(page:HTMLElement) {
   say('');
   $<HTMLButtonElement>('#kit-clear').disabled=false;
   busy(false);
+  for(const select of initialSelections)await select();
 }

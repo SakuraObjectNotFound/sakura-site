@@ -27,14 +27,14 @@ const ref=(id:string)=>energyTools.find(e=>e.id===id)!.title[l];
     <p>{t('两份模拟工单。先交方案，再领电表记录。全程不连接设备。','Two simulated assignments. File a plan to receive the meter readings. No device connection.')}</p>
    </div>
    <label>{t('选择工厂 · 分开保存','Choose a site · separate drafts')}
-    <select data-switch>{sites.map(s=><option value={s.id}>{s.name[l]}</option>)}</select>
+    <select data-switch disabled>{sites.map(s=><option value={s.id}>{s.name[l]}</option>)}</select>
    </label>
   </header>
   <nav class="st-steps" aria-label={t('电站任务','Project steps')}>
    {steps.map((step,i)=><a href={'#step-'+(i+1)}><span>{'0'+(i+1)}</span>{step[l]}</a>)}
   </nav>
   <noscript>{t('需启用 JavaScript 才能交卷核算。','Enable JavaScript to work on the case.')}</noscript>
-  <div class="st-meta"><b data-meter role="status"></b><span data-storage>{t('草稿仅存本浏览器，中英文共用。','Drafts stay in this browser and follow you across languages.')}</span></div>
+  <div class="st-meta"><b data-meter role="status">{t('正在恢复工单…','Restoring the worksheet…')}</b><span data-storage>{t('草稿仅存本浏览器，中英文共用。','Drafts stay in this browser and follow you across languages.')}</span></div>
   {sites.map((site,j)=><section data-site={site.id} hidden={j!==0}>
    {worksheet(site,zh).map((step,i)=><section data-step={i} hidden={i!==0}>
      <div class="st-top">
@@ -59,15 +59,15 @@ const ref=(id:string)=>energyTools.find(e=>e.id===id)!.title[l];
        {step.fields.some(f=>f.count>1)&&<p class="st-format">{t('多项用空格或逗号分隔，按题面顺序填数字，不带单位，保留原精度。','Separate values with spaces or commas. Use the order shown, omit units and keep full precision.')}</p>}
        {step.fields.map(f=><label>
         <span>{f.label}{f.count>1&&<small> × {f.count}</small>} {f.unit&&<small>({f.unit})</small>}</span>
-        {f.options?<select name={f.key}><option value="">{t('请选择','Choose one')}</option>{f.options.map(([value,name])=><option {value}>{name}</option>)}</select>:
-          <input name={f.key} maxlength="120" spellcheck="false" autocapitalize="off" inputmode={f.count>1||['start','topic'].includes(f.key)?'text':'decimal'}/>}
+        {f.options?<select disabled name={f.key}><option value="">{t('请选择','Choose one')}</option>{f.options.map(([value,name])=><option {value}>{name}</option>)}</select>:
+          <input disabled name={f.key} maxlength="120" spellcheck="false" autocapitalize="off" inputmode={f.count>1||['start','topic'].includes(f.key)?'text':'decimal'}/>}
         <small aria-live="polite" data-mark></small>
        </label>)}
        <details><summary>{t('给一点提示','Get a hint')}</summary><p>{step.hint}</p></details>
        <div data-note role="status"></div>
        <div class="st-actions">
         {i>0&&<a href={'#step-'+i}>← {t('上一步','Back')}</a>}
-        <button type="submit">{t('核对本步','Check step')}</button>
+        <button disabled type="submit">{t('核对本步','Check step')}</button>
         {i!==5&&<button type="button" class="st-primary" data-next>{i===3?t('交方案，领表底','File plan & get readings'):t('下一步','Next')} →</button>}
         {i===5&&<button type="button" class="st-primary" data-finish>{t('验收整份工单','Review whole project')}</button>}
        </div>

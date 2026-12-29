@@ -277,3 +277,7 @@ for(const site of sites){
  }));
 }
 restore();
+// Do not let restoring an old draft overwrite a first keystroke on a slow load.
+picker.disabled=false;
+host.querySelectorAll<Control|HTMLButtonElement>('[data-step] [name], [data-step] [type=submit]')
+ .forEach(control=>{control.disabled=false});

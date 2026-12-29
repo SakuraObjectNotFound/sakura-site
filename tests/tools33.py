@@ -19,6 +19,28 @@ class ToolProtection(unittest.TestCase):
         c.route('**/api/community/**',lambda r:r.abort())
         return c.new_page(),c.new_page()
 
+    def test_station_waits_for_draft(self):
+        p=self.page
+        for prefix in ('/zh',''):
+            path=self.base+prefix+'/energy/station/?site=cold#step-1'
+            field=p.locator('[data-site=cold] [name=delivered]')
+            p.goto(path)
+            field.fill('40.5')
+            p.wait_for_function("JSON.parse(localStorage.getItem('station:1:cold'))?.entries.delivered==='40.5'")
+            p.goto('about:blank')
+            waiting=[]
+            pattern=re.compile(r'/(?:_astro|src/components)/EnergyStation[^/]*')
+            p.route(pattern,lambda route:waiting.append(route),times=1)
+            with p.expect_request(pattern):
+                p.goto(path,wait_until='commit')
+            expect(field).to_be_disabled()
+            expect(p.locator('[data-meter]')).to_contain_text('正在恢复' if prefix else 'Restoring')
+            waiting[0].continue_()
+            expect(field).to_be_enabled()
+            expect(field).to_have_value('40.5')
+            field.fill('55')
+            p.wait_for_function("JSON.parse(localStorage.getItem('station:1:cold'))?.entries.delivered==='55'")
+
     def test_station_export_and_home(self):
         a,b=self.pages()
         for lang,alt in [('/zh',''),('','/zh')]:
@@ -236,6 +258,27 @@ class ToolProtection(unittest.TestCase):
             self.assertEqual(p.locator('#image-result-preview').evaluate('e=>e.naturalWidth'),120)
             p.locator('#image-quality').press('ArrowLeft')
             expect(download).to_be_hidden()
+
+    def test_image_chosen_during_module_load(self):
+        p=self.page
+        for prefix in ('/zh',''):
+            waiting=[]
+            pattern=re.compile(r'/(?:_astro/media\.[^/]+\.js|src/toolkit/media\.mjs)')
+            p.route(pattern,lambda route:waiting.append(route),times=1)
+            with p.expect_request(pattern):
+                p.goto(self.base+prefix+'/tool/image-rotate/',wait_until='commit')
+            field=p.locator('#kit-form input[type=file]')
+            field.set_input_files({'name':'early.png','mimeType':'image/png','buffer':p.screenshot()})
+            waiting[0].continue_()
+            expect(p.locator('[data-files]')).to_contain_text('early.png')
+            p.locator('#kit-run').click()
+            link=p.locator('#kit-downloads a')
+            expect(link).to_have_count(1)
+            before=link.get_attribute('href')
+            field.set_input_files({'name':'bad.png','mimeType':'image/png','buffer':b'not an image'})
+            expect(p.locator('.kit-message.error')).to_be_visible()
+            self.assertEqual(field.evaluate('f=>f.files[0]?.name'),'early.png')
+            expect(link).to_have_attribute('href',before)
 
     def test_bad_images_retain_original(self):
         p=self.page
