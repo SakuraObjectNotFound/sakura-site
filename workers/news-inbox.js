@@ -132,6 +132,10 @@ const covered = new Set([
   'https://github.com/langchain4j/langchain4j/releases/tag/1.24.0',
   'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
   'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+  'https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/',
+  'https://github.com/langchain4j/langchain4j/releases/tag/1.25.1',
+  'https://github.com/langchain4j/langchain4j/releases/tag/1.19.9',
+  'https://github.com/langchain4j/langchain4j/releases/tag/1.11.16',
 ].map(storyUrl));
 
 // Small multinomial Naive Bayes classifier trained on hand-labelled phrases.

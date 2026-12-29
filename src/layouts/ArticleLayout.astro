@@ -1,6 +1,7 @@
 ---
 import { workbenches } from '../data/tool-workbenches';
 import MailLab from '../components/MailLab.astro';
+import ArticleExercise from '../components/ArticleExercise.astro';
 import { paths } from '../data/paths';
 import AiReadingTrail from '../components/AiReadingTrail.astro';
 import EnergyTrail from '../components/EnergyTrail.astro';
@@ -48,6 +49,7 @@ const intro=paths(zh).find(p=>p.id==='ai')!;
 const introIndex=intro.steps.findIndex(s=>s.href==='blog/'+slug+'/');
 const lesson=intro.steps[introIndex];
 const retrieval=slug==='ai-search-to-answer';
+const { exercise } = post.data;
 const tool=workbenches.find(item=>item.article===slug);
 const matched = exercises(zh, false).filter(item => item.article === slug);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
@@ -84,6 +86,9 @@ const jsonLd = {
         {updatedDate && updatedDate > published &&
           <span>{zh ? '更新于 ' : 'Updated '}<time datetime={updatedDate.toISOString()}>{showDate(updatedDate)}</time></span>}
         {retrieval && <a href="#retrieval"><Icon name="flask-conical" size={15}/> {zh?'调节候选数':'Try changing k'}</a>}
+        {exercise && <a href="#article-exercise"><Icon name="flask-conical" size={15}/> {
+          exercise === 'shopping' ? (zh ? '试算购物单' : 'Try the shopping list') : (zh ? '模拟第二页' : 'Simulate page two')
+        }</a>}
         <span>{minutes}{zh ? ' 分钟阅读' : ' min read'}</span>
         <a href={(zh ? '/blog/' : '/zh/blog/') + slug + '/'} data-language-switch data-language-target={zh ? 'en' : 'zh'} lang={zh ? 'en' : 'zh-CN'}>
           {zh ? 'Read in English' : '阅读中文全文'} →
@@ -116,7 +121,9 @@ const jsonLd = {
           </nav>}
         <LessonMap {slug} {zh} />
         {energy?<EnergyReading {slug} {zh}/>:<ReaderFigure {slug} {zh} />}
-        <div class="prose"><slot /></div>
+        <div class="prose">
+          {exercise ? <ArticleExercise {exercise} {zh}><slot /></ArticleExercise> : <slot />}
+        </div>
         {energy&&<details class="energy-recap" id="energy-recap">
           <summary>{zh?'读后复盘 · 展开图解核对思路':'Review the illustrated solution after reading'}</summary>
           <ReaderFigure {slug} {zh}/>

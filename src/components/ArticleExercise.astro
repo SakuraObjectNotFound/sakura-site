@@ -1,0 +1,99 @@
+---
+interface Props { exercise: 'shopping' | 'renewal'; zh: boolean }
+const { exercise, zh } = Astro.props;
+// Insert at the author's marker at build time, before reading positions are measured.
+const parts = (await Astro.slots.render('default')).split('<div id="article-exercise"></div>');
+if (parts.length !== 2) throw new Error('Expected one exercise marker in ' + Astro.url.pathname);
+const t = (cn: string, en: string) => zh ? cn : en;
+const shopping = exercise === 'shopping';
+const title = shopping ? t('动手算一遍 · 超市只卖六个装', 'Try it · Eggs come in sixes')
+  : t('模拟查询 · 换掉第二页', 'Simulation · Change page two');
+const initial = shopping ? 1 : 0;
+
+function groceries(lunches: number, reserved: number) {
+  const eggs = lunches * 2;
+  const available = 5 - reserved;
+  const missing = Math.max(0, eggs - available);
+  const cartons = Math.ceil(missing / 6);
+  const tomatoes = lunches - 1;
+  const produce = `${tomatoes} ${tomatoes === 1 ? 'tomato' : 'tomatoes'} and 1 cucumber`;
+  if (!missing) return t(
+    `午饭要用 ${eggs} 个蛋，家里可用 ${available} 个。可以把鸡蛋放回去，只买 ${tomatoes} 个番茄和 1 根黄瓜。`,
+    `Lunches need ${eggs} eggs and you have ${available} available at home. You can put the carton back. Just buy ${produce}.`
+  );
+  return t(
+    `午饭要用 ${eggs} 个蛋，家里可用 ${available} 个，缺 ${missing} 个。拿 ${cartons} 盒鸡蛋、${tomatoes} 个番茄和 1 根黄瓜。`,
+    `Lunches need ${eggs} eggs. You can use ${available} from home, so you need ${missing} more. Buy ${cartons} ${cartons === 1 ? 'carton' : 'cartons'}, ${produce}.`
+  );
+}
+const options = shopping ? [
+  [t('原计划', 'All 3 lunches'), groceries(3, 2)],
+  [t('取消周三', 'Skip Wednesday'), groceries(2, 2)],
+  [t('取消周三和蛋糕', 'Skip Wednesday and the cake'), groceries(2, 0)],
+] : [
+  [t('超时', 'Timeout'), 'incomplete · ' + t('第二次请求超时，可以重试。', 'Page two timed out. Offer a retry.')],
+  [t('空的末页', 'Empty final page'), 'not listed · ' + t('清单已取完，没有续借工具。', 'The complete list has no renewal tool.')],
+  [t('有续借工具', 'Renewal listed'), 'listed · ' + t('清单列出了续借工具，借阅资格仍需核查。', 'The tool is listed. Eligibility still needs checking.')],
+];
+---
+<Fragment set:html={parts[0]} />
+<section id="article-exercise" data-article-exercise={exercise} aria-labelledby="exercise-heading">
+  <strong id="exercise-heading">{title}</strong>
+  <div role="radiogroup" aria-labelledby="exercise-heading">
+    {options.map(([label, result], i) => <label>
+      <input type="radio" name="scenario" value={i} checked={i === initial} data-result={result} disabled />
+      {label}
+    </label>)}
+  </div>
+  <output aria-live="polite" aria-atomic="true">{options[initial][1]}</output>
+</section>
+<Fragment set:html={parts[1]} />
+<script>
+  import { languageLink, passStudyState, takeStudyState } from '../scripts/study-switch';
+
+  const box = document.querySelector<HTMLElement>('[data-article-exercise]');
+  if (box) {
+    const key = 'article:' + box.dataset.articleExercise;
+    const choices = [...box.querySelectorAll('input')];
+    const output = box.querySelector('output')!;
+    for (const choice of choices) choice.disabled = false;
+    const incoming = takeStudyState<number>(key);
+    if (incoming !== undefined && Number.isInteger(incoming) && choices[incoming]) {
+      choices[incoming].checked = true;
+    }
+    function update() {
+      output.value = choices.find(choice => choice.checked)!.dataset.result!;
+    }
+    update();
+    box.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    document.addEventListener('click', event => {
+      if (languageLink(event)) passStudyState(key, choices.findIndex(choice => choice.checked));
+    });
+  }
+</script>
+<style>
+  #article-exercise {
+    min-width:0; margin:1.5rem 0; padding:clamp(12px,3vw,20px);
+    border:1px solid var(--desk-line); border-radius:14px; background:var(--desk-side);
+    color:var(--desk-text); font:1rem/1.6 var(--desk-sans); overflow-wrap:anywhere;
+    scroll-margin-top:calc(var(--bar) + 24px);
+  }
+  strong { color:var(--desk-ink); font-size:1.08em }
+  [role=radiogroup] { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 }
+  label {
+    display:flex; align-items:center; gap:8px; flex:1 0 auto; max-width:100%; min-height:44px;
+    padding:8px 12px; border:1px solid var(--desk-line); border-radius:8px;
+    font-size:.94em; line-height:1.4; background:var(--desk-bg); cursor:pointer;
+  }
+  input { margin:0; accent-color:var(--desk-green); cursor:pointer }
+  label:hover, label:has(:checked) { color:var(--desk-green); border-color:currentColor; background:var(--desk-soft) }
+  label:focus-within { outline:2px solid var(--desk-blue); outline-offset:2px }
+  output { display:block; border-inline-start:3px solid var(--desk-green); padding:8px 12px; background:var(--desk-bg) }
+  @media (max-width:540px) {
+    :global(.prose:has([data-article-exercise="shopping"]) table :is(th,td)) { padding-inline:.4rem }
+    :global(.prose:has([data-article-exercise="shopping"]) table:last-of-type td:first-child) { white-space:nowrap }
+    label { flex-basis:100% }
+    [role=radiogroup] { gap:6px }
+  }
+</style>
