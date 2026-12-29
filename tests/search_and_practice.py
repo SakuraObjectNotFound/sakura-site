@@ -125,7 +125,8 @@ class SearchAndPractice(unittest.TestCase):
             p.locator('[data-reading-return]').click()
             expect(chosen).to_be_focused()
             expect(chosen).to_be_in_viewport()
-            self.assertEqual(parse_qs(urlsplit(p.url).query)['q'], ['苏轼'])
+            self.assertNotIn('q', parse_qs(urlsplit(p.url).query))
+            expect(p.locator('#reading-query')).to_have_value('苏轼')
             p.goto(self.base + destination)
             expect(p.locator('[data-reading-return]')).to_be_hidden()
 

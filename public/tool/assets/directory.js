@@ -8,7 +8,26 @@ if (page === 'directory') {
   const filters = [...document.querySelectorAll('[data-filter]')];
   const url = new URL(location.href);
   let activeFilter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
-  search.value = url.searchParams.get('q') || '';
+  const transition='desk:tool-filter';
+  let restore=history.state?.toolSearch;
+  try {
+    const pending=JSON.parse(sessionStorage.getItem(transition)||'null');
+    sessionStorage.removeItem(transition);
+    if(!restore&&pending?.path===location.pathname&&Date.now()-pending.time<60000
+        &&performance.getEntriesByType('navigation')[0]?.type==='navigate')restore=pending.state;
+  } catch { /* Browser Back still works without session storage. */ }
+  search.value = url.searchParams.get('q') ?? restore?.query ?? '';
+  url.searchParams.delete('q');
+  let originalFilter=restore?.originalFilter;
+  const currentSearch=()=>({query:search.value,originalFilter});
+  document.querySelector('[data-language-switch]')?.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    try {
+      sessionStorage.setItem(transition,JSON.stringify({
+        state:currentSearch(),path:event.currentTarget.pathname,time:Date.now()
+      }));
+    } catch { /* Never put the search term in a navigation URL. */ }
+  });
   const compact = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,'');
   const searchTerms = new Map(cards.map(card => [card, compact(card.dataset.search + ' ' + card.textContent)]));
   let favorites = new Set();
@@ -36,10 +55,9 @@ if (page === 'directory') {
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();
     const words = query.split(/\s+/).map(compact).filter(Boolean);
-    for (const [key, value] of [['q', search.value.trim()], ['filter', activeFilter === 'all' ? '' : activeFilter]]) {
-      if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
-    }
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    if (activeFilter === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter',activeFilter);
+    history.replaceState({...history.state,toolSearch:currentSearch()},'',url);
     filters.forEach(item => {
       const selected = item.dataset.filter === activeFilter;
       item.classList.toggle('active', selected);
@@ -86,13 +104,23 @@ if (page === 'directory') {
     }
     count.textContent = visible + (zh ? ' 项工具' : visible === 1 ? ' tool' : ' tools');
     empty.hidden = visible > 0;
-    empty.querySelector('span').textContent = activeFilter==='recent'&&!query ? (zh?'打开过的工具会出现在这里。':'Tools you open will appear here.') : activeFilter === 'favorites' && !query
+    const scoped=activeFilter!=='all'&&query;
+    empty.querySelector('button').textContent=scoped ? (zh?'搜索全部工具':'Search all tools') :
+      query ? (zh?'清空搜索':'Clear search') : (zh?'显示全部工具':'Show all tools');
+    empty.querySelector('span').textContent = activeFilter==='favorites'&&query ? (zh?'收藏中没有匹配项。':'No matches in favorites.') :
+      activeFilter==='recent'&&!query ? (zh?'打开过的工具会出现在这里。':'Tools you open will appear here.') : activeFilter === 'favorites' && !query
       ? (zh ? '还没有星标。点工具右上角的星星即可收藏。' : 'Star a tool to find it here.')
       : (zh ? '没有符合筛选条件的工具。' : 'No tools match these filters.');
   }
   empty.querySelector('button').onclick = () => {
-    search.value = '';
-    activeFilter = 'all';
+    if(search.value.trim()&&activeFilter!=='all'){
+      originalFilter=activeFilter;
+      activeFilter='all';
+    }else{
+      search.value='';
+      activeFilter=originalFilter||'all';
+      originalFilter=undefined;
+    }
     renderDirectory();
     search.focus();
   };
@@ -104,6 +132,8 @@ if (page === 'directory') {
   });
 
   filters.forEach((button) => button.addEventListener('click', () => {
+    if(button.dataset.filter!=='all')originalFilter=undefined;
+    else if(search.value.trim()&&activeFilter!=='all')originalFilter=activeFilter;
     activeFilter = button.dataset.filter;
     renderDirectory();
   }));
@@ -115,7 +145,10 @@ if (page === 'directory') {
     renderDirectory();
   }));
   search.addEventListener('input',()=>{
-    if(search.value.trim())activeFilter='all';
+    if(!search.value.trim()&&originalFilter){
+      activeFilter=originalFilter;
+      originalFilter=undefined;
+    }
     renderDirectory();
   });
   search.addEventListener('keydown',event=>{
@@ -137,7 +170,7 @@ if (page === 'directory') {
   cards.forEach(card=>{const star=card.querySelector('[data-favorite-button]');if(star)star.disabled=false});
 }
 
-// Explicit sample only. The catalogue search field is reflected in the URL.
+// Only process the sample after the user asks.
 const detector = document.querySelector('.detect-tool');
 if (detector) {
   const sample = detector.querySelector('textarea');
@@ -170,8 +203,9 @@ if (detector) {
       link.textContent = zh ? '打开时间转换工具 →' : 'Open time converter →';
     } else {
       try {
-        preview.textContent = JSON.stringify(JSON.parse(value),null,2);
-        result.textContent = zh ? 'JSON 格式有效' : 'Valid JSON';
+        const formatted = formatJSONSource(value, 2, false, zh);
+        preview.textContent = formatted.text;
+        result.textContent = formatted.warning || (zh ? 'JSON 格式有效' : 'Valid JSON');
         link.href = 'json/';
         link.textContent = zh ? '打开 JSON 工作台 →' : 'Open JSON formatter →';
       } catch {

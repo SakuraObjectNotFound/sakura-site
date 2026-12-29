@@ -1,5 +1,6 @@
 import type { ShelfBookmarks } from '../community/reader-panel';
 import { downloadDraft, draftHref, removeDraft, withDraftLock } from '../lab/code-drafts';
+import { languageLink, passStudyState, takeStudyState } from './study-switch';
 
 // Only index metadata. Read a saved draft on explicit export or deletion.
 const zh = document.documentElement.lang.startsWith('zh');
@@ -38,6 +39,22 @@ let local:Entry[] = [];
 let localNote = '';
 const pageSize = 8;
 let limit = pageSize;
+const resume=takeStudyState<{type:string; query:string; limit:number; item?:string}>('shelf');
+let anchor=resume?.item;
+if(resume){
+  if([...type.options].some(option=>option.value===resume.type))type.value=resume.type;
+  query.value=resume.query;
+  limit=Math.max(pageSize, Number(resume.limit)||pageSize);
+}
+document.addEventListener('click',event=>{
+  const link=languageLink(event);
+  if(!link || results.hidden)return;
+  const visible=[...list.children].find(row=>{
+    const rect=row.getBoundingClientRect();
+    return rect.top>=60 && rect.top<innerHeight-60;
+  }) as HTMLElement|undefined;
+  passStudyState('shelf',{type:type.value,query:query.value,limit,item:visible?.dataset.entry});
+});
 
 function draftControls(row:HTMLElement,ref:DraftRef,title:string) {
   const wrapper=document.createElement('div');
@@ -91,10 +108,12 @@ function render() {
   const entries = document.createDocumentFragment();
   for (const item of matches.slice(0, limit)) {
     const row = document.createElement('li');
+    row.dataset.entry=item.draft?.key??item.href.replace(/^\/zh\//,'/');
     const link = document.createElement('a');
     link.href = item.href;
     const title = document.createElement('span');
-    title.textContent = item.title;
+    const mode = item.draft?.solo ? tr('独立','Solo') : tr('普通','Standard');
+    title.textContent = (item.draft ? mode+' · ' : '') + item.title;
     const meta = document.createElement('small');
     const origin = item.kind === 'articles'
       ? bookmarks.account ? tr('账号阅读档案','Account profile') : tr('本机阅读档案','Local reading profile')
@@ -106,6 +125,13 @@ function render() {
     entries.append(row);
   }
   list.replaceChildren(entries);
+  if(anchor){
+    const current=[...list.children].find(row=>(row as HTMLElement).dataset.entry===anchor);
+    if(current){
+      anchor=undefined;
+      requestAnimationFrame(()=>current.scrollIntoView({block:'nearest'}));
+    }
+  }
   message.textContent = localNote;
   source.textContent = !bookmarks.links
     ? tr('阅读档案尚未载入。','Reading profile not loaded yet.')
@@ -131,6 +157,7 @@ function expand(open:boolean) {
   if (open) render();
 }
 function filter() {
+  anchor = undefined;
   limit = pageSize;
   expand(true);
 }
@@ -156,7 +183,7 @@ reader.addEventListener('desk-bookmarks', event => {
   bookmarks = (event as CustomEvent<ShelfBookmarks>).detail;
   if (!bookmarks.links) {
     list.replaceChildren();
-    limit = pageSize;
+    if(!anchor)limit = pageSize;
   }
   if (!results.hidden) render();
 });
@@ -241,10 +268,11 @@ window.addEventListener('storage', event => {
   if (!event.key || keys.includes(event.key) || event.key.startsWith(draftPrefix)||event.key.startsWith('sakura:draft-path:v1:')) void updateActivity();
 });
 
+if(resume)expand(true);
 function showLinkedShelf(){
   if(location.hash==='#shelf'){
     if(results.hidden) toggle.click();
-    requestAnimationFrame(()=>shelf.scrollIntoView({block:'start'}));
+    if(!resume?.item)requestAnimationFrame(()=>shelf.scrollIntoView({block:'start'}));
   }
 }
 window.addEventListener('hashchange',showLinkedShelf);

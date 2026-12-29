@@ -195,6 +195,7 @@ class ToolWorkbenches(unittest.TestCase):
         invalid()
         el('#wb-separator').select_option('tab')
         el('#wb-sample').click()
+        el('#wb-confirm').click()
         expect(el('#wb-downloads a')).to_have_attribute('download','converted.tsv')
         check()
         open_tool('qr/')

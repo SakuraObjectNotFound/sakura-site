@@ -26,9 +26,9 @@ export function createSession(){
        return {actual:{total,days,series},base:{total:base.total},up:{total:up.total}};
      }
      case 'meter': {
-       meter=undefined;
        const readings=readMeter(source,data.month,zh);
        const result=reconcile(model,readings,zh);
+       // Keep the last exportable readings until the replacement passes both checks.
        meter=readings;
        return {...result,count:readings.length};
      }

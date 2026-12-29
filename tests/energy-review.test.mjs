@@ -47,4 +47,7 @@ test('energy filter keeps multiple words, symbols, and original order on reset',
  assert.equal(energySearch('PCS BMS')('BMS','功率','EMS','设备'),-1);
  assert.equal(energySearch('(*')('Power','','',''),-1);
  assert.equal(energySearch('  ')('Power','','',''),0);
+ assert.ok(energySearch('需量')('High demand','','','')>0);
+ assert.ok(energySearch('demand')('需量电费','','','')>0);
+ assert.ok(energySearch('光伏')('PV','','','')>0);
 });

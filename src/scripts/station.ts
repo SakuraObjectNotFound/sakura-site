@@ -248,7 +248,7 @@ for(const site of sites){
    return {v:fields.map(el=>row.entries[el.name]??''),steps:row.checked,page:row.page,first:row.first,submitted:row.submitted,epoch:row.epoch??0};
   },
   encode:({v,steps,...other}:any)=>({...other,checked:steps,entries:Object.fromEntries(fields.flatMap((el,i)=>v[i]?[[el.name,v[i]]]:[]))}),
-  render:(record:any,reset:boolean)=>{
+  render:(record:any,reset:boolean,changed:number[])=>{
    if(picker.value!==site.id)return;
    const {v,steps:checked,first,submitted}=record;
    draft={entries:Object.fromEntries(fields.flatMap((el,i)=>v[i]?[[el.name,v[i]]]:[])),page:reset?0:draft.page,checked:[...checked],first,submitted};
@@ -257,7 +257,19 @@ for(const site of sites){
     fields.forEach(el=>{el.removeAttribute('aria-invalid');one('[data-mark]',el.parentElement!).textContent=''});
     root.querySelectorAll('[data-note]').forEach(el=>el.textContent='');
     move(0);
-   }else show(draft.page,false);
+   }else{
+    for(const i of new Set(changed.map(index=>groups[index]))){
+     const page=pages()[i];
+     for(const el of controls(page)){
+      el.removeAttribute('aria-invalid');
+      one('[data-mark]',el.parentElement!).textContent='';
+     }
+     one('[data-note]',page).textContent=checked.includes(i)?
+      t('另一页已更新并核对。','Updated and verified in another tab.'):
+      t('另一页已修改，请重新核对本步。','Another tab changed this step. Check it again.');
+    }
+    show(draft.page,false);
+   }
   }
  }));
 }

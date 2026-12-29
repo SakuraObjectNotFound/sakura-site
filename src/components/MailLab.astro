@@ -8,7 +8,7 @@ const versions = [
     sentence: t('印刷厂能否周五交货，还在等答复。', 'We’re waiting for the printer to confirm whether delivery on Friday is possible.'),
     next: t('换第二封', 'Try email 2'),
     answer: 'pending',
-    feedback: t('选对了。“还在等答复”说明周五只是提议。换第二封，看看哪几个字让你改口。', 'Correct. “Waiting for the printer to confirm” leaves Friday open. Try email 2. Which words change your answer?'),
+    feedback: t('选对了。“还在等答复”说明周五只是提议。', 'Correct. “Waiting for the printer to confirm” leaves Friday open.'),
     hint: t('再看第二句。邮件里有周五这个日期，印刷厂回话了吗？', 'Read the second sentence again. Friday is mentioned. Has the printer replied?')
   },
   {
@@ -28,10 +28,9 @@ const options = [
 ---
 <section id="mail-lab" aria-labelledby="mail-title" data-lang={lang}>
   <div class="mail-head">
-    <strong id="mail-title">{t('周五能排进日历吗？','Can Friday go on the calendar?')}</strong>
+    <strong id="mail-title">{t('周五能交货吗？','Friday delivery?')}</strong>
     <button type="button" data-switch hidden>{versions[0].next}</button>
   </div>
-  <p>{t('读完这封模拟邮件，替交货这一行选个状态。无需登录或打开 AI 助手。','Read the sample email and choose a status for delivery. No account or AI assistant required.')}</p>
   <div aria-live="polite" aria-atomic="true" class="message">
     {versions.map((v,i) => (
       <div hidden={i !== 0} data-mail data-answer-key={v.answer} data-next={v.next} data-feedback={v.feedback} data-hint={v.hint}>
@@ -40,10 +39,12 @@ const options = [
       </div>
     ))}
   </div>
+  <p class="mail-prompt">{t('读完邮件，选择交货状态 ↓','Choose the delivery status ↓')}</p>
   <div role="group" aria-label={t('交货状态','Delivery status')} hidden>
     {options.map(([id, label]) => <button type="button" data-answer={id} aria-pressed="false">{label}</button>)}
   </div>
   <p role="status" aria-atomic="true"></p>
+  <button type="button" data-mail-next hidden>{t('下一封 →','Next email →')}</button>
   <small data-mail-score aria-live="polite"></small>
   <button type="button" data-mail-clear hidden>{t('清除实验记录','Clear lab results')}</button>
   <noscript>{t('先在纸上写下判断，再与下文的表格核对。','Write down your answer and compare it with the table below.')}</noscript>
@@ -54,6 +55,7 @@ const options = [
   if (mailLab) {
     const messages = [...mailLab.querySelectorAll<HTMLElement>('[data-mail]')];
     const toggle = mailLab.querySelector<HTMLButtonElement>('[data-switch]')!;
+    const next = mailLab.querySelector<HTMLButtonElement>('[data-mail-next]')!;
     const choices = [...mailLab.querySelectorAll<HTMLButtonElement>('[data-answer]')];
     const feedback = mailLab.querySelector<HTMLElement>('[role=status]')!;
     const zh=mailLab.dataset.lang==='zh';
@@ -93,6 +95,7 @@ const options = [
       if(event.key===null||mailKeys.some(k=>k===event.key))refreshResults();
     });
     function select(choice?: HTMLButtonElement) {
+      next.hidden = true;
       for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
     }
     toggle.hidden = false;
@@ -106,6 +109,11 @@ const options = [
       delete feedback.dataset.result;
       select();
     });
+    next.onclick=()=>{
+      toggle.click();
+      toggle.focus({preventScroll:true});
+      mailLab.scrollIntoView({block:'start'});
+    };
     for (const choice of choices) {
       choice.addEventListener('click', () => {
         select(choice);
@@ -121,6 +129,9 @@ const options = [
               ? '林琳接到的是核对海报的任务。试着只看印刷厂那一句。'
               : 'Lin was asked to check the poster. Try the sentence about the printer.')
           : current.hint!;
+        next.hidden=!ok||index!==0;
+        const tail=next.hidden?feedback:next;
+        if(tail.getBoundingClientRect().bottom>innerHeight-72)tail.scrollIntoView({block:'nearest'});
       });
     }
   }
@@ -140,7 +151,8 @@ const options = [
   .message b {display:block;font-size:.86em;color:var(--desk-green);margin-bottom:4px}
   button {min-height:44px;cursor:pointer;font:600 .92em/1.35 var(--desk-sans);color:var(--desk-green);border:0;background:none}
   [data-switch] {padding:0;text-underline-offset:4px;text-decoration:underline}
-  [role=group] {display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  #mail-lab .mail-prompt {margin:10px 0 6px}
+  [role=group] {display:flex;gap:8px;flex-wrap:wrap}
   [data-answer] {flex:1 0 max-content;max-width:100%;padding:8px 10px;border:1px solid var(--desk-green);border-radius:8px;background:var(--desk-bg)}
   [data-answer]:hover {background:var(--desk-soft)}
   [data-answer][aria-pressed=true] {background:var(--desk-green);color:var(--desk-bg)}
@@ -148,4 +160,14 @@ const options = [
   #mail-lab [role=status] {margin:12px 0 0;color:var(--desk-green)}
   #mail-lab [role=status]:empty {margin:0}
   #mail-lab [data-result=retry] {color:var(--desk-red)}
+  #mail-lab [role=status], [data-mail-next] {scroll-margin-bottom:84px}
+  [data-mail-next] {display:block;padding:0;text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:420px) {
+    #mail-lab {padding:10px;line-height:1.45}
+    .mail-head {gap:0 6px}
+    .mail-head strong {font-size:1rem}
+    .message {padding:8px}
+    [role=group] {gap:4px}
+    [data-answer] {padding-inline:4px;font-size:.9rem}
+  }
 </style>

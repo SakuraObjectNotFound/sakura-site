@@ -72,7 +72,7 @@ function sync(){
   for(const [i,section] of paths.entries()){
     const id=section.id;
     const mode=id==='java'?'java':id==='coding'?'py':'';
-    for(const a of section.querySelectorAll<HTMLAnchorElement>('.lesson-reading')){
+    for(const a of section.querySelectorAll<HTMLAnchorElement>('.lesson-reading,[data-step] a[href$="#community"]')){
       const url=new URL(a.href);
       if(solo) url.searchParams.set('study','solo');
       else url.searchParams.delete('study');

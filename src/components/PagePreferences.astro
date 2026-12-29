@@ -1,4 +1,4 @@
-{ /^\/(?:zh\/)?(?:(?:reading|blog|ai\/lab\/algorithms|tool)\/.*)?$/.test(Astro.url.pathname) && <meta name="referrer" content="strict-origin" />}
+{ /^\/(?:zh\/)?(?:(?:reading|blog|ai\/lab\/(?:algorithms|code)|tool)\/.*)?$/.test(Astro.url.pathname) && <meta name="referrer" content="strict-origin" />}
 <script is:inline>
   (() => {
     document.documentElement.classList.add('js');

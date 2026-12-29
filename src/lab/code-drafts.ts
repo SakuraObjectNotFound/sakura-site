@@ -1,4 +1,4 @@
-export type Draft = {text:string; base:string|null};
+export type Draft = {text:string; base:string|null; deleted?:boolean};
 export const tabKey = (key:string) => key.replace('sakura:code:v1:', 'sakura:tab-code:v1:');
 const courseKey=(key:string)=>key.replace('sakura:code:v1:', 'sakura:draft-path:v1:');
 

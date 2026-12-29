@@ -29,9 +29,18 @@ const q:Q=checks[part.id as keyof typeof checks];
    <button type="submit" disabled>{t('核对答案','Check answer')}</button>
    <button type="button" data-reveal hidden>{t('看解法，稍后重做','See solution and retry later')}</button>
    <button type="button" data-retry hidden>{t('重新做','Try again')}</button>
+   <button type="button" data-clear-check hidden>{t('清除此题进度','Clear this exercise')}</button>
   </div>
  </form>
  <div role="status"><strong data-result></strong><p data-why hidden>{q.why[lang]}</p></div>
+ <div class="test-save" hidden data-save-panel>
+   <p role="status" data-save-note></p>
+   <div class="test-actions">
+    <button type="button" data-use-here hidden>{t('保留本页','Keep this answer')}</button>
+    <button type="button" data-use-other hidden>{t('采用另一页','Use the other tab')}</button>
+    <button type="button" data-save-again hidden>{t('重试保存','Retry saving')}</button>
+   </div>
+ </div>
  {(!standalone)&&<small data-local>{t('进度保存在本浏览器，中英文共用。','Progress stays in this browser and follows you across languages.')}</small>}
  <noscript>{t('请启用 JavaScript 核对本题。','Enable JavaScript for feedback.')}</noscript>
 </section>}
@@ -59,5 +68,7 @@ const q:Q=checks[part.id as keyof typeof checks];
  p{margin:8px 0}
  [data-result]{color:var(--desk-green)}
  [data-result].miss{color:var(--desk-red)}
+ .test-save{border-inline-start:3px solid var(--desk-red);padding-inline-start:12px;overflow-wrap:anywhere}
+ .test-save .test-actions{margin-block:4px}
  small{display:block;margin-top:12px;color:var(--desk-dim)}
 </style>

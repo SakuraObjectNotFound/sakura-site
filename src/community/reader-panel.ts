@@ -33,6 +33,33 @@ export function startReader(root: HTMLElement) {
   let openedLibrary = false;
   let topicsOpen = false;
   let writing = false;
+  const removed = new Map<string,{title:string; at:number; timer:number}>();
+  function forgetRemoval(id:string) {
+    window.clearTimeout(removed.get(id)?.timer);
+    removed.delete(id);
+  }
+  const savedRow=(id:string)=>Array.from(body.querySelectorAll<HTMLElement>('#saved li')).find(li=>li.dataset.bookmark===id);
+  const focusSaved=(id:string)=>savedRow(id)?.querySelector('button')?.focus();
+  async function toggleSaved(id:string,title:string,restore:boolean) {
+    const rows=Array.from(body.querySelectorAll<HTMLElement>('#saved li'));
+    const at=rows.findIndex(li=>li.dataset.bookmark===id);
+    const ok=await change({action:'bookmark',article:id,enabled:restore},()=>{
+      forgetRemoval(id);
+      if (restore) return;
+      const timer=window.setTimeout(()=>{
+        const row=savedRow(id);
+        forgetRemoval(id);
+        if (!row?.classList.contains('saved-removed')) return;
+        if (row.contains(document.activeElement)) {
+          const neighbor=row.nextElementSibling??row.previousElementSibling;
+          (neighbor?.querySelector('button')??body.querySelector<HTMLElement>('#saved h3'))?.focus();
+        }
+        row.remove();
+      },12000);
+      removed.set(id,{title,at,timer});
+    });
+    if (ok) focusSaved(id);
+  }
 
   const link = (href:string, label:string) => {
     const a = document.createElement('a'); a.href = href; a.textContent = label; return a;
@@ -128,7 +155,7 @@ export function startReader(root: HTMLElement) {
       message.replaceChildren(reason, ' ', button(tr('重试','Retry'),() => void load()));
     }
   }
-  async function change(update: ReaderChange) {
+  async function change(update: ReaderChange, committed?:()=>void) {
     if (!profile || writing) return;
     const actor = member;
     writing = true;
@@ -144,8 +171,10 @@ export function startReader(root: HTMLElement) {
       if (update.action === 'clear' || (update.action === 'tracking' && !update.enabled)) {
         try { sessionStorage.removeItem(positionKey); } catch {}
       }
+      committed?.();
       channel?.postMessage({member:actor});
       await load();
+      return actor===member;
     } catch (error) {
       if (actor !== member) return;
       if (error instanceof RequestError && ['login','account_changed'].includes(error.code)) void refreshAccount();
@@ -274,7 +303,9 @@ export function startReader(root: HTMLElement) {
       sec.id=saved?'saved':'recent';
       const rows=p.items.filter(i => saved ? i.saved>0 : i.seconds>0)
         .sort((a,b) => (saved ? b.saved-a.saved : b.last_read-a.last_read) || a.article.localeCompare(b.article));
-      sec.append(element('h3',(saved ? tr('收藏列表','Saved articles') : tr('最近阅读','Recently read'))+' ('+rows.length+')'));
+      const heading=element('h3',(saved ? tr('收藏列表','Saved articles') : tr('最近阅读','Recently read'))+' ('+rows.length+')');
+      heading.tabIndex=-1;
+      sec.append(heading);
       const ul=element('ul');
       const cap=saved ? bookmarkLimit : historyLimit;
       for (const item of rows.slice(0,cap)) {
@@ -282,10 +313,25 @@ export function startReader(root: HTMLElement) {
         details.append(rec ? link(articleHref(item.article,lang),articleTitle(rec, item.article)) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
         if (item.seconds) details.append(element('small',tr('累计阅读 ','Active reading · ')+duration(item.seconds)));
         li.append(details);
-        if (saved) li.append(button(tr('取消收藏','Remove bookmark'),() => void change({action:'bookmark',article:item.article,enabled:false})));
+        if (saved) {
+          li.dataset.bookmark=item.article;
+          li.append(button(tr('取消收藏','Remove bookmark'),()=>void toggleSaved(item.article,rec?articleTitle(rec,item.article):tr('文章','Article'),false)));
+        }
         ul.append(li);
       }
-      sec.append(rows.length ? ul : element('p',saved ? tr('在文章页点「收藏文章」，之后可以在这里接着读。','Choose Save article on any article to find it here later.') : tr('已记录的文章和阅读时长会显示在这里。','Articles and their recorded reading times will appear here.')));
+      if (saved) {
+        for (const item of rows) forgetRemoval(item.article);
+        for (const [id,{title,at}] of [...removed].sort((a,b)=>a[1].at-b[1].at)) {
+          const li=element('li',undefined,'saved-removed');
+          li.dataset.bookmark=id;
+          const undo=button(tr('撤销','Undo'),()=>void toggleSaved(id,title,true));
+          undo.setAttribute('aria-label',tr('撤销取消收藏','Undo removal')+' · '+title);
+          li.append(element('div',tr('已取消收藏 · ','Removed · ')+title),undo);
+          ul.insertBefore(li,ul.children.item(at));
+        }
+      }
+      sec.append(ul);
+      if (!rows.length) sec.append(element('p',saved ? tr('在文章页点「收藏文章」，之后可以在这里接着读。','Choose Save article on any article to find it here later.') : tr('已记录的文章和阅读时长会显示在这里。','Articles and their recorded reading times will appear here.')));
       if (rows.length>cap) sec.append(button(tr('显示更多','Show more'),() => {if (saved) bookmarkLimit+=12; else historyLimit+=12;render();}));
       body.append(sec);
     }
@@ -295,12 +341,14 @@ export function startReader(root: HTMLElement) {
   function render() {
     if (!profile) return;
     root.hidden=false;
+    const focused=document.activeElement?.closest<HTMLElement>('#saved li')?.dataset.bookmark;
     body.replaceChildren();
     if (login) login.hidden=true;
     if (view==='article') renderArticle(profile);
     else if (view==='home') renderHome(profile);
     else {
       renderAccount(profile);
+      if (focused) focusSaved(focused);
       if (!openedLibrary && ['#reader','#recent','#saved','#reader-settings'].includes(location.hash)) {
         (document.getElementById(location.hash.slice(1))??root).scrollIntoView({block:'start'});
       }
@@ -310,6 +358,7 @@ export function startReader(root: HTMLElement) {
   watchAccount(account => {
     const next = account?.member || (guestReadingAvailable() ? 0 : -1);
     if (next !== member) {
+      for (const id of removed.keys()) forgetRemoval(id);
       resetClock(member === 0); revision++; member=next; profile=undefined; writing=false;
       mode='recommended'; bookmarkLimit=12; historyLimit=12; openedLibrary=false; message.textContent=''; fallback();
     }
@@ -318,6 +367,7 @@ export function startReader(root: HTMLElement) {
   channel?.addEventListener('message',event => { if (member >= 0 && event.data?.member===member) void load(); });
   window.addEventListener('pagehide', () => {
     revision++;
+    for (const id of removed.keys()) forgetRemoval(id);
     resetClock(true);
     profile = undefined;
     message.textContent = '';

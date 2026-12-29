@@ -34,6 +34,7 @@ const series=courses.map(x=>{
      {s.items.map(item=><option value={item.part.id}>{zh?s.zh:s.en} {item.part.number} · {item.title}</option>)}
     </optgroup>)}</select>
    </label>
+   <p data-save-list role="status" hidden></p>
    {series.map(s=>s.items.map((item,j)=>
     <div data-page={item.part.id} hidden={item.part.id!=='storage-01'}>
      <EnergyCheck slug={item.slug} {zh} standalone/>

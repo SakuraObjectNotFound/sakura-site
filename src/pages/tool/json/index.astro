@@ -32,5 +32,6 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     <section class="explain-card"><h2>{zh ? "用途与示例" : "Try it"}</h2><p>{zh ? "输入 {\"service\":\"api\",\"enabled\":true}，点击“格式化”查看缩进结果；“载入示例”会填入一段可直接操作的数据。" : "Enter {\"service\":\"api\",\"enabled\":true} and select “Format” to see the indentation. You can also load the built-in example."}</p><h2>{zh ? "处理范围" : "How it works"}</h2><p>{zh ? "工具使用浏览器原生 JSON 解析器校验标准 JSON 语法。排序功能会递归排序对象键名，并保留数组元素顺序。注释和尾随逗号会被解析器标记为语法错误。" : "The browser’s JSON parser checks standard JSON syntax. Sorting orders object keys recursively and preserves array order. Comments and trailing commas cause syntax errors."}</p><p>{zh ? "文本和本地文件都由当前浏览器读取；页面脚本不发送网络请求。" : "The browser reads your text and local files. The tool sends no network requests."}</p></section>
   </main>
   <footer class="site-footer"><span>{zh ? "JSON 处理在当前浏览器完成" : "JSON is processed in your browser"}</span><span><a href="../privacy/">{zh ? "隐私说明" : "Privacy"}</a> · <a href="../">{zh ? "全部工具" : "All tools"}</a></span></footer>
+  <script is:inline src="/tool/assets/json-source.js" defer></script>
   <script is:inline src="/tool/assets/tool.js" defer></script>
 </UtilityLayout>

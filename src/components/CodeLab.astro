@@ -128,7 +128,18 @@ const title = t('代码实训','Code playground');
           <details id="lab-stdin" hidden>
             <summary id="lab-input-title"></summary>
             <textarea id="lab-input" maxlength="4096" spellcheck="false" rows="3" aria-labelledby="lab-input-title"></textarea>
+            <small>{t('草稿只保存代码，不保存输入内容。','Drafts save code only. Input is not included.')}</small>
           </details>
+          <dialog id="lab-switch" aria-labelledby="lab-switch-title">
+            <strong id="lab-switch-title">{t('切换语言时保留输入？','Keep your input when switching languages?')}</strong>
+            <p>{t('仅在这次切换中使用，不写入网址或草稿。','Used once in this tab. It stays out of links and drafts.')}</p>
+            <p id="lab-switch-warning" role="alert" hidden>{t('此浏览器无法暂存输入。请先复制，或选择不保留。','Temporary storage is unavailable. Copy your input or switch without it.')}</p>
+            <div>
+              <button id="lab-switch-cancel" type="button" autofocus>{t('取消','Cancel')}</button>
+              <button id="lab-switch-keep" type="button">{t('保留并切换','Keep and switch')}</button>
+              <button id="lab-switch-drop" type="button">{t('不保留','Switch without input')}</button>
+            </div>
+          </dialog>
           <div class="lab-foot">
             <button id="lab-save" title="Ctrl / ⌘ + S">{t('保存到本机','Save locally')}</button>
             <button id="lab-reset">{t('重置','Reset')}</button>
@@ -136,7 +147,7 @@ const title = t('代码实训','Code playground');
             <span id="lab-saved" role="status"></span>
           </div>
           <div id="lab-conflict" hidden>
-            <p>{t('另一页改过这份草稿。你的代码仍在编辑器中。','This draft changed in another tab. Your code is still in the editor.')}</p>
+            <p id="lab-conflict-note"></p>
             <details id="lab-compare">
               <summary>{t('对比两版','Compare versions')}</summary>
               <div>
@@ -161,6 +172,8 @@ const title = t('代码实训','Code playground');
           <div class="lab-check">
             <p id="lab-state" role="status"></p>
             <p id="lab-code-status" hidden></p>
+            <p id="lab-progress-status" role="status" hidden></p>
+            <button id="lab-retry-progress" hidden>{t('重试保存进度','Retry saving progress')}</button>
             <button id="lab-save-next" hidden>{t('保存并继续','Save and continue')}</button>
             <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
             <QuestionDraft lang={lang} mode="lab"/>

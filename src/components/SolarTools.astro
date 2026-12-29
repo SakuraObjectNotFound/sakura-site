@@ -123,6 +123,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
    <div class="s-actions" id="meter-controls"><button id="meter-demo" disabled>{t('核对江湾双向表','Check Jiangwan meter')}</button>
    <label>{t('或选择表计 CSV','Or choose meter CSV')}<input id="meter" type="file" accept=".csv,text/csv" disabled/></label></div>
    <p data-status="meter" role="status">{t('请先推演。','Run dispatch first.')}</p>
+   <p id="meter-notice" role="status" hidden></p>
    <div id="differences"></div>
    <div id="bills" hidden>
     <h3>{t('同一个月，三种运行条件','Same month, three operating cases')}</h3>

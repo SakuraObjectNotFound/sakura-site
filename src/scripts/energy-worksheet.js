@@ -31,18 +31,21 @@ export function worksheet({key,fields,groups,decode,encode,render,unavailable}){
  };
  function show(record,accepted=new Set()){
   const reset=(base.epoch??0)!==(record.epoch??0);
-  const v=[...record.v];
+  const v=[...record.v],changed=[];
   fields.forEach((field,i)=>{
    if(!reset&&!accepted.has(i)&&document.activeElement===field&&!pending.has(i)&&field.value!==(v[i]??'')){
     held??={index:i,from:field.value,epoch:base.epoch??0};
     v[i]=field.value;
    }
    if(pending.has(i))v[i]=pending.get(i).value;
-   if(field.value!==(v[i]??''))field.value=v[i]??'';
+   if(field.value!==(v[i]??'')){
+    field.value=v[i]??'';
+    changed.push(i);
+   }
   });
   if(reset)held=undefined;
   base=record;
-  render({...record,v},reset);
+  render({...record,v},reset,changed);
  }
  function sync(){
   try{show(read())}catch{unavailable()}

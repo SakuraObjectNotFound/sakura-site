@@ -124,6 +124,16 @@ const labels = {
         <pre id="wb-lines" tabindex="0" aria-label={t('逐行差异','Line differences')}></pre>
       </div>}
     </section>
+    {(id==='diff'||id==='csv') && <dialog id="wb-leave" aria-labelledby="wb-leave-title">
+      <h2 id="wb-leave-title">{t('先保留当前内容？','Keep a copy first?')}</h2>
+      <p>{t('离开或替换会清除当前内容。下载后请先核对文件。','Leaving or replacing clears your work. Check any downloads before continuing.')}</p>
+      <div class="wb-actions">
+        <button type="button" id="wb-cancel" autofocus>{t('取消','Cancel')}</button>
+        {inputTitles[id].map((name,i)=><button type="button" data-wb-save={i}>{t('下载','Download ')}{name}</button>)}
+        <button type="button" id="wb-result">{t('下载结果','Download output')}</button>
+      </div>
+      <div class="wb-actions"><button type="button" class="wb-primary" id="wb-confirm"></button></div>
+    </dialog>}
     <aside class="wb-info">
       <Icon name="circle-check-big" size={18}/>
       <div>

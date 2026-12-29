@@ -98,6 +98,7 @@ function download(filename,text){
 function resetMeter(){
  meter=undefined;
  el('meter').value='';
+ el('meter-notice').hidden=true;
  el('differences').replaceChildren();
  status('meter',model?t('未核对独立电表。下表为模拟结果。','Meter not checked. The table shows simulated values.'):t('请先推演。','Run dispatch first.'));
 }
@@ -249,11 +250,18 @@ form.oninput=e=>{
    const c=cabinets.find(u=>u.name===e.target.value);
    if(c){form.elements.power.value=c.power;form.elements.capacity.value=c.capacity}
  }else if(['power','capacity'].includes(e.target.name))el('unit').value='custom';
- if(data)resetRun();
+ if(data&&!sameRun())resetRun();
 };
+function sameRun(){
+ return !!model&&runUnit.name===el('unit').value&&fields.every(k=>form.elements[k].valueAsNumber===runUnit.params[k]);
+}
 form.onsubmit=e=>{e.preventDefault();void run()};
 async function run(){
  if(pending)return;
+ if(meter&&sameRun()){
+   status('run',t('参数未变。已保留本次推演和核表结果。','Same inputs. Previous replay and meter check retained.'));
+   return;
+ }
  resetRun();
  const id=sequence;
  if(!data||data.blanks.length){
@@ -266,7 +274,7 @@ async function run(){
    const next=await compute('run',{action:'dispatch',params});
    if(id!==sequence)return;
    model=next;
-   runUnit={name:el('unit').value,power:params.power,capacity:params.capacity};
+   runUnit={name:el('unit').value,power:params.power,capacity:params.capacity,params};
    syncUnit();
  }catch(e){if(id===sequence)status('run',e.message,true);return}
  resetMeter();
@@ -423,25 +431,35 @@ function renderBill(){
 }
 el('summary-file').onclick=()=>download(data.month+'-scenarios.csv',comparison.join('\r\n')+'\r\n');
 async function audit(file){
- if(!file||!model)return;
+ if(!file||!model||pending)return;
  const id=++sequence;
  el('export').disabled=el('meter-demo').disabled=el('meter').disabled=true;
- meter=undefined;
- el('differences').replaceChildren();
- status('meter',t('正在核表…','Checking meter…'));
+ const notice=el('meter-notice');
+ notice.hidden=false;
+ notice.textContent=t('正在核表…','Checking meter…');
  try{
    const text=await textOf(file);
    if(sequence!==id)return;
    const r=await compute('meter',{action:'meter',source:text});
    if(id!==sequence)return;
-   meter=true;
+   meter={file:file===sample.meter?null:file};
+   if(!meter.file)el('meter').value='';
+   notice.hidden=true;
    const mismatch=r.errors.length;
-   const reportText=t('表计应付 ','Meter bill ')+money(r.bill)+t(' 元 · 月峰 ',' yuan · Peak ')+fmt(r.peak)+' kW · '+r.at;
+   const source=meter.file?.name||t('江湾示例电表','Jiangwan sample meter');
+   const reportText=t('表计应付 ','Meter bill ')+money(r.bill)+t(' 元 · 月峰 ',' yuan · Peak ')+fmt(r.peak)+' kW · '+r.at+
+     t(' · 台账使用 ',' · Ledger source ')+source;
    status('meter',mismatch?mismatch+t(' 个时段不符，暂不认定实际净节省。',' intervals differ. Actual savings withheld. ')+reportText:
     r.count+t(' 个时段双向一致。',' intervals match both ways. ')+reportText+t(' · 核对后净节省 ',' · Reconciled savings ')+money(r.net)+t(' 元',' yuan'),!!mismatch);
    report('differences',r.errors.map(r=>r.time+' · '+fmt(r.deltaIn,8)+' / '+fmt(r.deltaOut,8)+' kWh'),
      t('电表减推演，购电 / 上网。完整差异见逐点台账。','Meter minus replay, import / export. Export the ledger for all differences.'));
- }catch(e){if(sequence===id)status('meter',e.message,true)}
+ }catch(e){
+   if(sequence!==id)return;
+   const previous=new DataTransfer();
+   if(meter?.file)previous.items.add(meter.file);
+   el('meter').files=previous.files;
+   notice.textContent=e.message+(meter?t('。已保留原核表结果与台账。',' Previous meter check and ledger retained.'):'');
+ }
  finally{
    if(sequence===id&&model){
      el('export').disabled=el('meter').disabled=false;
@@ -449,7 +467,7 @@ async function audit(file){
    }
  }
 }
-el('meter-demo').onclick=()=>{el('meter').value='';audit(sample.meter)};
+el('meter-demo').onclick=()=>audit(sample.meter);
 el('meter').onchange=e=>audit(e.target.files[0]);
 
 // A submitted plan unlocks the meter in either assignment link.

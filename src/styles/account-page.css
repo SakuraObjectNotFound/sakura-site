@@ -404,6 +404,8 @@
 .account-page .reader-account button:is(:hover,[aria-pressed=true]){color:var(--desk-red);background:var(--desk-tint)}
 .account-page .reader-account li{font-size:15px;align-items:flex-start}
 .account-page .reader-account li button{flex:none;color:var(--desk-dim);padding:5px 9px}
+.account-page .reader-account .saved-removed{color:var(--desk-dim);overflow-wrap:anywhere}
+.account-page .reader-account .saved-removed button{min-height:42px;color:var(--desk-green);scroll-margin-block:85px}
 .account-page .account-layout{gap:30px;margin:0 0 28px;grid-template-columns:minmax(200px,.8fr) minmax(0,1.7fr)}
 .account-page .account-panel{border:1px solid var(--desk-line);scroll-margin-top:calc(var(--bar) + 16px);border-radius:14px;margin:0;padding:clamp(17px,2.3vw,30px)}
 .account-page .account-intro{margin:0;padding:18px;border:0;background:var(--desk-side);border-radius:14px;top:calc(var(--bar) + 22px);font:14px/1.7 var(--desk-sans)}

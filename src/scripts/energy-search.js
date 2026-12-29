@@ -2,6 +2,10 @@ const aliases=[
  ['ems','能量管理系统','能源管理系统','energy management system'],
  ['bms','电池管理系统','battery management system'],
  ['pcs','储能变流器','power conversion system'],
+ ['需量','demand'],
+ ['现货','spot market','spot price'],
+ ['光伏','pv','photovoltaic'],
+ ['电表','meter'],
  ['soc','荷电状态','state of charge'],
  ['soh','健康状态','state of health']
 ];

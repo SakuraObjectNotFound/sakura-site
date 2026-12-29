@@ -22,6 +22,7 @@ function unavailable(){
  host.querySelectorAll('[data-notice]').forEach(el=>el.textContent=message);
 }
 const conflict=get('[data-conflict]');
+const versionDialog=get('[data-stale]');
 const backupKey=draftKey+':review';
 let base=null,review,timer;
 const read=()=>JSON.parse(localStorage.getItem(draftKey)||'null');
@@ -96,6 +97,7 @@ try{
  }
 }catch{unavailable()}
 function update(){
+ checkVersion();
  progress.textContent=fields(host).filter(el=>el.value.trim()).length+' / '+fields(host).length+t(' 项已填',' entered');
  phase.hidden=!state.plan;
  get('[data-phase-link]').toggleAttribute('hidden',phase.hidden);
@@ -198,12 +200,42 @@ last.onsubmit=e=>{
  move(receipt);
  });
 };
-get('[data-export]').onclick=()=>exportDraft(false);
+function checkVersion(){
+ let current,warning='';
+ try{
+   current=read();
+   if(JSON.stringify(current)!==JSON.stringify(base)){
+     warning=current?t('另一页已更新工单。本页仍显示旧副本。','Another tab updated the worksheet. This tab shows an older copy.'):
+       t('另一页已清空工单。本页是旧副本，另存不会恢复共享记录。','Another tab cleared the worksheet. Saving this older copy will not restore it.');
+   }
+ }catch{warning=t('无法核对版本，只能另存本页副本。','Cannot check the latest version. Save a local copy instead.')}
+ host.querySelectorAll('[data-version]').forEach(el=>{
+   el.hidden=!warning;
+   el.textContent=warning;
+ });
+ get('[data-latest]').hidden=!current;
+ if(!warning&&versionDialog.open)versionDialog.close();
+ return {current,warning};
+}
+window.addEventListener('focus',checkVersion);
+window.addEventListener('pageshow',checkVersion);
+window.addEventListener('storage',e=>{if(!e.key||e.key===draftKey)checkVersion()});
+get('[data-export]').onclick=()=>{
+ if(checkVersion().warning){versionDialog.showModal();return}
+ exportDraft(false);
+};
+get('[data-dismiss]').onclick=()=>versionDialog.close();
+get('[data-older]').onclick=()=>{exportDraft(false,'older-copy');versionDialog.close()};
+get('[data-latest]').onclick=()=>{
+ const {current,warning}=checkVersion();
+ if(current&&warning){exportDraft(false,'latest',current);versionDialog.close()}
+};
 get('[data-backup]').onclick=()=>exportDraft(true);
-function exportDraft(both){
+function exportDraft(both,version='',source={...state,entries:values(host)}){
  const labels=Object.fromEntries(fields(host).map(f=>[f.name,f.closest('label').firstChild.textContent.trim()]));
- const url=URL.createObjectURL(new Blob([JSON.stringify({site:'Jiangwan 2026-08',labels,...state,entries:values(host),other:both?review?.other:undefined},null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download=both?'jiangwan-2026-08-copies.json':'jiangwan-2026-08.json';a.click();
+ const url=URL.createObjectURL(new Blob([JSON.stringify({site:'Jiangwan 2026-08',labels,...source,version:version||undefined,other:both?review?.other:undefined},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;
+ a.download='jiangwan-2026-08'+(both?'-copies':version?'-'+version:'')+'.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 get('[data-reset]').onclick=()=>{

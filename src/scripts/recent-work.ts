@@ -1,5 +1,4 @@
-// Only display an existing reading record, an explicitly saved draft, or a pinned
-// tool. Never place code, queries, visited URLs or tool input into a history log.
+// Tool history contains IDs only. A favorite does not imply a visit.
 import { resumeLearning } from './learning-resume';
 import { draftHref } from '../lab/code-drafts';
 const zh=document.documentElement.lang.startsWith('zh');
@@ -10,7 +9,7 @@ const menu=JSON.parse(slim.dataset.learningMenu!);
 const quick=document.querySelector<HTMLElement>('[data-quick-list]')!;
 const heading=document.querySelector<HTMLElement>('[data-quick-title]')!;
 const root=zh?'/zh/':'/';
-type Item={title:string;hint:string;href:string;when:number};
+type Item={title:string;hint:string;href:string;when:number;shortcut?:string};
 let reading:Item|undefined,extra:Item[]=[];
 function draw(){
   list.replaceChildren();
@@ -28,7 +27,7 @@ function draw(){
     slim.append(paths);
   }
   const rows=(reading?[reading,...extra]:[...extra]).sort((a,b)=>b.when-a.when);
-  heading.textContent=rows.length?t('接着上次','Pick up where you left off'):t('快速开始','Quick start');
+  heading.textContent=rows[0]?.shortcut ?? (rows.length?t('接着上次','Pick up where you left off'):t('快速开始','Quick start'));
   for(const [i,item] of rows.slice(0,3).entries()){
     const a=quick.querySelectorAll('a')[i].cloneNode(true) as HTMLAnchorElement;
     // Previous renders can hide the fallback shortcut used as this template.
@@ -52,28 +51,46 @@ document.addEventListener('desk-reading',e=>{
   reading=entry?{...entry,hint:t('继续阅读','Continue reading')}:undefined;
   draw();
 });
+const recentKey='sakura:recent-tools:v1';
+let request=0;
 async function restore(){
+  const version=++request;
   try{
     const draft=JSON.parse(localStorage.getItem('desk-last-draft')||'null');
     const tools=JSON.parse(localStorage.getItem('sakura-toolbox-favorites')||'[]');
+    const recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
     extra=[];
     draw();
-    if(!draft&&!tools?.length)return;
+    if(!draft&&!tools?.length&&!recent?.length)return;
     const res=await fetch('/discovery/'+(zh?'zh':'en')+'.json');
     if(!res.ok)return;
     const data=await res.json() as string[][];
+    if(version!==request)return;
     if(draft && ['py','js','ts','java'].includes(draft.mode)&&localStorage.getItem('sakura:code:v1:'+draft.id+':'+draft.mode)!==null){
       const id=draft.id;
       const name=id==='scratch'?t('自由编程','Scratchpad'):data.find(([,url])=>url.startsWith('ai/lab/code/#'+id+'/'))?.[0];
       if(name)extra.push({title:name,hint:t('本机草稿','Local draft')+' · '+draft.mode,href:draftHref(root,id,draft.mode),when:draft.when});
     }
-    const pinned=data.find(([,url,kind])=>kind==='tools'&&url.startsWith('tool/')&&tools?.includes(url.split('#')[1]||url.split('/')[1]));
-    if(pinned)extra.push({title:pinned[0],hint:t('已收藏工具','Saved tool'),href:root+pinned[1],when:0});
+    const directory=new Map<string,string[]>();
+    for(const row of data){
+      const [,url,kind]=row;
+      if(kind!=='tools'||!url.startsWith('tool/'))continue;
+      const [path,part]=url.split('#');
+      const prefix=path==='tool/energy/'?'energy-':path==='tool/energy/month/'?'solar-':'';
+      directory.set(part?prefix+part:path.split('/')[1],row);
+    }
+    const first=(ids:unknown)=>Array.isArray(ids)?directory.get(ids.find(id=>directory.has(id))):undefined;
+    const used=first(recent);
+    const tool=used??first(tools);
+    if(tool){
+      const shortcut=used?t('重新打开工具','Reopen tool'):t('收藏快捷入口','Favorite shortcut');
+      extra.push({title:tool[0],hint:shortcut,href:root+tool[1],when:0,shortcut});
+    }
     draw();
   }catch{ /* Storage and connectivity are optional. */ }
 }
 window.addEventListener('pageshow',()=>void restore());
 window.addEventListener('storage',e=>{
-  if(['desk-last-draft','sakura-toolbox-favorites',null].includes(e.key))void restore();
+  if(['desk-last-draft','sakura-toolbox-favorites',recentKey,null].includes(e.key))void restore();
   else if(e.key?.startsWith('sakura:'))draw();
 });

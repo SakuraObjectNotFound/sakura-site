@@ -2,15 +2,15 @@
    Toolbox — browser-local tools in the objectnotfound system.
    ========================================================================== */
 
-#json-leave {
+#json-leave, #wb-leave {
   box-sizing:border-box; width:min(94vw, 33rem); max-height:88dvh; overflow:auto;
   border:1px solid var(--line); border-radius:14px; background:var(--paper);
   color:var(--ink); padding:clamp(14px,4vw,24px)
 }
-#json-leave::backdrop {background:#10243677}
-#json-leave h2 {font-size:1.2rem; margin:0}
+#json-leave::backdrop, #wb-leave::backdrop {background:#10243677}
+#json-leave h2, #wb-leave h2 {font-size:1.2rem; margin:0}
 #json-leave .tool-toolbar {flex-wrap:wrap; display:flex; gap:8px}
-#json-leave [hidden] {display:none}
+#json-leave [hidden], #wb-leave [hidden] {display:none}
 :root {
   color-scheme: light;
   --paper: #f3ede1;

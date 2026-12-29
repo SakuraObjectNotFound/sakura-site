@@ -27,6 +27,8 @@ test('Transferring chart columns preserves every reading and leaves the full led
  run({action:'meter',source:csv('meter')});
  const ledger=run({action:'ledger',includeMeter:true});
  assert.equal(new TextDecoder().decode(ledger),ledgerCSV(result,meter));
+ assert.throws(()=>run({action:'meter',source:'bad,header\n3,7'}));
+ assert.deepEqual(run({action:'ledger',includeMeter:true}),ledger);
 });
 test('One August, 31 continuous days, explicit receipts and actual zeros',()=>{
  const gaps=readFlow('\uFEFF'+raw);

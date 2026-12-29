@@ -1,5 +1,7 @@
 import type { sampleOf } from '../data/lab-samples.mjs';
 
+import { keepEstimate } from './study-switch';
+
 type Row = ReturnType<typeof sampleOf>['row'];
 type Detail = ReturnType<typeof sampleOf>['detail'];
 const root = document.querySelector<HTMLElement>('[data-lab]')!;
@@ -189,6 +191,7 @@ function calculator(samples:Detail[]) {
   const first = samples[0].prices;
   inputs[0].defaultValue = String(first[0][0]);
   inputs[1].defaultValue = String(first[1][0]);
+  keepEstimate(selected.map(row=>row.slug).join('/'),inputs);
   const money = (amount:number) => 'USD '+amount.toLocaleString('en-US',{maximumSignificantDigits:10});
   function compute(){
     if (!inputs.every(i => i.validity.valid)) {

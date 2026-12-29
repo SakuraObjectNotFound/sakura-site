@@ -16,6 +16,8 @@ const articles=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energ
  .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,...p.data}))
  .sort(inCourseOrder);
 const units=courses.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
+const translations=new Map((await getCollection(zh?'blog':'blogZh',p=>!p.data.draft&&!!energyPart(postSlug(p))))
+ .map(p=>[postSlug(p),[p.data.title,p.data.description,p.data.summaryZh,...p.data.tags].join(' ')]));
 for(const unit of units) if(unit.rows.length!==(courseLength(unit.key)===17?19:courseLength(unit.key)) || unit.rows.some((row,i)=>row.part.number!==i+(courseLength(unit.key)===17?0:1)))throw new Error('Gap in energy series '+unit.key);
 ---
 <BaseLayout {title} {description} {lang}>
@@ -68,7 +70,7 @@ for(const unit of units) if(unit.rows.length!==(courseLength(unit.key)===17?19:c
     <a href={root+'tool/energy/'}>{t('实用工具 · '+(energyTools.length+solarTools.length)+' 项',(energyTools.length+solarTools.length)+' calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
   </div>
-  <div class="energy-find" hidden>
+  <div class="energy-find" id="energy-filter" hidden>
     <label>{t('搜本专题','Search this collection')} <input type="search" placeholder={t('试试 SOC、MQTT、现货','Try SOC, MQTT or spot prices')} data-energy-search/></label>
     <span role="status" data-found></span>
   </div>
@@ -82,7 +84,7 @@ for(const unit of units) if(unit.rows.length!==(courseLength(unit.key)===17?19:c
       <a class="project-launch" href={root+(projectPath(unit.key))}>{unit.key==='solar'?t('接手一个月的工单','Run the month'):t('做实训，换场景','Try both projects')} →</a>
     </div>
     <ol>
-     {unit.rows.map((p,j)=><li id={p.part.id} data-tags={p.tags.join(' ')} data-extra={p.summaryZh??''}>
+     {unit.rows.map((p,j)=><li id={p.part.id} data-tags={p.tags.join(' ')} data-extra={[p.summaryZh,translations.get(p.slug)].join(' ')}>
       <a href={root+'blog/'+p.slug+'/'}>
         <span>{stepName(p.part.number,zh)}</span>
         <div><b>{p.title}</b>{p.part.number>0&&p.part.number<18&&<em data-badge={p.part.id}></em>}<small>{p.description}</small></div><span>↗</span>

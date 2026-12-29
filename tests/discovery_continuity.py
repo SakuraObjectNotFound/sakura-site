@@ -115,7 +115,9 @@ class DiscoveryContinuity(unittest.TestCase):
             expect(links.first).to_be_focused()
             p.keyboard.press("ArrowDown")
             expect(links.nth(1)).to_be_focused()
-            self.assertEqual(parse_qs(urlsplit(p.url).query).get("q"), [local] if local else None)
+            self.assertNotIn("q", parse_qs(urlsplit(p.url).query))
+            if local:
+                expect(p.locator("#tool-search-input, #reading-query")).to_have_value(local)
             p.locator("[data-clear-query]").click()
             expect(field).to_have_value("")
             self.assertIsNone(p.evaluate("history.state?.libraryReturn"))

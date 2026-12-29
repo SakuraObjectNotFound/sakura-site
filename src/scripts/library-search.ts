@@ -1,4 +1,5 @@
 import { practiceLanguage } from '../lab/practice-language';
+import { handOffSearch, readSearch, saveSearch } from './search-state';
 import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
 import { articleHref, loadLibrary, topicName, type ArticleRecord, type Chapter } from '../data/reader';
@@ -71,6 +72,18 @@ async function catalogue(scope:string) {
   ] as const);
 }
 let scope='all';
+const initial = home ? readSearch() : undefined;
+function rememberResults(){
+  return {query:search.value.trim(),scope,limit,top:results.scrollTop};
+}
+if (home) {
+  handOffSearch('a[data-language-switch]',rememberResults);
+  list.addEventListener('focusin',event=>{
+    if(event.target instanceof HTMLAnchorElement){
+      saveSearch({...rememberResults(),focus:[...list.querySelectorAll('a')].indexOf(event.target)});
+    }
+  });
+}
 const icons:Record<string,string>={tools:'blocks',games:'gamepad-2',problems:'code-xml',samples:'flask-conical'};
 function icon(name:string) {
   const ns='http://www.w3.org/2000/svg';
@@ -168,14 +181,7 @@ async function update() {
   cancelDelay();
   const query = search.value.trim();
   const seq = ++revision;
-  if (home && (query !== (history.state?.libraryQuery ?? '') || new URLSearchParams(location.search).has('q'))) {
-    const url = new URL(location.href);
-    url.searchParams.delete('q');
-    const state = {...history.state};
-    if (query) state.libraryQuery = query;
-    else delete state.libraryQuery;
-    history.replaceState(state, '', url);
-  }
+  if (home) saveSearch(rememberResults());
   results.hidden = !query;
   if (limit===batch) results.scrollTop=0;
   updateAssistant();
@@ -274,6 +280,7 @@ const share = results.querySelector<HTMLButtonElement>('[data-share-query]');
 share?.addEventListener('click', async () => {
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('q', search.value.trim());
+  if (scope !== 'all') url.searchParams.set('scope',scope);
   try {
     await navigator.clipboard.writeText(url.href);
     share.textContent = zh ? '已复制' : 'Copied';
@@ -362,7 +369,20 @@ async function restoreSearch(){
     else search.focus();
     return;
   }
-  if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? history.state?.libraryQuery ?? '';
+  if(initial?.query){
+    search.value=initial.query.slice(0,100);
+    const tabs=[...results.querySelectorAll<HTMLElement>('[data-scope]')];
+    scope=tabs.find(tab=>tab.dataset.scope===initial.scope)?.dataset.scope??'all';
+    tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.scope===scope)));
+    limit=initial.limit??batch;
+    const task=update(), seq=revision;
+    await task;
+    if(seq!==revision)return;
+    results.scrollTop=initial.top??0;
+    const link=list.querySelectorAll('a')[initial.focus??-1];
+    if(link){link.focus({preventScroll:true});link.scrollIntoView({block:'nearest'});}
+    return;
+  }
   if (location.hash === '#library-search') search.focus();
   void update();
 }

@@ -32,6 +32,8 @@ if (page === 'json') {
     if (dirty) window.addEventListener('beforeunload', warn);
     else window.removeEventListener('beforeunload', warn);
   }
+  // A paste can arrive before deferred scripts have finished loading.
+  protect(input.value);
   input.addEventListener('input', () => {
     revision++;
     output.value = '';
@@ -78,22 +80,11 @@ if (page === 'json') {
     });
   }, true);
 
-  function sortKeys(value) {
-    if (Array.isArray(value)) return value.map(sortKeys);
-    if (value && typeof value === 'object') {
-      return Object.fromEntries(
-        Object.keys(value).sort((a, b) => a.localeCompare(b)).map((key) => [key, sortKeys(value[key])])
-      );
-    }
-    return value;
-  }
-
   function renderJson(compact = false, sort = false) {
     try {
-      const parsed = JSON.parse(input.value);
-      const value = sort ? sortKeys(parsed) : parsed;
-      output.value = compact ? JSON.stringify(value) : JSON.stringify(value, null, Number(indent.value));
-      setStatus(status, (zh ? 'JSON 语法有效。' : "Valid JSON."), 'success');
+      const result = formatJSONSource(input.value, compact ? 0 : Number(indent.value), sort, zh);
+      output.value = result.text;
+      setStatus(status, result.warning || (zh ? 'JSON 语法有效。' : 'Valid JSON.'), result.warning ? 'error' : 'success');
     } catch (error) {
       output.value = '';
       const match = error.message.match(/position\s+(\d+)/i);

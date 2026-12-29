@@ -103,6 +103,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
 </BaseLayout>
 <script>
   import { practiceLanguage, rememberLanguage } from '../lab/practice-language';
+  import { handOffSearch, readSearch, saveSearch, type SearchState } from '../scripts/search-state';
   import { solved, progressKey, problems, pageSize, matchesProblem } from '../lab/problems';
   const bank = document.querySelector<HTMLElement>('[data-bank]')!;
   const zh = bank.dataset.bank === 'zh';
@@ -114,6 +115,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   const row = list.querySelector<HTMLAnchorElement>('a')!;
   const pagePicker = bank.querySelector<HTMLSelectElement>('#bank-page')!;
   const tasks = problems(zh);
+  const initial = readSearch();
   const params = new URLSearchParams(location.search);
   const solo = params.get('study') === 'solo';
   const savedProgress = progressKey + (solo ? ':solo' : '');
@@ -126,9 +128,17 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   level.value = params.get('level') ?? '';
   track.value = params.get('track') ?? '';
   todo.checked = params.get('todo') === '1';
-  find.value = (params.get('q') ?? '').slice(0,64);
+  find.value = initial.query.slice(0,64);
+  handOffSearch('a[data-language-switch], #bank-exit',()=>({query:find.value}));
+  handOffSearch('.bank-list a, .bank-start',link=>{
+    const id=link.hash.slice(1).split('/')[0];
+    const index=(page-1)*pageSize+[...list.querySelectorAll('a')].findIndex(row=>row.dataset.ex===id);
+    const state={query:find.value,filters:location.search,task:id,index};
+    saveSearch(state);
+    return state;
+  });
 
-  function refresh() {
+  function refresh(resume?:SearchState) {
     const ids = solved(savedProgress);
     const needle = find.value.trim().toLowerCase();
     const filters = new URLSearchParams();
@@ -139,6 +149,9 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     if (needle) filters.set('q',find.value.trim());
     const results = tasks.filter(p=>matchesProblem(p,filters) && (!todo.checked || !ids.has(p.id)));
     const count = results.length;
+    const match = resume?.task ? results.findIndex(p=>p.id===resume.task) : -1;
+    const index = match >= 0 ? match : Math.min(resume?.index??-1,count-1);
+    if(index>=0)page=1+Math.floor(index/pageSize);
     const pages = Math.max(1,Math.ceil(count/pageSize));
     page = Math.min(Math.max(1,page),pages);
     const start = pageSize*(page-1);
@@ -165,10 +178,11 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
 
     if (page>1) filters.set('page',String(page));
     if (solo) filters.set('study','solo');
-    const url = base + (filters.size ? '?' + filters : '');
+    filters.delete('q');
+    const url = base + (solo ? '?study=solo' : '');
     if (mode.value !== 'py' || params.has('lang') || practiceLanguage('py')!=='py') filters.set('lang', mode.value);
     const path = location.pathname + (filters.size ? '?' + filters : '');
-    if (path !== location.pathname + location.search) history.replaceState(history.state,'',path);
+    saveSearch({query:find.value},new URL(path,location.origin));
 
     if (solo) {
       filters.delete('study');
@@ -206,6 +220,15 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
       link.dataset.solved = String(passed);
       return link;
     }));
+    if(index>=0){
+      const target=list.querySelectorAll('a')[index-start];
+      requestAnimationFrame(()=>{
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:'center',behavior:'instant'});
+      });
+    }else if(resume?.task&&!count){
+      todo.focus();
+    }
   }
   function update() {
     page = 1;
@@ -243,9 +266,9 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     try { localStorage.removeItem(savedProgress); refresh(); }
     catch { node('storage').textContent = tr('浏览器无法清除记录。','Browser storage is unavailable.'); }
   };
-  window.addEventListener('pageshow',refresh);
-  window.addEventListener('storage',refresh);
-  refresh();
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh(history.state?.directorySearch)});
+  window.addEventListener('storage',e=>{if(e.key===savedProgress||e.key===null)refresh()});
+  refresh(initial);
 </script>
 
 <style>

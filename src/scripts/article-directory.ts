@@ -1,3 +1,4 @@
+import { handOffSearch, readSearch, saveSearch } from './search-state';
 type Article = { alternate?: string; record?: boolean; href: string; title: string; description: string; tags: string[]; date: string; label: string };
 document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(directory => {
   const search = directory.querySelector<HTMLInputElement>('[data-article-search]')!;
@@ -11,20 +12,26 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   const pageSize = 24;
   const total = Number(directory.dataset.total);
   const initialCards = [...grid.children];
+  const initial = readSearch();
   const params = new URLSearchParams(location.search);
-  let topic = topics.some(b => b.dataset.articleTopic === params.get('topic')) ? params.get('topic')! : '';
+  const pairs = [['科普','Explainers'], ['技术长文','Deep dives']];
+  const tag = params.get('topic') ?? '';
+  const local = pairs.find(pair=>pair.includes(tag))?.[zh ? 0 : 1] ?? tag;
+  let topic = topics.some(b => b.dataset.articleTopic === local) ? local : '';
   const kind = directory.querySelector<HTMLSelectElement>('[data-article-kind]')!;
   kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? 'tutorial';
-  if (!search.value) search.value = params.get('q') ?? '';
+  search.value = initial.query;
   const visibleTopics = topics.filter(button => !button.hidden).length;
   let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
   // Keep the expanded list on this history entry only. New searches start at page one.
   const restored = history.state?.articleList;
-  let limit = restored?.url === location.href ? restored.limit : pageSize;
-  let resumeAt = restored?.url === location.href ? restored.position : null;
+  const returning = restored?.url === location.href && restored.query === search.value;
+  let limit = returning ? restored.limit : initial.limit ?? pageSize;
+  handOffSearch('a[data-language-switch]',()=>({query:search.value,limit}));
+  let resumeAt = returning ? restored.position : null;
   grid.addEventListener('click', event => {
     if (!(event.target instanceof Element) || !event.target.closest('a')) return;
-    history.replaceState({...history.state, articleList:{url:location.href,limit,position:window.scrollY}}, '');
+    history.replaceState({...history.state, articleList:{url:location.href,query:search.value,limit,position:window.scrollY}}, '');
   });
   let catalogue: Promise<Article[]> | undefined;
   let revision = 0;
@@ -66,10 +73,11 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     const current = ++revision;
     const query = search.value.trim();
     const url = new URL(location.href);
-    for (const [k, v] of [['q', query], ['topic', topic], ['kind', kind.value === 'tutorial' ? '' : kind.value]]) {
+    const tag = pairs.find(pair=>pair.includes(topic))?.[1] ?? topic;
+    for (const [k, v] of [['topic', tag], ['kind', kind.value === 'tutorial' ? '' : kind.value]]) {
       if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
     }
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    saveSearch({query:search.value,limit},url);
     let matching = total;
     let shown = initialCards.length;
     markTopics();
@@ -97,6 +105,9 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         catalogue = undefined;
         if (current !== revision) return;
         status.textContent = zh ? '目录读取失败。可重试，或使用上方的月份链接。' : 'The catalogue could not load. Retry or use a month link above.';
+        grid.replaceChildren();
+        limit = pageSize;
+        next.dataset.retry = 'true';
         empty.hidden = true;
         next.hidden = false;
         next.textContent = zh ? '重试' : 'Retry';
@@ -107,6 +118,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
       window.scrollTo({top:resumeAt, behavior:'instant'});
       resumeAt = null;
     }
+    delete next.dataset.retry;
     empty.hidden = matching !== 0;
     status.textContent = zh ? '已显示 ' + shown + ' / ' + matching + ' 条' : 'Showing ' + shown + ' of ' + matching;
     next.hidden = shown >= matching;
@@ -121,6 +133,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   expand?.addEventListener('click', () => { expanded = !expanded; markTopics(); });
   search.addEventListener('input', () => {
     window.clearTimeout(searchTimer);
+    saveSearch({query:search.value,limit:pageSize});
     revision++;
     limit = pageSize;
     searchTimer = window.setTimeout(update, 120);
@@ -133,6 +146,9 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     void update();
     search.focus();
   });
-  next.addEventListener('click', () => { limit += pageSize; void update(); });
+  next.addEventListener('click', () => {
+    if (!next.dataset.retry) limit += pageSize;
+    void update();
+  });
   void update();
 });

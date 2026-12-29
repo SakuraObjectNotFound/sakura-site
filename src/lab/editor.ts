@@ -1,8 +1,10 @@
 import { practiceHint } from '../data/practice-hints';
+import { handOffSearch, readSearch } from '../scripts/search-state';
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { rememberLanguage } from './practice-language';
 import { rememberStep } from '../scripts/learning-resume';
+import { languageLink, passStudyState, takeStudyState } from '../scripts/study-switch';
 import { downloadDraft, removeDraft, setDraftPath } from './code-drafts';
 import { port } from './ports';
 import { codePaths, codeSteps, codeStepKey } from '../data/code-paths';
@@ -48,12 +50,20 @@ export function mountLab() {
   const next = get<HTMLButtonElement>('next');
   const saveNext = get<HTMLButtonElement>('save-next');
   const resultStatus = get('code-status');
+  const progressStatus = get('progress-status');
+  const retryProgress = get<HTMLButtonElement>('retry-progress');
   const discard = get<HTMLButtonElement>('discard');
   const conflict = get('conflict');
   const compare = get<HTMLDetailsElement>('compare');
   const demo = get<HTMLButtonElement>('demo');
   const article = get<HTMLAnchorElement>('article');
-  const options = new URLSearchParams(location.search);
+  const origin = readSearch();
+  const options = new URLSearchParams(origin.filters ?? location.search);
+  if(origin.query)options.set('q',origin.query);
+  handOffSearch('a[data-language-switch]',()=>origin);
+  handOffSearch('#lab-bank',()=>({
+    ...origin,task:origin.task ? task.value : undefined
+  }));
   const solo = options.get('study') === 'solo';
   const track = solo ? ':solo' : '';
   const routes = (zh?'/zh':'')+'/learn/'+(solo?'?study=solo':'');
@@ -62,7 +72,7 @@ export function mountLab() {
   const tasks = exercises(zh, false);
   const challenges = tasks.filter(ex => ex.target);
   let passed = passedExercises(aiProgressKey+track);
-  let aiLocal = true;
+  const pendingAI = new Set<string>();
   const bank = problems(zh);
   const selection = bank.filter(p=>matchesProblem(p,options));
   const courses = codePaths(zh);
@@ -75,9 +85,67 @@ export function mountLab() {
   const input = get<HTMLTextAreaElement>('input');
   const stdin = get<HTMLDetailsElement>('stdin');
   const inputs = new Map<string,string>();
+  const incoming=takeStudyState<{key:string;value:string}>('stdin');
+  const dialog=get<HTMLDialogElement>('switch');
+  let destination:HTMLAnchorElement|undefined;
+  let switching=false;
+  window.addEventListener('click',event=>{
+    const link=languageLink(event);
+    if(!link||switching||stdin.hidden||!input.value)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    destination=link;
+    get('switch-warning').hidden=true;
+    dialog.showModal();
+  },true);
+  get('switch-cancel').onclick=()=>dialog.close();
+  function switchLanguage(keep:boolean){
+    if(!destination)return;
+    if(keep&&!passStudyState('stdin',{key,value:input.value})){
+      get('switch-warning').hidden=false;
+      return;
+    }
+    dialog.close();
+    switching=true;
+    try{destination.click()}finally{switching=false}
+  }
+  get('switch-keep').onclick=()=>switchLanguage(true);
+  get('switch-drop').onclick=()=>switchLanguage(false);
   const language = () => mode.value as Mode;
   let challenge: Challenge | undefined;
-  let progressLocal = true;
+  const pendingCourse = new Set<string>(), pendingBank = new Set<string>();
+  function storePass(storageKey:string, id:string, pending:Set<string>, current:Set<string>) {
+    current.add(id);
+    try {
+      const raw=JSON.parse(localStorage.getItem(storageKey)??'[]');
+      if(!Array.isArray(raw))throw new Error('Invalid progress');
+      if(!raw.includes(id))localStorage.setItem(storageKey,JSON.stringify([...raw,id]));
+      pending.delete(id);
+    }catch{pending.add(id)}
+  }
+  function recordPass(){
+    if(challenge){
+      if(courses.some(path=>path.steps.some(step=>step.id===task.value)))
+        storePass(codeStepKey+track,language()+':'+challenge.id,pendingCourse,coursePasses);
+      storePass(progressKey+track,challenge.id,pendingBank,completed);
+    }else{
+      rememberLanguage(language());
+      storePass(aiProgressKey+track,task.value,pendingAI,passed);
+    }
+    progress();
+    rememberProgress();
+  }
+  function pendingPass(){
+    return challenge ? pendingCourse.has(language()+':'+challenge.id)||pendingBank.has(challenge.id) : pendingAI.has(task.value);
+  }
+  function rememberProgress(){
+    if((course||!challenge)&&!pendingPass())rememberStep(course?.id??'practice',remaining()?.id,track);
+  }
+  retryProgress.onclick=()=>{
+    if(state.dataset.status!=='pass')return;
+    recordPass();
+    resultActions();
+  };
   function results(lines: string[] = []) {
     if (!challenge) return;
     const rows = get('rows');
@@ -105,20 +173,27 @@ export function mountLab() {
   let loading: Promise<void> | undefined;
   let committed: string | null = null;
   let latest: string | null = null;
+  let deleted = false;
   const drafts = tabDrafts();
   const read = () => editor ? editor.read() : native.value;
 
   function resultActions(newPass=false) {
     const success=state.dataset.status==='pass';
     const dirty=read()!==committed;
+    const temporary=pendingPass();
+    progressStatus.hidden=!success;
+    retryProgress.hidden=!success||!temporary;
+    progressStatus.textContent=temporary
+      ? t('进度未完整保存，仅本页可见。请重试或仅继续。','Progress not fully saved. Unsaved scores last only on this page. Retry or continue.')
+      : t('进度已保存到本机。','Progress saved locally.');
     resultStatus.hidden=!success;
     saveNext.hidden=!success||!dirty;
     if(!success)return;
     if(newPass)next.dataset.proceed=next.textContent??'';
     const label=next.dataset.proceed??'';
-    const regular=dirty?t('仅继续','Continue without saving')+' · '+label:label;
+    const regular=dirty||temporary?t('仅继续','Continue without saving')+' · '+label:label;
     next.textContent=regular;
-    saveNext.textContent=next.hidden?t('保存到本机','Save locally'):t('保存并继续','Save and continue');
+    saveNext.textContent=temporary?t('仅保存代码','Save code only'):next.hidden?t('保存到本机','Save locally'):t('保存并继续','Save and continue');
     resultStatus.textContent=!conflict.hidden?t('测试通过 · 本机版已更新，请核对','Tests passed · Compare the latest draft'):
       dirty?t('测试通过 · 代码未保存','Tests passed · Code not saved'):t('测试通过 · 代码已保存','Tests passed · Code saved locally');
   }
@@ -128,7 +203,12 @@ export function mountLab() {
     get('start').hidden=!course;
     get('version').textContent=pending?t('当前为临时修改，可在下方放弃','Temporary edits · Discard below'):
       committed!==null?t('已载入本机稿，可在下方重置','Local draft · Reset below'):t('初始代码','Starter code');
-    conflict.hidden=!diverged(committed,latest,text);
+    conflict.hidden=!deleted&&!diverged(committed,latest,text);
+    get('conflict-note').textContent=deleted
+      ? t('另一页已删除本机稿。可下载你的修改、放弃或重新保存。','The local draft was deleted in another tab. Download your edits, discard them or save again.')
+      : t('另一页改过这份草稿。你的代码仍在编辑器中。','This draft changed in another tab. Your code is still in the editor.');
+    get('accept').textContent=deleted?t('放弃修改','Discard edits'):t('使用本机版','Use latest');
+    get('overwrite').textContent=deleted?t('重新保存','Save again'):t('确认覆盖','Overwrite');
     if(!conflict.hidden){
       get('latest').textContent=latest??t('本机草稿已删除','The local draft was deleted.');
       get('mine').textContent=text;
@@ -137,9 +217,10 @@ export function mountLab() {
       get('latest').textContent=get('mine').textContent='';
     }
     discard.hidden=!pending||!conflict.hidden;
-    const temporary=pending||(!conflict.hidden&&committed!==null);
-    const retained=drafts.put(key,temporary?{text,base:committed}:null);
-    saved.textContent=!conflict.hidden?t('本机草稿已更新，请核对两版','Local draft changed. Compare both versions.'):
+    const temporary=pending||deleted||(!conflict.hidden&&committed!==null);
+    const retained=drafts.put(key,temporary?{text,base:committed,deleted}:null);
+    saved.textContent=deleted?t('本机稿已删除，修改仍在本页。','Local draft deleted. Your edits are still here.'):
+      !conflict.hidden?t('本机草稿已更新，请核对两版','Local draft changed. Compare both versions.'):
       !retained&&!temporary?t('未能清除标签页暂存，刷新可能恢复旧稿。','Unable to clear this tab’s draft. Reloading may restore older edits.'):
       !retained?t('暂存不可用，请手动保存。','Temporary storage unavailable. Save manually.'):
       pending?t('有未保存的修改','Unsaved edits'):
@@ -149,6 +230,18 @@ export function mountLab() {
   function checkDraft() {
     if(!key)return;
     try{latest=localStorage.getItem(key)}catch{return}
+    if(latest===null&&committed!==null){
+      if(read()===committed){
+        drafts.put(key,null);
+        if(!stdin.hidden)inputs.set(key,input.value);
+        open(true);
+        saved.textContent=t('另一页已删除本机稿，已恢复初始代码。','Draft deleted in another tab. Starter code restored.');
+        return;
+      }
+      committed=null;
+      deleted=true;
+    }
+    if(latest!==null)deleted=false;
     if(read()===latest)committed=latest;
     updateDraft(read());
   }
@@ -179,10 +272,12 @@ export function mountLab() {
       const count = course.steps.filter(step=>coursePasses.has(language()+':'+step.id)).length;
       back.href = routes+'#'+course.id;
       back.textContent = '← '+course.name+' · '+(position+1)+'/'+course.steps.length;
-      get('progress').textContent = t('本路线已通过 ','Passed on this path ')+count+'/'+course.steps.length;
+      const temporary=course.steps.some(step=>pendingCourse.has(language()+':'+step.id));
+      get('progress').textContent = t('本路线已通过 ','Passed on this path ')+count+'/'+course.steps.length+
+        (temporary?t(' · 含本页暂存',' · Includes unsaved progress'):'');
     }
     const count = challenge ? completed.size + ' / ' + bank.length : passed.size + ' / ' + challenges.length;
-    if (!course) get('progress').textContent = (challenge ? progressLocal : aiLocal) ?
+    if (!course) get('progress').textContent = !(challenge ? pendingBank.size : pendingAI.size) ?
       t('本机已完成 ','Solved locally ') + count : t('本页已完成 ' + count, count + ' solved this visit');
     get('progress').hidden = task.value === 'scratch';
     for (const option of task.options) {
@@ -214,7 +309,7 @@ export function mountLab() {
     worker?.terminate();
     worker = null;
     next.hidden = true;
-    saveNext.hidden = resultStatus.hidden = true;
+    retryProgress.hidden = progressStatus.hidden = saveNext.hidden = resultStatus.hidden = true;
     run.hidden = false;
     run.disabled = false;
     demo.disabled = false;
@@ -248,7 +343,7 @@ export function mountLab() {
     state.textContent = t('正在准备运行环境…','Preparing the runtime…');
     state.dataset.status = 'idle';
     next.hidden = true;
-    saveNext.hidden = resultStatus.hidden = true;
+    retryProgress.hidden = progressStatus.hidden = saveNext.hidden = resultStatus.hidden = true;
     demo.disabled = true;
     run.hidden = true;
     stop.hidden = false;
@@ -325,39 +420,10 @@ export function mountLab() {
           state.dataset.status = 'preview';
           return;
         }
-        if (challenge) {
-          completed.add(challenge.id);
-          const mark = language()+':'+challenge.id;
-          if (courses.some(path=>path.steps.some(step=>step.id===task.value))) {
-            coursePasses.add(mark);
-            try {
-              for(const step of codeSteps(codeStepKey+track)) coursePasses.add(step);
-              localStorage.setItem(codeStepKey+track, JSON.stringify([...coursePasses]));
-            } catch {
-              saved.textContent = t('浏览器未允许保存路线进度。','Course progress could not be saved.');
-            }
-          }
-          try {
-            const latest = solved(progressKey+track);
-            latest.add(challenge.id);
-            localStorage.setItem(progressKey+track, JSON.stringify([...latest]));
-            completed = latest;
-            progressLocal = true;
-          } catch { progressLocal = false; }
-        } else {
-          rememberLanguage(language());
-          passed.add(task.value);
-          try {
-            for (const id of passedExercises(aiProgressKey+track)) passed.add(id);
-            localStorage.setItem(aiProgressKey+track,JSON.stringify([...passed]));
-            aiLocal = true;
-          } catch { aiLocal = false; }
-        }
-        progress();
+        recordPass();
         finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + report);
         state.dataset.status = 'pass';
         const upcoming = remaining();
-        if(course||!challenge)rememberStep(course?.id??'practice',upcoming?.id,track);
         if (course) {
           rememberLanguage(language());
           next.hidden = false;
@@ -419,8 +485,9 @@ export function mountLab() {
     const suffix = lang === 'js' ? '' : '/' + lang;
     get<HTMLAnchorElement>('ai').href = '#cosine' + suffix;
     get<HTMLAnchorElement>('free').href = '#scratch' + suffix;
-    const filters = new URLSearchParams(location.search);
+    const filters = new URLSearchParams(options);
     filters.delete('path');
+    filters.delete('q');
     filters.set('lang',lang);
     get<HTMLAnchorElement>('bank').href = (zh?'/zh':'') + '/ai/lab/algorithms/?' + filters;
     for (const tab of ['ai','bank','free']) {
@@ -428,6 +495,7 @@ export function mountLab() {
       else get(tab).removeAttribute('aria-current');
     }
     stdin.hidden = !scratch || !nativeMode;
+    get('save').textContent=stdin.hidden?t('保存到本机','Save locally'):t('仅保存代码','Save code only');
     stdin.open = !stdin.hidden && !!inputs.get(key);
     input.value = inputs.get(key) ?? '';
     get('input-title').textContent = lang === 'py' ? t('标准输入 · 每行一次 input()','Standard input · one line per input()') :
@@ -453,9 +521,11 @@ export function mountLab() {
     results();
     latest = null;
     try { latest = localStorage.getItem(key); } catch {}
-    const temporary=drafts.get(key);
+    let temporary=reset?undefined:drafts.get(key);
+    if(temporary&&latest===null&&temporary.text===temporary.base)temporary=undefined;
+    deleted=!!temporary&&latest===null&&(temporary.deleted===true||temporary.base!==null);
     const source=temporary?.text??latest??starter;
-    committed=temporary&&source!==latest?temporary.base:latest;
+    committed=!deleted&&temporary&&source!==latest?temporary.base:latest;
     if (step && source !== starter && !(solo && step.starter)) {
       get('coach').textContent = t('这里已有你的代码。下方说明对应初始版本。','This editor contains your previous work. The instructions describe the starter. ')+step.task;
     }
@@ -598,15 +668,15 @@ export function mountLab() {
   async function persist(action:'save'|'next'|'overwrite'|'reset') {
     const source=read(),current=key;
     const base=action==='overwrite'?latest:committed;
-    if(action==='overwrite'&&!confirm(t('用当前代码覆盖刚才对比的本机版？','Overwrite the local version you just compared?')))return;
+    if(action==='overwrite'&&!confirm(deleted?t('将当前修改重新保存到本机？','Save these edits locally again?'):t('用当前代码覆盖刚才对比的本机版？','Overwrite the local version you just compared?')))return;
     if(action==='reset'&&!confirm(t('恢复初始代码并清除此练习当前语言的本机草稿？','Restore the starter code and delete the local draft for this exercise and language?')))return;
     try{
       await withDraftLock(current,()=>{
         if(key!==current||source!==read())return;
         latest=localStorage.getItem(key);
-        if(diverged(base,latest,source)){
-          updateDraft(source);
-          revealConflict();
+        if((deleted&&action!=='overwrite')||diverged(base,latest,source)){
+          checkDraft();
+          if(!conflict.hidden)revealConflict();
           return;
         }
         if(action==='reset'){
@@ -619,11 +689,12 @@ export function mountLab() {
         localStorage.setItem(key,source);
         setDraftPath(key,course?.id);
         committed=latest=source;
+        deleted=false;
         if(!solo)try{
           localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000}));
         }catch{ /* Last-used shortcut is optional. */ }
         updateDraft(source);
-        if(action==='next'&&!next.hidden)advance();
+        if(action==='next'&&!next.hidden&&!pendingPass())advance();
       });
     }catch{
       saved.textContent=t('浏览器未允许保存。','Storage unavailable.');
@@ -641,7 +712,7 @@ export function mountLab() {
     open(true);
   };
   function select() {
-    history.replaceState(null, '', '#' + task.value + (mode.value === 'js' ? '' : '/' + mode.value));
+    history.replaceState(history.state, '', '#' + task.value + (mode.value === 'js' ? '' : '/' + mode.value));
     open();
   }
   task.onchange = select;
@@ -662,7 +733,7 @@ export function mountLab() {
   }
   function advance() {
     const upcoming = remaining();
-    if(course||!challenge)rememberStep(course?.id??'practice',upcoming?.id,track);
+    rememberProgress();
     if (!upcoming) {
       if (course) location.assign(get<HTMLAnchorElement>('course').href);
       else if (!challenge) location.assign(get<HTMLAnchorElement>('all').href);
@@ -687,19 +758,29 @@ export function mountLab() {
   }, true);
   window.addEventListener('hashchange', () => { fromHash(); open(); });
   const syncProgress = () => {
-    if (progressLocal) completed = solved(progressKey+track);
-    for (const step of codeSteps(codeStepKey+track)) coursePasses.add(step);
-    if (aiLocal) passed = passedExercises(aiProgressKey+track);
+    completed = solved(progressKey+track);
+    coursePasses = codeSteps(codeStepKey+track);
+    passed = passedExercises(aiProgressKey+track);
+    for(const [current,pending] of [[completed,pendingBank],[coursePasses,pendingCourse],[passed,pendingAI]]){
+      for(const id of pending)if(current.has(id))pending.delete(id);else current.add(id);
+    }
     progress();
+    resultActions();
   };
   window.addEventListener('pageshow',syncProgress);
   window.addEventListener('pageshow',event=>{if(event.persisted)checkDraft()});
   window.addEventListener('storage',event => {
     if(!event.key||event.key===key)checkDraft();
+    else if(event.newValue===null&&event.key.startsWith('sakura:code:v1:')){
+      const draft=drafts.get(event.key);
+      if(draft?.base!=null)drafts.put(event.key,draft.text===draft.base?null:{text:draft.text,base:null,deleted:true});
+    }
     if (!event.key || event.key === codeStepKey+track || event.key === progressKey+track || event.key === aiProgressKey+track) syncProgress();
   });
   window.addEventListener('pagehide', () => { if (worker) end(); });
   fromHash();
+  if(incoming && task.value==='scratch' && incoming.key==='sakura:code:v1:scratch:'+mode.value+track && typeof incoming.value==='string')
+    inputs.set(incoming.key,incoming.value.slice(0,input.maxLength));
   open();
   const enhanceWhenReady = () => void upgrade();
   const network = (navigator as Navigator & {connection?: {saveData?: boolean, effectiveType?:string}}).connection;

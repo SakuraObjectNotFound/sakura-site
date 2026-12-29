@@ -127,12 +127,21 @@ const contentType = publicDomain
     const from = pending ? JSON.parse(pending) : history.state?.readingFrom;
     if (history.length > 1 && from?.path === location.pathname &&
         (!pending || Date.now() - from.time < 60000) &&
-        (!from.key || nav?.entries().some(e => e.key === from.key))) {
+        (!from.key || !nav || nav.entries().some(e => e.key === from.key))) {
       history.replaceState({...history.state, readingFrom:from}, '');
       back.hidden = false;
+      document.addEventListener('click', event=>{
+        const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
+        if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        try {
+          sessionStorage.setItem('reading:from-results', JSON.stringify({
+            ...from,path:link.pathname,time:Date.now(),depth:(from.depth??1)+1
+          }));
+        } catch { /* Keep browser Back available. */ }
+      });
       back.onclick = () => {
         if (from.key && nav) nav.traverseTo(from.key);
-        else history.back();
+        else history.go(-(from.depth??1));
       };
     }
   } catch { /* Keep the full catalogue and shelf links available. */ }

@@ -1,19 +1,44 @@
 import {courseLength} from '../data/energy';
-export type RecordState={draft?:string;passed?:boolean;seen?:boolean};
+export type RecordState={draft?:string;passed?:boolean;seen?:boolean;again?:boolean;resolved?:boolean};
 const cache=new Map<string,RecordState>();
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a:string,b:string)=>zh?a:b;
-export function state(id:string):RecordState {
+export function read(id:string):RecordState {
   try{
     const raw=JSON.parse(localStorage.getItem('energy:1:'+id)||'null');
     if(raw&&typeof raw==='object')return raw;
   }catch{}
-  return cache.get(id)??{};
+  return {};
+}
+export function state(id:string):RecordState {
+  return cache.get(id)??read(id);
+}
+function warn(event:BeforeUnloadEvent){
+  event.preventDefault();
+  event.returnValue='';
+}
+export function pending(id:string,value?:RecordState){
+  if(value)cache.set(id,value);
+  else cache.delete(id);
+  if(cache.size)window.addEventListener('beforeunload',warn);
+  else window.removeEventListener('beforeunload',warn);
+  const list=document.querySelector<HTMLElement>('[data-save-list]');
+  if(!list)return;
+  list.hidden=!cache.size;
+  list.replaceChildren(t('离开前请处理未保存的练习。','Resolve unsaved exercises before leaving. '));
+  for(const key of cache.keys()){
+    const link=document.createElement('a');
+    link.href='#'+key;
+    link.textContent=document.querySelector<HTMLOptionElement>('[data-room] option[value="'+key+'"]')?.text??key;
+    list.append(document.createElement('br'),link);
+  }
 }
 export function save(id:string,value:RecordState){
-  cache.set(id,value);
-  try{localStorage.setItem('energy:1:'+id,JSON.stringify(value))}
-  catch{document.querySelectorAll<HTMLElement>('[data-local]').forEach(n=>n.textContent=t('浏览器限制了存储，离开本页后记录可能丢失。','Storage is unavailable. Your progress may be lost on leaving this page.'))}
+  try{
+    localStorage.setItem('energy:1:'+id,JSON.stringify(value));
+    pending(id);
+    return true;
+  }catch{pending(id,value);return false}
 }
 export function refresh(){
   document.querySelectorAll<HTMLElement>('[data-badge]').forEach(el=>{

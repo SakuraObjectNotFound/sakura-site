@@ -63,6 +63,16 @@ const files=[['raw','原始月表','Source data'],['evidence','补录凭证','Re
    </aside>
    <div>
     <p class="mc-local" data-local>{t('草稿只存在本浏览器，中英文共用。数值不写单位和千位分隔符，可保留两位小数。','Drafts stay in this browser across languages. Omit units and thousands separators. Two decimal places are enough.')}</p>
+    <p data-version role="status" hidden></p>
+    <dialog data-stale aria-labelledby="mc-version-title">
+     <h2 id="mc-version-title">{t('导出前确认版本','Check the version before exporting')}</h2>
+     <p data-version></p>
+     <div class="mc-files">
+      <button type="button" data-dismiss>{t('取消','Cancel')}</button>
+      <button type="button" data-latest>{t('导出最新工单','Export latest worksheet')}</button>
+      <button type="button" data-older>{t('另存本页旧副本','Save this older copy')}</button>
+     </div>
+    </dialog>
     <div class="mc-review" hidden data-review role="status">
      <span>{t('其他页面也改过这些字段，本页保留副本。','Another tab changed these fields. This tab has a separate copy.')}</span>
      <button type="button" data-compare>{t('核对两份草稿','Compare drafts')}</button>
@@ -104,6 +114,7 @@ const files=[['raw','原始月表','Source data'],['evidence','补录凭证','Re
       </form>
     </section>)}
     <section data-finish tabindex="-1" hidden></section>
+    <p data-version role="status" hidden></p>
     <div class="mc-files">
      <button data-export>{t('导出个人工单','Export my work')}</button>
      <button data-reset>{t('清空本月草稿','Clear worksheet')}</button>

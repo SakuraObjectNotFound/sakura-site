@@ -311,8 +311,30 @@ export function startAccountForms(root: HTMLElement) {
     }
   });
 
-  find('login-tab').addEventListener('click', () => select('login'));
-  find('register-tab').addEventListener('click', () => select('register'));
+  function switchView(mode:'login'|'register') {
+    select(mode);
+    if (root.dataset.accountPage) {
+      const url=new URL(location.href);
+      url.searchParams.set('view',mode);
+      url.hash='account';
+      history.replaceState(history.state,'',url);
+    }
+  }
+  find('login-tab').addEventListener('click', () => switchView('login'));
+  find('register-tab').addEventListener('click', () => switchView('register'));
+  // Decide before the header records the new language. Never transfer form values.
+  window.addEventListener('click',event=>{
+    if (guest.hidden || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element && event.target.closest('a[data-language-switch]'))) return;
+    const forms=[login,register,activation];
+    if (!forms.some(form=>Array.from(form.querySelectorAll('input')).some(i=>i.value))) return;
+    if (!window.confirm(lang==='zh'?'切换语言会清空已填的登录或注册信息。继续切换？':'Switching languages clears sign-in and registration details. Continue?')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    forms.forEach(form=>form.reset());
+  },true);
   find('setup').addEventListener('click', () => select(register.hidden ? 'register' : 'login'));
   activation.querySelector('[data-activation-cancel]')?.addEventListener('click', () => select('login'));
 
@@ -377,7 +399,7 @@ export function startAccountForms(root: HTMLElement) {
     logout.disabled = true;
     try {
       await api('logout', {});
-      select('login');
+      switchView('login');
       updateAccount(null);
       login.querySelector('input')?.focus();
     } catch (error) {

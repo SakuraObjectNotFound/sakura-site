@@ -1,4 +1,5 @@
 import type { CatalogueEntry } from '../data/reading';
+import { handOffSearch, readSearch, saveSearch } from './search-state';
 
 async function setup(library: HTMLElement) {
   const lang = library.dataset.lang === 'zh' ? 'zh' : 'en';
@@ -17,6 +18,8 @@ async function setup(library: HTMLElement) {
   let revision = 0;
   let matches: CatalogueEntry[] = [];
   let shown = 0;
+  const initial = readSearch();
+  handOffSearch('a[data-language-switch]',()=>({query:search.value,limit:shown}));
   function readIndex() {
     if (library.dataset.shelf) {
       data ??= Promise.resolve(Array.from(shelves.querySelectorAll<HTMLAnchorElement>('li a'), a => ({
@@ -44,6 +47,7 @@ async function setup(library: HTMLElement) {
       first ??= a; li.append(a); chunk.append(li);
     }
     list.append(chunk); shown = list.children.length; more.hidden = shown >= matches.length;
+    if(focus)saveSearch({query:search.value,limit:shown});
     if (focus) first?.focus();
   }
   // Save only a catalogue link and its viewport position on this history entry.
@@ -75,13 +79,11 @@ async function setup(library: HTMLElement) {
     const y=Math.max(90,Math.min(place.top,innerHeight-rect.height-80));
     window.scrollBy({top:rect.top-y,behavior:'instant'});
   }
-  async function filter() {
+  async function filter(limit=pageSize) {
     const request = ++revision;
     const place=takePlace();
     const q = search.value.trim();
-    const url = new URL(location.href);
-    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    saveSearch({query:search.value,limit});
     clear.hidden = !q; retry.hidden = true; more.hidden = true;
     results.hidden = !q; shelves.hidden = false;
     list.replaceChildren(); shown = 0;
@@ -100,6 +102,7 @@ async function setup(library: HTMLElement) {
         ? (zh ? `找到 ${matches.length} 篇` : `${matches.length} matching selection${matches.length === 1 ? '' : 's'}`)
         : (zh ? '没有找到，试试作者名或较短的关键词。' : 'No matches. Try an author or a shorter search term.');
       append();
+      while(shown<Math.min(limit,matches.length))append();
       if(place && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type==='back_forward'){
         while(shown<Math.min(place.shown,matches.length))append();
         requestAnimationFrame(()=>{if(request===revision)refocus(place)});
@@ -116,12 +119,12 @@ async function setup(library: HTMLElement) {
       if(place)requestAnimationFrame(()=>refocus(place));
     }
   });
-  search.addEventListener('input', filter);
+  search.addEventListener('input', () => void filter());
   more.addEventListener('click', () => append(true));
-  retry.addEventListener('click', filter);
+  retry.addEventListener('click', () => void filter());
   clear.addEventListener('click', () => { search.value = ''; void filter(); search.focus(); });
-  if (!search.value) search.value = new URLSearchParams(location.search).get('q') ?? '';
-  await filter();
+  search.value = initial.query;
+  await filter(initial.limit);
 }
 
 const library = document.querySelector<HTMLElement>('[data-reading-library]');

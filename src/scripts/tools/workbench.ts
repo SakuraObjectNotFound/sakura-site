@@ -81,6 +81,59 @@ window.addEventListener('storage',e=>{if (!e.key || e.key===key) updateStar();})
 window.addEventListener('pageshow',()=>updateStar());
 updateStar();
 
+const guard = el<HTMLDialogElement>('leave');
+let dirty = false;
+function warn(event:BeforeUnloadEvent) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+function protect(active:boolean) {
+  dirty = active;
+  if (active) window.addEventListener('beforeunload',warn);
+  else window.removeEventListener('beforeunload',warn);
+}
+function confirmChange(label:string, action:()=>void) {
+  if (!dirty) {action();return;}
+  for (const b of guard.querySelectorAll<HTMLButtonElement>('[data-wb-save]')) {
+    const i=Number(b.dataset.wbSave);
+    const text=(i?revised:input).value;
+    b.hidden=!text;
+    b.onclick=()=>{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+      a.download=kind==='csv'?'input.txt':i?'revised.txt':'original.txt';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    };
+  }
+  const outputLink=el('downloads').querySelector('a');
+  el('result').hidden=!outputLink;
+  el('result').onclick=()=>outputLink?.click();
+  el('confirm').textContent=label;
+  el('confirm').onclick=()=>{guard.close();action();};
+  guard.showModal();
+}
+if (guard) {
+  protect(Boolean(input.value || revised?.value));
+  el('cancel').onclick=()=>guard.close();
+  guard.addEventListener('close',()=>{
+    if (guard.open) return;
+    guard.querySelectorAll('button:not(#wb-cancel)').forEach(b=>(b as HTMLButtonElement).onclick=null);
+  });
+  page.addEventListener('input',e=>{
+    if (e.target instanceof HTMLTextAreaElement) protect(Boolean(input.value || revised?.value));
+  });
+  window.addEventListener('click',event=>{
+    if (!dirty || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const a=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!a || a.target==='_blank' || a.hasAttribute('download') || !/^https?:$/.test(a.protocol)) return;
+    if (a.pathname===location.pathname && a.search===location.search && a.hash) return;
+    event.preventDefault();
+    event.stopPropagation();
+    confirmChange(tr('确认离开','Leave this page'),()=>{protect(false);a.click();});
+  },true);
+}
+
 async function processInput() {
   reset();
   const seq = current;
@@ -152,21 +205,28 @@ page.querySelectorAll<HTMLInputElement>('[data-open]').forEach(picker=>{
     const file=picker.files?.[0];
     if (!file) return;
     picker.value='';
-    reset();
-    const seq=current;
+    const seq=++current;
     try {
       if (file.size>maxBytes) throw oversized();
       const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
       if (seq!==current) return;
       if (text.includes('\u0000')) throw new Error();
-      target.value=text;
-      say(tr('文件已读取。','File opened.'));
+      const apply=()=>{
+        if (seq!==current) return;
+        reset();
+        target.value=text;
+        protect(Boolean(input.value || revised?.value));
+        say(tr('文件已读取。','File opened.'));
+      };
+      if (target.value || copiedText) confirmChange(tr('替换为文件内容','Use file contents'),apply);
+      else apply();
     } catch (error) {
       if (seq===current) say(error instanceof UserError?error.message:tr('请选择 UTF-8 文本文件。','Choose a UTF-8 text file.'),true);
     }
   };
 });
-el('sample').onclick=()=>{
+el('sample').onclick=()=>confirmChange(tr('替换为示例','Replace with sample'),()=>{
+  protect(false);
   reset();
   if (pdf) {pdf.sample();return;}
   if (kind==='qr') input.value='https://example.org/';
@@ -181,12 +241,13 @@ el('sample').onclick=()=>{
       : JSON.stringify([Object.fromEntries(fields.map((key,i)=>[key,row[i]]))],null,2);
   }
   void processInput();
-};
+});
 function clearAll() {
+  protect(false);
   reset();
   pdf?.clear();
   if (input) input.value='';
   if (revised) revised.value='';
 }
-el('clear').onclick=()=>{clearAll();input?.focus();};
+el('clear').onclick=()=>confirmChange(tr('确认清空','Clear text'),()=>{clearAll();input?.focus();});
 window.addEventListener('pagehide',clearAll);

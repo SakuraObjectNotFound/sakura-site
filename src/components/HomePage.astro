@@ -90,7 +90,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    <div>
     <section class="feed" id="recent-posts">
      <div class="section-row"><h2>{t('近期更新','Recent posts')}</h2>
-      <div class="feed-tabs">{[t('全部','All'),t('技术','Tech'),'AI',t('储能','Energy')].map((label,i)=><button type="button" data-feed={['all','tech','ai','energy'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+      <div class="feed-tabs">{[t('精选','Picks'),t('技术','Tech'),'AI',t('储能','Energy')].map((label,i)=><button type="button" data-feed={['all','tech','ai','energy'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
      </div>
      {recent.map((post,i)=>{
        const ai=!!post.data.ai;
@@ -108,7 +108,11 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
         <button type="button" hidden data-quick-save={'blog:'+slug} aria-label={t('收藏文章','Save article')} aria-pressed="false"><Icon name="bookmark" size={18}/></button>
        </article>
      })}
-     <a class="feed-more" href={root+'blog/'} data-more-feed>{t('浏览更多技术文章','More tech articles')} →</a>
+     <nav class="feed-more" aria-label={t('继续浏览','Browse more')}>
+       <a href={root+'blog/'} data-more-feed="tech">{t('技术文章','Tech articles')} →</a>
+       <a href={root+'ai/'} data-more-feed="ai">{t('AI 专栏','AI Desk')} →</a>
+       <a href={root+'energy/'} data-more-feed="energy">{t('储能教程','Energy')} →</a>
+     </nav>
     </section>
     <section class="book-strip">
      <div class="section-row"><h2>{t('阅读室','Reading Room')}</h2><a href={root+'reading/'}>{t('浏览全部','See all')} →</a></div>
@@ -219,13 +223,12 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    if(browsing)switcher.hash=feed.id;
    else if(switcher.hash==='#'+feed.id)switcher.hash='';
  });
- const more=document.querySelector<HTMLAnchorElement>('[data-more-feed]')!;
+ const more=document.querySelectorAll<HTMLAnchorElement>('[data-more-feed]');
  function showFeed(tab:HTMLButtonElement){
    tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));
    const filter=tab.dataset.feed;
    document.querySelectorAll<HTMLElement>('.feed-row').forEach((row,i)=>row.hidden=filter==='all'?i>3:row.dataset.type!==filter);
-   more.href=(zh?'/zh/':'/')+(filter==='energy'?'energy/':filter==='ai'?'ai/':'blog/');
-   more.textContent=(filter==='energy'?(zh?'储能专题全部教程':'All energy lessons'):filter==='ai'?(zh?'更多 AI 内容':'More from AI Desk'):(zh?'浏览更多技术文章':'More tech articles'))+' →';
+   more.forEach(link=>link.hidden=filter!=='all'&&link.dataset.moreFeed!==filter);
  }
  function restoreFeed(){
    const filter=new URLSearchParams(location.search).get('feed');

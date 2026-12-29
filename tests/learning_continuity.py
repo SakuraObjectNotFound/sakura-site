@@ -156,3 +156,150 @@ class LearningContinuity(unittest.TestCase):
         expect(zh.locator('#mail-lab [aria-pressed=true]')).to_have_count(0)
         expect(zh.locator('#mail-lab [role=status]')).to_be_empty()
         expect(zh.locator('[data-lesson-done]')).to_be_checked()
+
+    def test_deleted_draft_on_clean_and_edited_tabs(self):
+        context = self.browser.new_context(viewport={'width':390,'height':844}, reduced_motion='reduce')
+        self.addCleanup(context.close)
+        context.route('**/api/community/**', lambda route: route.abort())
+        self.page = p = context.new_page()
+        shelf = context.new_page()
+        editor = self.editor('/zh/ai/lab/code/?path=java#uptime/java')
+        key = 'sakura:code:v1:uptime:java'
+        temp = 'sakura:tab-code:v1:uptime:java'
+        for dirty in (False, True):
+            self.save_code('// old')
+            if dirty:
+                self.type_code('// new edit')
+                p.locator('#lab-task').select_option('net-change')
+            shelf.goto(self.base + '/account/#shelf')
+            shelf.once('dialog', lambda dialog: dialog.accept())
+            shelf.locator('[data-draft-action=delete]').first.click()
+            expect(shelf.locator('[data-shelf-list] li')).to_have_count(0)
+            if dirty:
+                p.wait_for_function('k=>JSON.parse(sessionStorage.getItem(k))?.deleted',arg=temp)
+                p.locator('#lab-task').select_option('uptime')
+            expect(p.locator('#lab-saved')).to_contain_text('删除')
+            self.assertIsNone(p.evaluate('k=>localStorage.getItem(k)', key))
+            if not dirty:
+                self.assertIsNone(p.evaluate('k=>sessionStorage.getItem(k)', temp))
+                p.locator('#lab-task').select_option('net-change')
+                p.locator('#lab-task').select_option('uptime')
+                p.reload()
+                expect(editor).to_contain_text('solve')
+                self.assertIsNone(p.evaluate('k=>sessionStorage.getItem(k)', temp))
+            else:
+                self.assertNotIn('// old', p.evaluate('k=>sessionStorage.getItem(k)', temp))
+                p.reload()
+                expect(editor).to_have_text('// new edit')
+                expect(p.locator('#lab-conflict')).to_be_visible()
+                p.locator('#lab-save').click()
+                expect(p.locator('#lab-compare')).to_have_attribute('open', '')
+                self.assertIsNone(p.evaluate('k=>localStorage.getItem(k)', key))
+
+    def test_retry_course_progress(self):
+        p = self.page
+        editor = self.editor('/zh/ai/lab/code/?path=java#uptime/java')
+        p.evaluate("""() => {
+          const write = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(key,value) {
+            if (!window.okSave && key==='sakura:code-steps:v1') throw new DOMException('full','QuotaExceededError');
+            return write.call(this,key,value);
+          };
+        }""")
+        self.type_code(editor.inner_text().replace('return run;', 'return best;'))
+        p.locator('#lab-run').click()
+        retry = p.locator('#lab-retry-progress')
+        expect(retry).to_be_in_viewport(timeout=65000)
+        expect(p.locator('#lab-progress-status')).to_contain_text('仅本页')
+        p.locator('#lab-save-next').click()
+        expect(p.locator('#lab-code-status')).to_contain_text('代码已保存')
+        expect(retry).to_be_visible()
+        self.assertIsNone(p.evaluate("localStorage.getItem('sakura:next-step:v1:java')"))
+        p.evaluate('window.okSave=true')
+        retry.click()
+        expect(p.locator('#lab-progress-status')).to_contain_text('已保存')
+        p.goto(self.base + '/learn/#java')
+        expect(p.locator('#java [data-count]')).to_contain_text('1 / 3')
+        expect(p.locator('#java [data-continue]')).to_have_attribute('href','/ai/lab/code/?path=java#first-repeat/java')
+
+    def test_solo_discussion_and_shelf_language(self):
+        p = self.page
+        self.editor('/zh/ai/lab/code/?path=java#net-change/java')
+        self.save_code('// regular')
+        self.editor('/zh/ai/lab/code/?path=java&study=solo#net-change/java')
+        self.save_code('// solo')
+        for prefix in ('/zh',''):
+            p.goto(self.base + prefix + '/learn/#java')
+            p.locator('#java [data-solo]').check()
+            p.locator('#java [data-step=net-change] a[href$="#community"]').click()
+            p.locator('a[href*="path=java"][href*="net-change/java"]:visible').first.click()
+            expect(p.locator('#lab-solo')).to_be_visible()
+            expect(p.locator('#lab-solution')).to_be_hidden()
+            expect(p.locator('.cm-content')).to_have_text('// solo')
+        p.goto(self.base + '/zh/account/#shelf')
+        p.locator('[data-shelf-type]').select_option('solo')
+        p.locator('[data-shelf-query]').fill('001')
+        rows = p.locator('[data-shelf-list] li')
+        expect(rows).to_have_count(1)
+        for prefix in ('','/zh'):
+            p.locator('.lang-switch').click()
+            expect(p).to_have_url(self.base + prefix + '/account/#shelf')
+            expect(p.locator('[data-shelf-query]')).to_have_value('001')
+            expect(p.locator('[data-shelf-type]')).to_have_value('solo')
+            expect(rows).to_have_count(1)
+            with p.expect_download() as event:
+                rows.locator('[data-draft-action=export]').click()
+            self.assertEqual(event.value.path().read_text(), '// solo')
+        p.locator('[data-shelf-clear]').click()
+        expect(rows).to_have_count(2)
+
+    def test_scratch_input_language(self):
+        p = self.page
+        entry = 'STATION-17\n2026'
+        self.editor('/zh/ai/lab/code/#scratch/py')
+        self.save_code('print(input())')
+        p.locator('#lab-stdin summary').click()
+        field = p.locator('#lab-input')
+        field.fill(entry)
+        p.locator('.lang-switch').click()
+        p.locator('#lab-switch-cancel').click()
+        expect(field).to_have_value(entry)
+        for prefix in ('','/zh'):
+            p.locator('.lang-switch').click()
+            p.locator('#lab-switch-keep').click()
+            expect(p).to_have_url(self.base + prefix + '/ai/lab/code/#scratch/py')
+            expect(field).to_have_value(entry)
+            self.assertNotIn('STATION-17', p.evaluate("JSON.stringify([localStorage,sessionStorage,location.href])"))
+        p.locator('.lang-switch').click()
+        p.locator('#lab-switch-drop').click()
+        expect(p).to_have_url(self.base + '/ai/lab/code/#scratch/py')
+        expect(field).to_have_value('')
+        expect(p.locator('.cm-content')).to_have_text('print(input())')
+
+    def test_estimate_and_short_mail(self):
+        p = self.page
+        p.set_viewport_size({'width':320,'height':568})
+        p.goto(self.base + '/zh/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max')
+        form = p.locator('[data-cost]')
+        for count,total in [('100','1.46304'),('300','4.38912')]:
+            form.locator('input').last.fill(count)
+            p.locator('.lang-switch').click()
+            expect(form.locator('input').last).to_have_value(count)
+            expect(form.locator('output')).to_have_text('≈ USD ' + total)
+        form.locator('[type=reset]').click()
+        expect(form.locator('input').last).to_have_value('1')
+        for prefix in ('','/zh'):
+            p.goto(self.base + prefix + '/blog/ai-prompt-acceptance/#mail-lab')
+            answer = p.locator('[data-answer=pending]')
+            expect(answer).to_be_in_viewport(ratio=1)
+            self.assertLessEqual(answer.bounding_box()['y'] + answer.bounding_box()['height'],508)
+            answer.click()
+            follow = p.locator('[data-mail-next]')
+            expect(follow).to_be_in_viewport(ratio=1)
+            self.assertLessEqual(follow.bounding_box()['y'] + follow.bounding_box()['height'],508)
+            follow.click()
+            expect(p.locator('[data-mail]:visible b')).to_have_text('第二封邮件' if prefix else 'Email 2')
+            p.locator('[data-answer=confirmed]').click()
+            expect(p.locator('[data-mail-score]')).to_contain_text('2/2')
+            p.once('dialog', lambda dialog: dialog.accept())
+            p.locator('[data-mail-clear]').click()
