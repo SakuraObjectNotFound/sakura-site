@@ -1,0 +1,180 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { postSlug } from '../utils';
+import { sections, sectionOf } from '../data/ai';
+import { terms, practiceLink, publisher } from '../data/ai-resources';
+import { isRecord } from '../data/series.mjs';
+import { exercises } from '../lab/exercises';
+import LabLinks from './LabLinks.astro';
+interface Props { lang:'zh'|'en'; posts:Array<CollectionEntry<'blog'>|CollectionEntry<'blogZh'>> }
+const {lang,posts}=Astro.props;
+const zh=lang==='zh';
+const t=(a:string,b:string)=>zh?a:b;
+const prefix=zh?'/zh':'';
+const opposite=await getCollection(zh?'blog':'blogZh',({data})=>!data.draft && !!data.ai);
+const pairs=new Map(opposite.map(p=>[postSlug(p),p.data]));
+const tasks=exercises(zh,false);
+const items=posts.flatMap(p=>{
+  const slug=postSlug(p);
+  const ai=p.data.ai;
+  if(!ai || isRecord(slug))return [];
+  const translated=pairs.get(slug)!;
+  const kind=sectionOf(ai);
+  const news=ai.kind==='news'?ai:undefined;
+  const source=news?publisher(news.publisher):'';
+  const date=(news?.eventDate ?? p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10);
+  const exercise=tasks.find(row=>row.article===slug);
+  const action=practiceLink(slug)||(exercise?'/ai/lab/code/#'+exercise.id:'');
+  const extra=[translated.title,translated.description,...p.data.tags,...translated.tags,...(terms[slug]??[]),slug,sections[kind].zh,sections[kind].en].join(' ');
+  return [{slug,kind,date,source,url:news?.source,action,extra,title:p.data.title,summary:p.data.description}];
+}).sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
+const sources=[...new Set(items.flatMap(item=>item.source?[item.source]:[]))].sort();
+const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
+---
+<section class="resources" data-resources>
+  <div class="filters" data-filter-bar hidden>
+    <label class="query">{t('查资料','Find resources')}
+      <input type="search" autocomplete="off" maxlength="160" data-query placeholder={t('试试 RAG、MCP、上下文、Google','Try RAG, MCP, context or Google')}/>
+    </label>
+    <label>{t('栏目','Section')}
+      <select data-section><option value="">{t('全部栏目','All sections')}</option>
+        {Object.entries(sections).map(([key,v])=><option value={key}>{v[lang]}</option>)}
+      </select>
+    </label>
+    <label>{t('情报来源','News source')}
+      <select data-source><option value="">{t('不限来源','Any source')}</option>
+        {sources.map(v=><option>{v}</option>)}
+      </select>
+    </label>
+    <label>{t('月份','Month')}
+      <select data-month><option value="">{t('全部时间','All dates')}</option>
+        {months.map(v=><option>{v}</option>)}
+      </select>
+    </label>
+    <div class="row">
+      <label><input type="checkbox" data-hands/> {t('只看带互动练习的资料','With interactive exercises')}</label>
+      <button data-clear type="button">{t('清除筛选','Clear filters')}</button>
+    </div>
+  </div>
+  <div class="index-title">
+    <h2 data-total role="status" aria-live="polite">{t('全部资料','All resources')} · {items.length}</h2>
+    <span>{t('情报按事件日期，其他资料按最近更新日期。','News uses event dates. Other entries use the latest update.')}</span>
+  </div>
+  <p data-empty hidden>{t('没有符合条件的资料。试试更短的关键词，或清除筛选。','No matches. Try a shorter term or clear the filters.')}</p>
+  <div data-list>
+    {items.map(item=><article data-item data-topic={item.kind} data-publisher={item.source} data-period={item.date.slice(0,7)} data-extra={item.extra}>
+      <div class="meta"><time datetime={item.date}>{item.date}</time><span>{sections[item.kind][lang]}</span></div>
+      <div>
+        <h3><a href={prefix+'/blog/'+item.slug+'/'}>{item.title}</a></h3>
+        <p>{item.summary}</p>
+        {(item.source||item.action)&&<div class="actions">
+          {item.source&&<a href={item.url} target="_blank" rel="noopener noreferrer">{t('原文','Source')} · {item.source} ↗</a>}
+          {item.action&&<a class="try" data-try href={prefix+item.action}>{t('动手练习','Try the exercise')} →</a>}
+        </div>}
+      </div>
+    </article>)}
+  </div>
+  <button data-more type="button" hidden>{t('再看 12 篇','Show 12 more')}</button>
+  <div class="samples"><h2>{t('按原始样本对比','Compare original samples')}</h2>
+    <LabLinks {lang} {posts} />
+  </div>
+</section>
+<script>
+  import {handOffSearch,readSearch,saveSearch} from '../scripts/search-state';
+  const library=document.querySelector<HTMLElement>('[data-resources]');
+  if(library){
+    const get=<T extends HTMLElement>(attr:string)=>library.querySelector<T>('[data-'+attr+']')!;
+    const field=get<HTMLInputElement>('query');
+    const topic=get<HTMLSelectElement>('section');
+    const source=get<HTMLSelectElement>('source');
+    const month=get<HTMLSelectElement>('month');
+    const hands=get<HTMLInputElement>('hands');
+    const more=get<HTMLButtonElement>('more');
+    const zh=document.documentElement.lang.startsWith('zh');
+    const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().trim();
+    const rows=[...library.querySelectorAll<HTMLElement>('[data-item]')].map(el=>({
+      el,text:normalize(el.textContent+' '+el.dataset.extra),practice:!!el.querySelector('[data-try]')
+    }));
+    const saved=readSearch();
+    const url=new URL(location.href);
+    const [pub,when,practical]=(saved.filters||'').split('|');
+    const select=(el:HTMLSelectElement,value:string|null|undefined)=>{
+      if([...el.options].some(o=>o.value===value))el.value=value!;
+    };
+    field.value=saved.query||'';
+    select(topic,saved.scope??url.searchParams.get('section'));
+    select(source,pub);
+    select(month,when??url.searchParams.get('month'));
+    hands.checked=practical==='yes';
+    let limit=Math.max(12,saved.limit||0);
+    function state(){
+      return {query:field.value,scope:topic.value,filters:[source.value,month.value,hands.checked?'yes':''].join('|'),limit};
+    }
+    function render(){
+      const words=normalize(field.value).split(/\s+/).filter(Boolean);
+      let count=0;
+      for(const {el,text,practice} of rows){
+        const d=el.dataset;
+        const ok=(!topic.value||d.topic===topic.value)&&(!source.value||d.publisher===source.value)
+          &&(!month.value||d.period===month.value)&&(!hands.checked||practice)&&words.every(w=>text.includes(w));
+        if(ok)count++;
+        el.hidden=!ok||count>limit;
+      }
+      get('total').textContent=zh?'找到 '+count+' 篇资料':count+' '+(count===1?'resource':'resources');
+      get('empty').hidden=!!count;
+      more.hidden=limit>=count;
+      saveSearch(state());
+    }
+    get('filter-bar').hidden=false;
+    const reset=()=>{limit=12;render()};
+    field.addEventListener('input',e=>{if(!(e as InputEvent).isComposing)reset()});
+    field.addEventListener('compositionend',reset);
+    topic.addEventListener('change',()=>{if(topic.value!=='news')source.value='';reset()});
+    source.addEventListener('change',()=>{if(source.value)topic.value='news';reset()});
+    for(const ctrl of [month,hands])ctrl.addEventListener('change',reset);
+    get('clear').addEventListener('click',()=>{
+      field.value=topic.value=source.value=month.value='';
+      hands.checked=false;reset();field.focus();
+    });
+    more.addEventListener('click',()=>{
+      const first=limit;limit+=12;render();
+      library.querySelectorAll<HTMLAnchorElement>('[data-item]:not([hidden]) h3 a')[first]?.focus();
+    });
+    handOffSearch('a[data-language-switch]',state,()=>!field.value||confirm(zh?'无法传递搜索词。清空后切换语言？':'Your search cannot be transferred. Switch languages and clear it?'));
+    render();
+  }
+</script>
+<style>
+  .resources{margin-top:20px;color:var(--desk-text);min-width:0}
+  .resources [hidden]{display:none}
+  .filters{padding:16px 18px 8px;display:grid;grid-template-columns:2fr 1.1fr 1fr .85fr;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:12px;gap:6px 14px}
+  label{min-width:0;color:var(--desk-text);font:600 14px/1.6 var(--desk-sans)}
+  select,input[type=search],button{background:var(--desk-bg);color:var(--desk-ink);font:400 15px/1.45 var(--desk-sans);border:1px solid var(--desk-line);border-radius:8px;min-height:44px;padding:8px 10px}
+  select,input[type=search]{display:block;width:100%;margin-top:4px;font-size:16px}
+  .row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+  .row label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}
+  input[type=checkbox]{accent-color:var(--desk-green);width:17px;height:17px}
+  button{cursor:pointer;color:var(--desk-green);font-weight:600}
+  button:hover{border-color:currentColor}
+  [data-clear]{padding-inline:0;border:0;background:transparent;font-size:14px}
+  .index-title,.actions,.meta{display:flex;flex-wrap:wrap;column-gap:16px;align-items:center}
+  .index-title{margin:26px 0 8px;justify-content:space-between}
+  h2{font-size:20px;margin:0;color:var(--desk-ink)}
+  .meta,.index-title span{color:var(--desk-dim);font-size:14px}
+  .meta{flex-direction:column;align-items:flex-start;gap:4px;font-variant-numeric:tabular-nums}
+  article{display:grid;grid-template-columns:145px minmax(0,1fr);padding:18px 0;gap:6px 20px;border-top:1px solid var(--desk-line)}
+  h3{margin:0;font:650 19px/1.45 var(--desk-sans)}
+  h3 a{color:var(--desk-ink);text-decoration:none}
+  h3 a:hover{text-decoration:underline}
+  p{max-width:76ch;margin:6px 0 0;font:15px/1.65 var(--desk-sans)}
+  .actions a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;color:var(--desk-green)}
+  .actions .try{color:var(--desk-red);font-weight:600}
+  .samples{margin-top:26px;border-top:2px solid var(--desk-line);padding-top:20px}
+  @media(max-width:840px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.query{grid-column:1/-1}}
+  @media(max-width:640px){
+    .filters{padding:10px 12px 4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+    .query,.filters label:nth-child(2){grid-column:1/-1}
+    article{grid-template-columns:minmax(0,1fr);padding:14px 0}.meta{flex-direction:row;gap:10px}
+    h3{font-size:17px}.index-title span{font-size:13px}
+  }
+</style>

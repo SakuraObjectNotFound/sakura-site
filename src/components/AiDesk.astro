@@ -1,5 +1,8 @@
 ---
 import Icon from './Icon.astro';
+import AiTasks from './AiTasks.astro';
+import AiLibrary from './AiLibrary.astro';
+import { library, terms, practiceLink, publisher } from '../data/ai-resources';
 import '../styles/directories.css';
 import { exercises } from '../lab/exercises';
 import { problemCount } from '../lab/problems';
@@ -20,13 +23,13 @@ const base = prefix + '/ai/';
 const label = (chinese: string, english: string) => zh ? chinese : english;
 const desk = label('AI 专栏', 'AI Desk');
 const current = view && Object.hasOwn(sections, view) ? view as Section : undefined;
-const title = current ? sections[current][lang] : desk;
-const intro = current ? sections[current].intro[lang] : label('新模型又刷屏了？先找原文，再拆术语，最后拿手头的一件小事考考它。', 'Another model all over your feed? Find the source, unpack the jargon and give it one real task from your desk.');
+const title = view==='library' ? library[lang] : current ? sections[current][lang] : desk;
+const intro = view==='library' ? library.intro[lang] : current ? sections[current].intro[lang] : label('读最新发布，查术语，选一件工作里的小事动手试。','Read recent releases, look up a term or try a task from your own work.');
 const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !!data.ai);
 const news = posts.flatMap(post => {
   const item = post.data.ai;
   if (item?.kind !== 'news') return [];
-  return [{ ...item, record: isRecord(postSlug(post)), day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
+  return [{ ...item, publisher:publisher(item.publisher), slug:postSlug(post), record: isRecord(postSlug(post)), day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
 }).sort((a, b) => b.day.localeCompare(a.day) || a.href.localeCompare(b.href));
 const byMonth = new Map<string, typeof news>();
 for (const item of news) {
@@ -51,6 +54,7 @@ const groups = topics.map(topic => ({
 const tabIcons = {news:'newspaper',glossary:'book-open',handbook:'bookmark',lab:'square-terminal',roles:'list-checks',guides:'lightbulb'};
 const tabs = [
   { icon:'blocks', path: base, title: label('概览', 'Overview'), active: !view },
+  { icon:'search', path:base+'library/', title:library[lang], active:view==='library' },
   ...Object.entries(sections).map(([key, item]) => ({ icon:tabIcons[key as keyof typeof tabIcons], path: base + key + '/', title: item[lang], active: view === key })),
 ];
 const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => ({
@@ -63,6 +67,7 @@ const latestMonth = highlights[0]?.day.slice(0, 7);
 const otherHeadlines = highlights.filter(item => item.day.startsWith(latestMonth ?? '')).slice(1, 10);
 const count=exercises(lang==='zh',false).filter(q=>q.target).length;
 const latest = highlights[0];
+const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
 ---
 <BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
   <div class="shell ai-desk">
@@ -75,11 +80,42 @@ const latest = highlights[0];
       {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}><Icon name={tab.icon} size={16}/>{tab.title}</a>)}
       <a href={base + "codex-reset/"}><Icon name="clock-3" size={16}/>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
+    <nav class="mobile-sections" aria-label={desk}>
+      {tabs.slice(0,2).map(tab=><a href={tab.path} aria-current={tab.active?'page':undefined}>{tab.title}</a>)}
+      <details>
+        <summary>{label('更多栏目','More')}</summary>
+        <div>
+          {tabs.slice(2).map(tab=><a href={tab.path} aria-current={tab.active?'page':undefined}>{tab.title}</a>)}
+          <a href={base+'codex-reset/'}>{label('Codex 重置追踪','Codex reset tracker')}</a>
+        </div>
+      </details>
+    </nav>
+    {view==='library' && <AiLibrary {lang} {posts}/>}
+    {!view && <div class="desk-overview">
+      <section>
+        <h2>{label('最新情报', 'Latest reports')}</h2>
+        {latest && <article class="desk-lead">
+          <p class="desk-meta"><time datetime={latest.day}>{latest.day}</time> · <a href={latest.source} rel="noopener noreferrer" target="_blank">{latest.publisher} ↗</a></p>
+          <h3><a href={latest.href}>{latest.title}</a></h3>
+          <p>{latest.description}</p>
+          {practiceLink(latest.slug)&&<a class="lead-action" href={prefix+practiceLink(latest.slug)}>{label('动手试一遍','Try the exercise')} →</a>}
+        </article>}
+        {highlights.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
+        <a class="desk-more" href={base + 'news/'}>{label('查看完整时间线', 'Open the full timeline')} →</a>
+      </section>
+      <AiTasks {lang}/>
+    </div>}
+    {!view && <>
+      <a class="desk-lookup" href={base+'library/'}>
+        <Icon name="search" size={20}/><span><strong>{library[lang]}</strong>　{label('共 '+articleCount+' 篇，按关键词、来源和月份查找',articleCount+' articles. Filter by term, source or month.')}</span><span aria-hidden="true">→</span>
+      </a>
+      <h2 class="workshop-title">{label('练习与学习路线','Practice and learning paths')}</h2>
+    </>}
     {(!view || view==='lab' || view==='guides') && <nav class="lab-paths" aria-label={label('学习路线','Learning paths')}>
       <a href={prefix+'/learn/#ai'}>{label('第一次学 AI · 从邮件开始','New to AI? Start with an email')} →</a>
       <a href={prefix+'/learn/#practice'}>{label('AI 专项练习 · '+count+' 道代码题与配套文章','AI practice · '+count+' coding tasks with reading')} →</a>
     </nav>}
-    {(!view||view==='glossary') && <section class="topic-path">
+    {view==='glossary' && <section class="topic-path">
       <strong><Icon name="flask-conical" size={18}/> {label('读懂 RAG','Explore RAG')}</strong>
       <div>
         <a href={prefix+'/blog/ai-search-to-answer/'}>01　{label('看原理','Read the guide')}</a>
@@ -94,29 +130,16 @@ const latest = highlights[0];
         ['lab/algorithms/', 'code-xml', label('算法题库','Algorithm practice'), label('按题型与难度练习','Choose by topic and level')],
       ].map(([path,icon,name,hint]) => <a href={base + path}><Icon name={icon} size={21}/><span><strong>{name}</strong><small>{hint}</small></span><Icon name="chevron-right" size={15}/></a>)}
     </nav>}
-    {!view && <div class="desk-overview">
-      <section>
-        <h2>{label('近期 AI 情报', 'Recent developments')}</h2>
-        {latest && <article class="desk-lead">
-          <p class="desk-meta"><time datetime={latest.day}>{latest.day}</time> · {latest.publisher}</p>
-          <h3><a href={latest.href}>{latest.title}</a></h3>
-          <p>{latest.description}</p>
-        </article>}
-        {highlights.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
-        <a class="desk-more" href={base + 'news/'}>{label('查看完整时间线', 'Open the full timeline')} →</a>
-      </section>
-      <section class="desk-learn">
-        <h2>{label('从一个任务开始', 'Start with a task')}</h2>
-        {groups.map(group => <div>
-          <a class="desk-topic" href={base + 'guides/#' + group.key}>{group.title}</a>
-          <p><a href={prefix + '/blog/' + postSlug(group.entries[0]) + '/'}>{group.entries[0].data.title}</a></p>
-        </div>)}
-        <a class="desk-more" href={base + 'guides/'}>{label('浏览全部教程', 'Browse all guides')} →</a>
-      </section>
-    </div>}
+    {!view && <section class="desk-learn">
+      <h2>{label('按主题读教程','Guides by topic')}</h2>
+      <div>{groups.map(group=><a href={base+'guides/#'+group.key}>{group.title} <span>{group.entries.length}</span></a>)}</div>
+    </section>}
     {!view && <section class="desk-shelves">
       {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]} · {item.posts.length}</a></h2><p>{item.intro[lang]}</p></div>)}
     </section>}
+    {view==='news' && <a class="desk-lookup" href={base+'library/?section=news'}>
+      <Icon name="search" size={20}/><span>{label('查找全部 '+highlights.length+' 篇情报，按来源或月份筛选','Search all '+highlights.length+' reports by source or month')}</span><span aria-hidden="true">→</span>
+    </a>}
     {(view === 'news' || view === 'lab') && <LabLinks {lang} posts={posts} />}
     {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
       <span class="lab-symbol" aria-hidden="true">{'</>'}</span>
@@ -131,9 +154,20 @@ const latest = highlights[0];
     </nav>}
     {(view === 'lab' || view === 'roles') && <AiPractice section={view} lang={lang} />}
     {shelf && <section class="desk-shelf-list">
-      {shelf.posts.map(post => <article class="desk-item">
-        <h2><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h2><p>{post.data.description}</p>
-      </article>)}
+      {view==='glossary'&&<nav class="term-index" aria-label={label('查术语','Find a term')}>
+        {shelf.posts.map(post=><a href={'#term-'+postSlug(post)}>{terms[postSlug(post)]?.[zh?0:1]??post.data.title}</a>)}
+      </nav>}
+      {shelf.posts.map(post=>{
+        const slug=postSlug(post),term=terms[slug],exercise=practiceLink(slug);
+        return <article class="desk-item" id={'term-'+slug}>
+          <h2>{term?term[zh?0:1]:<a href={prefix+'/blog/'+slug+'/'}>{post.data.title}</a>}</h2>
+          <p>{term?term[zh?2:3]:post.data.description}</p>
+          {(term||exercise)&&<div class="term-links">
+            {term&&<a href={prefix+'/blog/'+slug+'/'}>{post.data.title}</a>}
+            {exercise&&<a href={prefix+exercise}>{label('动手练习','Try it')} →</a>}
+          </div>}
+        </article>;
+      })}
     </section>}
     {(view === 'news' || view === 'guides') && <div class="desk-directory">
       <nav class="desk-index" aria-label={view === 'news' ? label('按月查阅', 'Jump to a month') : label('教程主题', 'Guide topics')}>
@@ -148,6 +182,7 @@ const latest = highlights[0];
           {entries.filter(item => !item.record).slice(0, 1).map(item => <article class="desk-item">
             <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
             <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
+            {practiceLink(item.slug)&&<a class="lead-action" href={prefix+practiceLink(item.slug)}>{label('动手练习','Try the exercise')} →</a>}
           </article>)}
           {month === latestMonth && otherHeadlines.map(item =>
             <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>
@@ -177,8 +212,8 @@ const latest = highlights[0];
   .ai-desk { padding-block: clamp(1.6rem, 3.5vw, 3rem); overflow-wrap: anywhere; }
   .desk-head h1 { margin: .35rem 0; font: 700 clamp(27px,3vw,35px)/1.25 var(--desk-sans); }
   .desk-head > p { max-width:76ch;color:var(--desk-dim);font-size:15px;margin:10px 0 16px; }
-  .desk-tabs { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--line-strong); }
-  .desk-tabs a { display: inline-block; padding-block: .6rem; color: var(--muted); text-decoration: none; }
+  .desk-tabs { display: flex; flex-wrap: wrap; gap:8px; }
+  .ai-desk .desk-tabs a { display:inline-flex;gap:6px;align-items:center;padding:8px 10px;color:var(--desk-text);text-decoration:none }
   .desk-tabs a[aria-current] { color: var(--accent); border-bottom: 3px solid currentColor; }
   .desk-overview, .desk-directory { display: grid; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 2rem; }
   .desk-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -194,11 +229,36 @@ const latest = highlights[0];
   .desk-meta, .desk-brief time { color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
   .desk-meta a { color: inherit; }
   .desk-brief { display: grid; grid-template-columns: 6rem 1fr; padding: .7rem 0; margin: 0; gap: .4rem; border-bottom: 1px solid var(--line); }
-  .desk-learn { padding: 1.2rem clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); }
-  .desk-learn > div, .desk-item { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .desk-learn p { margin: .2rem 0 0; }
-  .desk-topic, .desk-more, .desk-head > a { color: var(--accent); }
-  .desk-topic { font-size: .85rem; }
+  .desk-learn{padding:14px 0;border-top:1px solid var(--desk-line)}
+  .desk-item{padding:1rem 0;border-bottom:1px solid var(--desk-line);scroll-margin-top:calc(var(--bar) + 18px)}
+  .desk-learn>div,.term-index,.term-links{display:flex;gap:2px 20px;flex-wrap:wrap}
+  .desk-learn>div a,.term-index a,.term-links a,.lead-action{display:inline-flex;align-items:center;min-height:44px;color:var(--desk-green);font:600 15px/1.45 var(--desk-sans)}
+  .desk-learn>div span{color:var(--desk-dim);margin-left:6px}
+  .term-index{padding:12px 0;border-bottom:1px solid var(--desk-line)}
+  .term-links a:first-child{font-weight:400;color:var(--desk-text)}
+  .desk-lookup{display:flex;align-items:center;gap:14px;padding:17px 20px;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:12px;color:var(--desk-ink);font:15px/1.65 var(--desk-sans);text-decoration:none;margin:22px 0}
+  .desk-lookup span:first-of-type{flex:1;min-width:0}
+  .desk-lookup:hover{border-color:var(--desk-green)}
+  .desk-lookup strong{color:var(--desk-green);font-size:17px}
+  .ai-desk .workshop-title{margin:28px 0 16px;font-size:22px}
+  .desk-overview .desk-lead h3{font-size:clamp(22px,2.4vw,30px);line-height:1.4}
+  .desk-overview .desk-lead{padding:12px 0 14px}
+  .desk-overview .desk-brief{font-size:15px}
+  .desk-overview .desk-lead>p:not(.desk-meta){font:15px/1.7 var(--desk-sans);color:var(--desk-text)}
+  .ai-desk .desk-tabs{column-gap:8px}
+  .ai-desk .desk-tabs a{min-height:44px}
+  .desk-more,.desk-head>a{color:var(--accent)}
+  .mobile-sections{display:none}
+  @media(max-width:780px){
+    .ai-desk nav.desk-tabs{display:none}
+    .mobile-sections{display:flex;align-items:flex-start;position:relative;gap:7px;margin-bottom:14px}
+    .mobile-sections :is(a,summary){text-align:center;border:1px solid var(--desk-line);border-radius:9px;padding:11px 9px;min-height:44px;cursor:pointer;text-decoration:none;font:600 14px/20px var(--desk-sans);color:var(--desk-text)}
+    .mobile-sections [aria-current],.mobile-sections details[open] summary{color:var(--desk-red);background:var(--desk-tint)}
+    .mobile-sections details{flex:1}
+    .mobile-sections details div{position:absolute;top:calc(100% + 5px);inset-inline:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:10px;z-index:5;padding:10px;max-height:60dvh;overflow:auto}
+    .desk-overview .desk-brief{grid-template-columns:minmax(0,1fr);gap:2px}
+    .desk-lookup{padding:12px}
+  }
   .desk-more { display: inline-block; margin-top: 1.15rem; }
   .desk-index { align-self: start; display: grid; gap: .35rem; }
   .desk-shelves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; margin-top: 2rem; }
@@ -218,3 +278,17 @@ const latest = highlights[0];
     .desk-index h2 { flex-basis: 100%; }
   }
 </style>
+<script>
+  const menu=document.querySelector<HTMLDetailsElement>('.mobile-sections details');
+  if(menu){
+    document.addEventListener('pointerdown',event=>{
+      if(!menu.contains(event.target as Node))menu.open=false;
+    });
+    menu.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){menu.open=false;menu.querySelector('summary')?.focus()}
+    });
+    menu.addEventListener('focusout',event=>{
+      if(event.relatedTarget && !menu.contains(event.relatedTarget as Node))menu.open=false;
+    });
+  }
+</script>

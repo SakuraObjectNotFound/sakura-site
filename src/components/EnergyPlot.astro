@@ -100,11 +100,19 @@ const minutes=['00','15','30','45','60'];
  {id==='market-17'&&<PowerTrace unit="kW" points times={['03','08','21','29']} floor={650} data={[800,780,740,680]} label={t('四个候选需量值 · 横轴按日期列出，间隔不按比例','Four possible peaks by day of month · spacing not to scale')}/>}
 </figure>}
 <script>
+ import { inlineState } from '../scripts/inline-switch';
  const plot=document.querySelector<HTMLElement>('#energy-plot');
  if(plot){
    const section=document.querySelectorAll('.prose h2')[Number(plot.dataset.section)-1];
    section?.after(plot);
    const cells=plot.querySelectorAll<HTMLButtonElement>('button[data-col]');
+   const receipts=[...plot.querySelectorAll<HTMLInputElement>('.receipts input')];
+   if(receipts.length){
+     const checked=inlineState('receipts',()=>receipts.map(input=>input.checked));
+     if(Array.isArray(checked)&&checked.length===receipts.length&&checked.every(value=>typeof value==='boolean')){
+       receipts.forEach((input,i)=>input.checked=checked[i]);
+     }
+   }
    const level=[0,0,0,0,0,0];
    const zh=document.documentElement.lang.startsWith('zh');
    function paint(){
@@ -126,5 +134,13 @@ const minutes=['00','15','30','45','60'];
    plot.querySelectorAll<HTMLButtonElement>('[data-plan]').forEach(button=>button.onclick=()=>{
       level.splice(0,level.length,...button.dataset.plan!.split(',').map(Number));paint();
    });
+   if(cells.length){
+     const saved=inlineState('schedule',()=>level);
+     if(Array.isArray(saved)&&saved.length===level.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=4)
+       && saved.reduce((sum,n)=>sum+n,0)<=16){
+       level.splice(0,level.length,...saved);
+       paint();
+     }
+   }
  }
 </script>

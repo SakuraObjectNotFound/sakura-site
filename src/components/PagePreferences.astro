@@ -40,6 +40,27 @@
     };
     document.addEventListener('pointerdown', keepStudy, true);
     document.addEventListener('click', keepStudy, true);
+    const activities = '#mail-lab, #experiment, #retrieval, #energy-check, #energy-plot, #energy-recap, #article-exercise';
+    let lastActivity;
+    const rememberActivity = event => {
+      const node = event.target instanceof Element && event.target.closest(activities);
+      if (node) lastActivity = node;
+    };
+    if (/^\/(zh\/)?blog\/.+/.test(location.pathname)) {
+      for (const name of ['pointerdown','focusin','input']) document.addEventListener(name, rememberActivity, true);
+    }
+    function visibleActivity() {
+      const top = document.querySelector('.site-header')?.offsetHeight || 0;
+      const bottom = innerHeight - (document.querySelector('.phone-bar')?.offsetHeight || 0);
+      const candidates = [...document.querySelectorAll(activities)].flatMap(node => {
+        const rect = node.getBoundingClientRect();
+        const visible = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+        if (visible < 40 || node.matches('details:not([open])')) return [];
+        return [{node, visible}];
+      });
+      return candidates.find(c => c.node === lastActivity)?.node ??
+        candidates.sort((a,b) => b.visible - a.visible)[0]?.node;
+    }
     document.addEventListener('click', event => {
       const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
       if (!link) return;
@@ -50,8 +71,7 @@
       }
       const prose = document.querySelector('article .prose');
       const sharedCase = target.hash.startsWith('#case-') && document.getElementById(target.hash.slice(1));
-      const lab = [...document.querySelectorAll('#mail-lab, #experiment, #retrieval, #energy-check, #energy-plot, #energy-recap')]
-        .find(node => node.getBoundingClientRect().top < innerHeight / 2 && node.getBoundingClientRect().bottom > 100);
+      const lab = prose && visibleActivity();
       const gps = document.querySelector('#experiment[data-lab="gps-four-satellites"]');
       if (gps && location.hash === '#experiment' && (gps.hidden || document.readyState !== 'complete')) target.hash = 'experiment';
       else if (prose && lab) target.hash = lab.id;

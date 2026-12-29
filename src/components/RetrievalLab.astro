@@ -38,6 +38,7 @@ const rows = [
  </div>
 </section>
 <script>
+ import { keepRanges } from '../scripts/inline-switch';
  const lab=document.querySelector<HTMLElement>('#retrieval');
  if(lab){
   const anchor=document.getElementById('case-ai-glossary-rag-with-receipts');
@@ -72,7 +73,9 @@ const rows = [
    });
    document.getElementById('retrieval-note')!.textContent=notes[k-1];
   }
+  keepRanges([range]);
   range.addEventListener('input',update);
+  window.addEventListener('pageshow',update);
   update();
   if(location.hash==='#retrieval')requestAnimationFrame(()=>lab.scrollIntoView());
  }

@@ -51,7 +51,7 @@ const options = [
 </section>
 <script>
   import { mailKeys, mailProgress } from '../scripts/mail-progress';
-  import { languageLink, passStudyState, takeStudyState } from '../scripts/study-switch';
+  import { inlineState } from '../scripts/inline-switch';
   const mailLab = document.getElementById('mail-lab');
   if (mailLab) {
     const messages = [...mailLab.querySelectorAll<HTMLElement>('[data-mail]')];
@@ -74,11 +74,11 @@ const options = [
       return result.index;
     }
     let index = Math.max(0,renderScore());
-    const incoming=takeStudyState<number>('mail');
-    if(incoming===0||incoming===1)index=incoming;
-    document.addEventListener('click',event=>{
-      if(languageLink(event)?.hash==='#mail-lab')passStudyState('mail',index);
-    });
+    const incoming=inlineState('mail',()=>({
+      index, selected:choices.findIndex(choice=>choice.getAttribute('aria-pressed')==='true')
+    }));
+    const valid=incoming?.index===0||incoming?.index===1;
+    if(valid)index=incoming.index;
     messages.forEach((el,i)=>el.hidden=i!==index);
     toggle.textContent=messages[index].dataset.next!;
     function resetFeedback(){
@@ -110,8 +110,23 @@ const options = [
       next.hidden = true;
       for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
     }
+    function showAnswer(choice: HTMLButtonElement) {
+      select(choice);
+      const current = messages[index].dataset;
+      const ok = choice.dataset.answer === current.answerKey;
+      feedback.dataset.result = ok ? 'correct' : 'retry';
+      feedback.textContent = ok ? current.feedback! : choice.dataset.answer === 'assigned'
+        ? (zh ? '林琳接到的是核对海报的任务。试着只看印刷厂那一句。'
+            : 'Lin was asked to check the poster. Try the sentence about the printer.')
+        : current.hint!;
+      next.hidden=!ok||index!==0;
+      return ok;
+    }
     toggle.hidden = false;
     mailLab.querySelector<HTMLElement>('[role=group]')!.hidden = false;
+    if(valid && Number.isInteger(incoming.selected) && choices[incoming.selected] && read(mailKeys[index])){
+      showAnswer(choices[incoming.selected]);
+    }
     toggle.addEventListener('click', () => {
       messages[index].hidden = true;
       index = 1 - index;
@@ -126,22 +141,13 @@ const options = [
     };
     for (const choice of choices) {
       choice.addEventListener('click', () => {
-        select(choice);
-        const current = messages[index].dataset;
-        const ok = choice.dataset.answer === current.answerKey;
-        feedback.dataset.result = ok ? 'correct' : 'retry';
+        const ok = showAnswer(choice);
         const key=mailKeys[index];
         const last=read(key);
         const result=ok?'correct':last==='correct'||last==='review'?'review':'retry';
         try{localStorage.setItem(key,result);local.delete(key)}
         catch{local.set(key,result)}
         renderScore();
-        feedback.textContent = ok ? current.feedback! : choice.dataset.answer === 'assigned'
-          ? (mailLab!.dataset.lang === 'zh'
-              ? '林琳接到的是核对海报的任务。试着只看印刷厂那一句。'
-              : 'Lin was asked to check the poster. Try the sentence about the printer.')
-          : current.hint!;
-        next.hidden=!ok||index!==0;
         const tail=next.hidden?feedback:next;
         if(tail.getBoundingClientRect().bottom>innerHeight-72)tail.scrollIntoView({block:'nearest'});
       });

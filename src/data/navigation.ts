@@ -18,6 +18,7 @@ export function navigation(zh: boolean) {
     energy:item('energy/','lightbulb','储能与电力交易','Energy','储能 设备 电力交易 能源 云平台 MQTT SOC 电价 现货 电力市场 电网 光储 充放电 energy storage power trading electricity battery EMS BMS PCS'),
     blog:item('blog/','newspaper','技术文章','Tech','博客 技术 Java blog articles'),
     ai:item('ai/','sparkles','AI 专栏','AI','人工智能 资讯 AI Desk'),
+    aiLibrary:item('ai/library/','search','AI 资料库','AI Library','AI資料庫 AI resources 人工智能资料'),
     reading:item('reading/','book-open','阅读室','Reading','读书 文学 故事 library'),
     bank:item('ai/lab/algorithms/','code-xml','算法题库','Problems','算法 刷题 做题 练习 algorithms practice'),
     labs:item('labs/','flask-conical','对比实验','Labs','实验室 样本 experiments compare'),

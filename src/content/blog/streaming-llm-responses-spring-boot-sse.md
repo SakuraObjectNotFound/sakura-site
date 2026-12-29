@@ -17,6 +17,8 @@ Suppose a model takes eight seconds to finish an answer. Spring AI supplies a se
 
 Watch the two spaces on the first line. You should see `Spring AI 集成` arrive in pieces and then “完成” on a new line. If you see `SpringAI集成`, compare the raw response in the network panel with the page. The [SSE parsing rules](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation) remove one space immediately after the colon. A leading space in a raw string fragment can land in that position. Here we put the fragment inside a JSON `text` field.
 
+<div hidden data-reading-section="overview"></div>
+
 ## The shape of the solution
 
 The server keeps one HTTP response open. Each text fragment becomes an event. Fragments can span multiple tokens. Here is the complete event stream from the exercise.
@@ -38,6 +40,8 @@ Count the events separated by blank lines. There are five. The newline and “�
 
 SSE fits this one-way flow of text from server to browser. Consider WebSocket when both ends need to send messages at any time over the same connection.
 
+<div hidden data-reading-section="dependencies"></div>
+
 ## Dependencies
 
 For an existing project connecting to a provider, these are two dependency entries under Spring Boot 3.5.0 and Spring AI 1.0.0 dependency management. The local exercise uses WebFlux, embedded Tomcat and a local `ChatModel`. Leave the provider starter out of that exercise.
@@ -55,6 +59,8 @@ For an existing project connecting to a provider, these are two dependency entri
 
 `spring-boot-starter-webflux` brings Reactor. Do not add `spring-boot-starter-web` at the same time unless you intentionally want MVC; mixing both changes which stack auto-configures.
 
+<div hidden data-reading-section="chat-client"></div>
+
 ## ChatClient bean
 
 ```java
@@ -67,6 +73,8 @@ class ChatConfig {
   }
 }
 ```
+
+<div hidden data-reading-section="controller"></div>
 
 ## Streaming controller
 
@@ -109,6 +117,8 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 Use `curl.exe` if PowerShell resolves `curl` to an alias. `-N` disables curl's buffering. If everything appears at once, compare upstream and browser timestamps, then try the same request directly against the application.
 
+<div hidden data-reading-section="browser"></div>
+
 ## Browser client
 
 ```html
@@ -136,15 +146,21 @@ For an interruption, stop the app with Ctrl+C, restart with `java "-Dlab.mode=cu
 
 For a timing check, log `performance.now()` on entry to the message handler and just after updating `output.textContent`. Include the same fragment number in both entries. Record the screen, line up the send action with its log entry, then step through the frames to find the first visible letter. The log measures DOM updates. The recording’s frame rate limits the precision of the visibility estimate.
 
+<div hidden data-reading-section="mvc"></div>
+
 ## If you must stay on Spring MVC
 
 An existing Spring MVC application can keep the `Flux<ServerSentEvent<Fragment>>` return type and `text/event-stream` mapping above. With Reactor available, Spring MVC adapts the multi-value stream to an asynchronous response. Let the framework manage the subscription.
 
 The initial servlet thread can return while the application waits for more text. Actual response writes can still block. Spring MVC schedules them on an `AsyncTaskExecutor`. Test executor queue depth, concurrency limits and async timeouts with slow clients.
 
+<div hidden data-reading-section="proxies"></div>
+
 ## The proxies that break streaming
 
 Watch when each fragment arrives in a terminal connected directly to the application. Repeat through the usual proxy. If the text matches but the timing differs, check the following points.
+
+<div hidden data-reading-section="nginx"></div>
 
 ### Nginx
 
@@ -163,19 +179,27 @@ location /api/chat/stream {
 
 `proxy_buffering off` disables response buffering at this proxy. The upstream application can also send `X-Accel-Buffering: no` when the proxy is configured to honor that header.
 
+<div hidden data-reading-section="cloudflare"></div>
+
 ### Cloudflare
 
 SSE works through Cloudflare, but make sure the response is not cached and the origin sends the correct `Content-Type`. If you see the whole answer arrive at once, test the origin directly first; do not debug the model until you have ruled out the edge.
 
+<div hidden data-reading-section="spring"></div>
+
 ### Spring
 
 Check whether a step collects the fragments into a single string for a `ResponseEntity<String>` or `Mono<String>`. If that string is ready only after the last fragment arrives, all the earlier fragments have to wait too.
+
+<div hidden data-reading-section="errors"></div>
 
 ## Error handling and cancellation
 
 - **Upstream error.** Keep the partial answer, mark it incomplete and omit `done`. Log the error category and request ID.
 - **Client disconnect.** Verify that cancellation reaches the model client and check whether the provider actually stops generation.
 - **Timeout.** In the controller above, `.timeout(Duration.ofMinutes(2))` between `.content()` and `.map(...)` limits the wait for the first fragment and the gaps between later fragments. A timeout ends the stream with an error and skips the `done` event. One fragment every minute would keep the stream alive indefinitely. Set a separate deadline and cancel generation when it expires to cap the total duration.
+
+<div hidden data-reading-section="limitations"></div>
 
 ## What streaming does not fix
 
@@ -187,15 +211,21 @@ While the reader is already on the first sentence, the model is still generating
 
 If the stream says “shipped”, how do we know? The next exercise checks the order service.
 
+<div hidden data-reading-section="related"></div>
+
 ## Related
 
 - [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
 
+<div hidden data-reading-section="reflection"></div>
+
 ## Reflections
 
 The server says it sent the text ages ago. The browser says it arrived just as early. On screen the cursor blinks away, the only witness so far. The reader’s still waiting for the first letter beside it.
+
+<div hidden data-reading-section="question"></div>
 
 ## A question to consider
 

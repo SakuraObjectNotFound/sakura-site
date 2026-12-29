@@ -46,12 +46,48 @@ const zh = Astro.props.lang === 'zh';
   <button type="button" class="type-size" aria-pressed="false" hidden>
     {zh ? '大字阅读' : 'Large text'}
   </button>
+  <small data-reading-approximate hidden role="status">{zh?'近似位置':'Approx. position'}</small>
   </div>
 )}
+<style>
+  .article-view [data-reading-approximate] {
+    position:fixed;top:calc(var(--bar) + 4px);right:12px;z-index:12;pointer-events:none;
+    padding:4px 8px;background:var(--desk-side);color:var(--desk-dim);border-radius:6px;
+  }
+</style>
 <script>
   import { readingPlace } from '../scripts/reading-place';
   const article = document.querySelector('article.post, article.reading-article')!;
   const text = article.querySelector<HTMLElement>('.prose')!;
+  const mobileToc = article.querySelector<HTMLDetailsElement>('.post-mobile-toc');
+  mobileToc?.addEventListener('click', event => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!heading) return;
+    mobileToc.open = false;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  });
+  const tables = text.querySelectorAll('table');
+  if (tables.length) {
+    const observer = new ResizeObserver(entries => requestAnimationFrame(() => {
+      for (const {target} of entries) {
+        const wide = target.scrollWidth > target.clientWidth + 2;
+        target.previousElementSibling?.toggleAttribute('hidden', !wide);
+        if (wide) target.setAttribute('tabindex','0');
+        else target.removeAttribute('tabindex');
+      }
+    }));
+    for (const table of tables) {
+      const hint = document.createElement('span');
+      hint.className = 'article-table-hint table-scroll';
+      hint.textContent = document.documentElement.lang.startsWith('zh') ? '↔ 左右滑动看完整表格' : '↔ Scroll sideways for the full table';
+      hint.hidden = true;
+      table.before(hint);
+      observer.observe(table);
+    }
+  }
   const size = article.querySelector<HTMLButtonElement>('.type-size')!;
   const zh = document.documentElement.lang.startsWith('zh');
   const bar = article.querySelector<HTMLElement>('.reading-progress span')!;
@@ -64,13 +100,20 @@ const zh = Astro.props.lang === 'zh';
   const focusButton = article.querySelector<HTMLButtonElement>('.focus-reading')!;
   focusButton.hidden = false;
   function toggleFocus() {
-    const anchor = [...text.children].find(node => node.getBoundingClientRect().bottom > 120);
+    const inset = () => (header?.offsetHeight ?? 0) + (toolbar?.offsetHeight ??
+      (document.documentElement.classList.contains('reader-focus') ? focusButton.parentElement!.offsetHeight : 0));
+    const edge = inset();
+    const anchor = [...text.children].find(node => node.getBoundingClientRect().bottom > edge + 2);
     const top = anchor?.getBoundingClientRect().top;
     const enabled = document.documentElement.classList.toggle('reader-focus');
     focusButton.setAttribute('aria-pressed', String(enabled));
     focusButton.querySelector('span')!.textContent = enabled ? (zh ? '退出专注' : 'Exit focus') : (zh ? '专注' : 'Focus');
-    if (anchor && top !== undefined && scrollY > 0 && top < innerHeight)
-      scrollBy({top:anchor.getBoundingClientRect().top - top,behavior:'instant'});
+    if (anchor && top !== undefined && scrollY > 0 && top < innerHeight) {
+      const offset = top - edge;
+      const align = () => scrollBy({top:anchor.getBoundingClientRect().top - inset() - offset,behavior:'instant'});
+      align();
+      requestAnimationFrame(align);
+    }
     schedule();
   }
   focusButton.addEventListener('click', toggleFocus);
@@ -116,8 +159,8 @@ const zh = Astro.props.lang === 'zh';
     schedule();
   }
   size.hidden = false;
+  const place=readingPlace(text,()=> (header?.offsetHeight??0)+(toolbar?toolbar.offsetHeight+20:52));
   if (toolbar) {
-    const place=readingPlace(text,()=> (header?.offsetHeight??0)+toolbar.offsetHeight+20);
     const font = toolbar.querySelector<HTMLSelectElement>('[data-reader-size]')!;
     const spacing = toolbar.querySelector<HTMLSelectElement>('[data-reader-spacing]')!;
     const settings = toolbar.querySelector<HTMLDetailsElement>('[data-reader-settings]')!;

@@ -27,6 +27,11 @@ html:root:not(.utility-page) {
 }
 html body {margin:0; min-width:0;}
 html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
+a[data-practice-return] {
+ display:flex;align-items:center;min-height:44px;width:fit-content;
+ margin-inline:max(var(--pad),(100% - var(--wrap))/2);
+ font:600 .95rem/1.45 var(--desk-sans);color:var(--desk-green);text-decoration:underline;text-underline-offset:.2em;
+}
 .ui-icon {display:inline-block;vertical-align:middle;flex:none;pointer-events:none}
 .site-header {
   position:sticky;top:0;z-index:80;background:var(--desk-bg);color:var(--desk-text);

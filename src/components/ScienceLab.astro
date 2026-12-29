@@ -88,6 +88,7 @@ const lab = labs[slug];
   <small>{lab[2]}</small>
 </aside>}
 <script>
+  import { keepRanges } from '../scripts/inline-switch';
   for (const lab of document.querySelectorAll<HTMLElement>('.science-lab')) {
     const inputs = [...lab.querySelectorAll<HTMLInputElement>('input[type=range]')];
     const zh = lab.dataset.locale === 'zh';
@@ -171,27 +172,8 @@ const lab = labs[slug];
       }
       lab.querySelector('output')!.textContent = message;
     }
-    if (lab.dataset.lab === 'gps-four-satellites') {
-      // Only carry the two public example values across a language switch in this tab.
-      const key='gps:language:v1';
-      try {
-        const handoff=JSON.parse(sessionStorage.getItem(key) || 'null');
-        sessionStorage.removeItem(key);
-        if (handoff?.path === location.pathname && Date.now() - handoff.time < 120000 &&
-            inputs.every((el,i) => Number.isInteger(handoff.values?.[i]) &&
-              handoff.values[i] >= Number(el.min) && handoff.values[i] <= Number(el.max))) {
-          inputs.forEach((el,i) => el.valueAsNumber=handoff.values[i]);
-        }
-      } catch { /* Keep defaults when storage is unavailable. */ }
-      document.addEventListener('click', event => {
-        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
-        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        try {
-          sessionStorage.setItem(key, JSON.stringify({path:link.pathname,time:Date.now(),values:inputs.map(el=>el.valueAsNumber)}));
-        } catch { /* Language switching also works without storage. */ }
-      });
-      window.addEventListener('pageshow',update);
-    }
+    keepRanges(inputs);
+    window.addEventListener('pageshow', update);
     for (const range of inputs) {
       const group = range.closest('.measure')!;
       const number = group.querySelector<HTMLInputElement>('input[type=number]');
@@ -200,6 +182,7 @@ const lab = labs[slug];
         update();
       });
       if (!number) continue;
+      number.value = range.value;
       number.addEventListener('input',()=>{
         if (!number.value || !number.validity.valid) return;
         range.value = number.value;

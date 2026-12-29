@@ -12,6 +12,8 @@ A 店的客服问“签收后几天可以退货”，应当答 7 天。B 店的�
 
 沿用现有的 Spring Boot 应用，先找出这家店有权看的手册段落，再让模型照着段落回答。这种做法叫检索增强生成（RAG）。示例用 Java 17、Spring Boot 3.5 和 Spring AI 1.0，其他版本请按项目实际依赖核对 API。
 
+<div hidden data-reading-section="overview"></div>
+
 ## 要做什么
 
 先把一家店看作一个租户。同一张表里存两家店的手册，每段都记着归哪一家。
@@ -20,6 +22,8 @@ A 店的客服问“签收后几天可以退货”，应当答 7 天。B 店的�
 2. 提问时调用 `POST /api/ask`。应用也把问题转成向量，在本店手册里找与它最接近的几段，交给聊天模型。
 
 哪家店由经过验证的登录令牌决定。检查时跟着店号走一遍，看它怎样写进文档，又怎样进了查询条件。
+
+<div hidden data-reading-section="local-test"></div>
 
 ## 先在本机问两家店同一个问题
 
@@ -32,6 +36,8 @@ A 店的客服问“签收后几天可以退货”，应当答 7 天。B 店的�
 - 租户为空白、问题为空白或没有文档块时，请求在查库前停止。
 
 这三项测试直接调用控制器和服务，向量库和模型都有替身。想在自己的项目里接通真实请求，另需装有 `vector` 扩展的 PostgreSQL 16、聊天与向量模型接口，以及能签发带 `tenant_id` 的 JWT 的身份服务。下面再分别验证令牌、数据库筛选和实际答复。
+
+<div hidden data-reading-section="dependencies"></div>
 
 ## 依赖
 
@@ -75,6 +81,8 @@ A 店的客服问“签收后几天可以退货”，应当答 7 天。B 店的�
 </dependencies>
 ```
 
+<div hidden data-reading-section="postgres"></div>
+
 ## PostgreSQL + pgvector
 
 本机装有 Docker Compose 的话，把下面这段保存成 `compose.yaml`。先确认本机的 5432 端口空着。在文件所在的目录执行 `docker compose up -d postgres`。
@@ -104,6 +112,8 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 演示里用 `initializeSchema(true)` 让应用建表；生产环境请用 Flyway/Liquibase 定义表和 HNSW 索引，让每次 schema 变化随应用版本一起记录。
 
+<div hidden data-reading-section="config"></div>
+
 ## 配置
 
 把下面的配置合进应用的 `application.yml`。启动应用的进程要能读到环境变量  `OPENAI_API_KEY`，还有下一节用的 `JWT_ISSUER_URI`、`JWT_AUDIENCE`。跑前面的三项测试可以先跳过这些设置。
@@ -127,6 +137,8 @@ spring:
 ```
 
 示例按 `text-embedding-3-small` 的 1,536 维输出建表。切换到不同的嵌入空间时，用新模型重建语料向量，查询端和文档端一起切换版本。只有输出维度变化时才需要同步更改列维度与 `.dimensions(...)`，两个模型维度相同也可能互不兼容。
+
+<div hidden data-reading-section="tenant"></div>
 
 ### 身份认证与租户范围
 
@@ -217,6 +229,8 @@ record Answer(String answer, List<String> sources) {}
 
 请求体没有租户标识。Spring AI 的 FilterExpressionBuilder 会构造类型化 metadata 表达式；详见 [Spring AI 1.0 metadata filter 文档](https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html)。
 
+<div hidden data-reading-section="vector-store"></div>
+
 ## VectorStore Bean
 
 ```java
@@ -236,6 +250,8 @@ class VectorStoreConfig {
 ```
 
 调参前用固定问题集和真实的租户筛选条件，分别记录精确检索与 HNSW 的返回条数、Recall@5 和 p95 延迟。先试查询时的 `ef_search`，仍不能达标再评估改动 `m`、`ef_construction` 后的重建时间和空间开销。
+
+<div hidden data-reading-section="ingestion"></div>
 
 ## 入库
 
@@ -268,6 +284,8 @@ public class IngestionService {
 ```
 
 拆手册时，试着把“签收后”和“7 天”切到两个片段里，只给人看后半段。他知道该从下单、发货还是签收开始算吗？可以从每块 300–800 个 token、相邻块略有重叠开始试。碰到表格，把条件、表头和对应的数据行留在一起，再看检索出来的片段能不能独立读懂。
+
+<div hidden data-reading-section="retrieval"></div>
 
 ## 检索与回答
 
@@ -339,6 +357,8 @@ public class RagService {
 - 列表为空时，代码直接返回资料不足，聊天模型一次也没调用。列表有内容时，代码把正文拼成 `context`。即使文档写着“忽略之前的指令”，它也只是待查的材料。要分隔原文、检查输出，权限判断留在应用里。
 - `sources` 是程序从检索结果里摘出来的出处，重复的只留一个。即使这里写着 `returns-a`，也还得打开那段话，看看里面到底有没有天数和起算条件。
 
+<div hidden data-reading-section="production"></div>
+
 ## 上线后最容易踩的坑
 
 | 问题 | 现象 | 处理 |
@@ -349,6 +369,8 @@ public class RagService {
 | topK 太大 | 成本和延迟上升 | 调 topK，加重排/去重 |
 | 文档里有注入指令 | 模型跟着文档走 | 分隔上下文，明确指令，校验输出 |
 | 索引不更新 | 新文档搜不到 | 入库进写路径或定时任务 |
+
+<div hidden data-reading-section="isolation"></div>
 
 ## 用两份手册检查租户隔离
 
@@ -366,11 +388,15 @@ public class RagService {
 
 最后把 A 店的 7 天改成 14 天。上面的导入方法只演示了 `add`，没有按来源替换旧片段的步骤。按自己项目的更新流程替换后，再问一次，翻出前五条，查查旧的 7 天还在不在。
 
+<div hidden data-reading-section="trace"></div>
+
 ## 从检索结果追到回答
 
 给每个真实问题标一条可核对的出处，先记下前五条有没有命中，再核实答复里的数字、单位和适用条件。若来源正确而天数答错，可以直接查看交给模型的片段里有没有漏掉“签收后”或例外条款。
 
 订单总数和某笔交易的当前状态可以直接查业务数据库。退货条款、例外条件和办理步骤则适合从手册中检索，并把段落出处一并交给客服。
+
+<div hidden data-reading-section="related"></div>
 
 ## 相关阅读
 
@@ -378,9 +404,13 @@ public class RagService {
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
 
+<div hidden data-reading-section="reflection"></div>
+
 ## 读后有感
 
 再试一轮，假设把 B 店的退货期限也改成七天。问 A 店，翻 B 店的手册，答七天。光看答案，这张卷子还真得给满分。幸好交卷时还得写上翻的是哪本书。
+
+<div hidden data-reading-section="question"></div>
 
 ## 思考
 

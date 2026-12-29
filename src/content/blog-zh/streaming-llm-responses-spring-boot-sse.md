@@ -16,6 +16,8 @@ draft: false
 
 先盯住第一行的两个空格。页面应该逐段写出 `Spring AI 集成`，另起一行显示“完成”。如果看到 `SpringAI集成`，请把开发者工具里的原始响应和页面文字放在一起比。[SSE 解析规则](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)会去掉冒号后紧跟的一个空格。原样发送字符串时，片段开头的空格正好可能落在那里。这里把片段放进 JSON 的 `text` 字段。
 
+<div hidden data-reading-section="overview"></div>
+
 ## 整体形状
 
 浏览器发出一次请求，服务器保持响应打开。模型客户端每交付一段文本，就发送一个事件。片段不保证对应单个 token。下面是练习包发出的完整一轮事件。
@@ -37,6 +39,8 @@ data:{"text":""}
 
 这条连接上只有服务器在往浏览器发文字，SSE 就够用。若双方都要在同一条连接上随时发送消息，可以考虑 WebSocket。
 
+<div hidden data-reading-section="dependencies"></div>
+
 ## 依赖
 
 如果要接真实模型，下面是已有项目的两项依赖片段，版本由 Spring Boot 3.5.0 和 Spring AI 1.0.0 的依赖管理提供。练习包只用 WebFlux、嵌入式 Tomcat 和本地 `ChatModel`，无需再加模型提供方的 starter。
@@ -54,6 +58,8 @@ data:{"text":""}
 
 不要同时加 `spring-boot-starter-web`，除非你清楚最后会启用哪套栈。
 
+<div hidden data-reading-section="chat-client"></div>
+
 ## ChatClient
 
 ```java
@@ -66,6 +72,8 @@ class ChatConfig {
   }
 }
 ```
+
+<div hidden data-reading-section="controller"></div>
 
 ## 流式 Controller
 
@@ -108,6 +116,8 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 如果 PowerShell 把 `curl` 当成别的命令，请用 `curl.exe`。`-N` 关掉 curl 自己的缓冲。如果仍然整段出现，分别记录上游交付和浏览器接收的时间，再直连服务绕过代理做对照。
 
+<div hidden data-reading-section="browser"></div>
+
 ## 浏览器端
 
 ```html
@@ -135,15 +145,21 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 做个旁路观察。在消息回调入口和 `output.textContent` 更新后各记一次 `performance.now()`，并带上同一片段的序号。再录一次屏，用发送动作对齐日志和画面，逐帧找第一个看得见的字。日志能告诉你文字何时写进 DOM。录屏的帧率会限制估算上屏时间的精度。
 
+<div hidden data-reading-section="mvc"></div>
+
 ## 如果必须留在 Spring MVC
 
 已有 Spring MVC 服务可以保留上面的 `Flux<ServerSentEvent<Fragment>>` 和 `text/event-stream` 声明。Spring MVC 会把多值流适配成异步响应，无需在 Controller 里手动 `subscribe()`。确保已有的 Web 栈与 Reactor 依赖可用。
 
 等待下一片文本时，Servlet 请求线程可以释放。实际响应写操作仍然可能阻塞，Spring MVC 通过 `AsyncTaskExecutor` 执行这些写操作。用慢速客户端压测执行器的队列、并发上限和异步超时。
 
+<div hidden data-reading-section="proxies"></div>
+
 ## 会让流“消失”的代理
 
 先在直连应用的终端里看每段什么时候出现。再经过平时使用的代理发一次同样的请求。若两边收到的文字一模一样，到达时间却差了一截，按下面几处逐项查。
+
+<div hidden data-reading-section="nginx"></div>
 
 ### Nginx
 
@@ -162,19 +178,27 @@ location /api/chat/stream {
 
 这里用 `proxy_buffering off` 关闭这一层的响应缓冲。另一种控制方式是让上游应用返回 `X-Accel-Buffering: no`，前提是代理配置允许处理该响应头。
 
+<div hidden data-reading-section="cloudflare"></div>
+
 ### Cloudflare
 
 SSE 能过 Cloudflare，但要确保响应不被缓存、`Content-Type` 正确。如果整块到达，先直连源站测，别在边缘层猜。
 
+<div hidden data-reading-section="spring"></div>
+
 ### Spring
 
 检查有没有哪一步先把片段拼成一个字符串，再包成 `ResponseEntity<String>` 或 `Mono<String>`。如果最后一段来了才能交出这个字符串，前面几段就只能一起等。
+
+<div hidden data-reading-section="errors"></div>
 
 ## 错误、取消、超时
 
 - **上游报错**。保留已收到的部分，标明未完成，不发送 `done`。记录错误类型和请求 ID。
 - **客户端断开**。确认取消信号能到达模型客户端，并检查服务商侧的生成是否随之停止。
 - **超时**。上面的 Controller 把 `.timeout(Duration.ofMinutes(2))` 放在 `.content()` 和 `.map(...)` 之间，限制首段等待时间和相邻文本片段的间隔。超时会使流以错误结束，跳过 `done` 事件。每分钟来一个片段时，两分钟的空闲超时永远不会触发。要限制整个回答的时长，还需另设请求截止时间并在到期时取消生成。
+
+<div hidden data-reading-section="limitations"></div>
 
 ## 流式解决不了什么
 
@@ -184,15 +208,21 @@ SSE 能过 Cloudflare，但要确保响应不被缓存、`Content-Type` 正确�
 
 至于流里写的“已发货”能不能信，下一篇去订单服务里查。
 
+<div hidden data-reading-section="related"></div>
+
 ## 相关阅读
 
 - [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
 
+<div hidden data-reading-section="reflection"></div>
+
 ## 读后有感
 
 服务端说早发了，浏览器说早收了。轮到屏幕作证，只有光标在那儿一闪一闪。还得请它旁边那个字露个面，读者才知道自己等了多久。
+
+<div hidden data-reading-section="question"></div>
 
 ## 思考
 

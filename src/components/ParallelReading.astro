@@ -6,7 +6,7 @@ const { zh, counterpart }=Astro.props;
  <summary><Icon name="book-open" size={16}/> {zh?'对读英文译文':'Read the Chinese original'}</summary>
  <div class="parallel-card">
   <button type="button" data-expand-parallel hidden aria-expanded="false" aria-controls="parallel-text">{zh?'展开全文':'Expand text'}</button>
-  <div id="parallel-text" class="parallel-copy" lang={zh?'en':'zh-CN'}></div>
+  <div id="parallel-text" class="parallel-copy" data-quote-source lang={zh?'en':'zh-CN'}></div>
   <p role="status"></p>
   <a href={counterpart} target="_blank" rel="noopener">{zh?'英文全文与译注':'Full Chinese text and notes'} ↗</a>
  </div>
@@ -20,6 +20,15 @@ const { zh, counterpart }=Astro.props;
    const expand=parallel.querySelector<HTMLButtonElement>('[data-expand-parallel]')!;
    const reader=parallel.closest<HTMLElement>('[data-reader]')!;
    const main=reader.querySelector<HTMLElement>('#reading-text')!;
+   function updateExpand() {
+     if(!parallel!.open || !dest.childElementCount) return;
+     const expanded=dest.classList.contains('expanded');
+     const clipped=dest.scrollHeight>dest.clientHeight+1;
+     expand.hidden=!expanded&&!clipped;
+     dest.tabIndex=clipped?0:-1;
+   }
+   new ResizeObserver(updateExpand).observe(dest);
+   document.fonts.ready.then(updateExpand);
    function capture() {
      if(!parallel!.open) return;
      const box=dest.getBoundingClientRect();
@@ -39,6 +48,7 @@ const { zh, counterpart }=Astro.props;
      dest.classList.toggle('expanded',open);
      expand.setAttribute('aria-expanded',String(open));
      expand.textContent=open ? (en?'收起全文':'Collapse text') : (en?'展开全文':'Expand text');
+     updateExpand();
      if(place) {
        const after=place.anchor.getBoundingClientRect();
        const delta=after.top+place.part*after.height-place.y;
@@ -63,7 +73,8 @@ const { zh, counterpart }=Astro.props;
    if(second)second.before(parallel);
    parallel.hidden=false;
    parallel.addEventListener('toggle',async()=>{
-     if(!parallel.open||pending||dest.childElementCount) return;
+     if(!parallel.open||pending) return;
+     if(dest.childElementCount) return updateExpand();
      pending=true;
      status.textContent=en?'正在载入本站英文译文…':'Loading the Chinese original…';
      try {
@@ -74,20 +85,21 @@ const { zh, counterpart }=Astro.props;
        if (!heading || !/^(English translation|(?:中文|故事)?原文(?:节选)?)$/i.test(heading.textContent.trim())) throw Error();
        // Only the first text section. Do not copy links, notes, widgets or duplicate element IDs.
        const parts:HTMLElement[]=[];
+       let index=Array.from(heading.parentElement!.children).indexOf(heading);
        for(let node=heading.nextElementSibling;node&&!node.matches('h2,h3');node=node.nextElementSibling) {
+         index++;
          if(node.querySelector('strong')?.textContent?.match(/translator|译注/i)) break;
          if(!node.matches('p,blockquote,ul,ol') || node.matches('p:has(>a:only-child)') && node.textContent.trim()===node.querySelector('a')?.textContent?.trim()) continue;
          const line=document.createElement('p');
+         line.dataset.parallelBlock=String(index);
          for (const br of node.querySelectorAll('br'))br.replaceWith('\n');
          line.textContent=node.textContent;
          parts.push(line);
        }
        if(!parts.length) throw Error();
        dest.replaceChildren(...parts);
-       expand.hidden=false;
        reflow(false);
        status.textContent='';
-       dest.tabIndex=0;
      } catch {
        status.textContent=en?'暂时无法载入，请打开英文全文或收起后重试。':'Could not load. Open the full text or close and retry.';
      } finally {pending=false;}

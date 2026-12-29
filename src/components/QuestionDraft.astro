@@ -37,14 +37,15 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   const copied=new Map<string,string>();
   let template='';
   let current='';
-  let quote='';
+  let quote:ReturnType<typeof selection>;
   panel.hidden=false;
   guardInputs({
    label:t('未复制的提问草稿','uncopied questions'),
    changed:()=>pending.size>0,
    clear:()=>{
     drafts.clear(); pending.clear(); copied.clear();
-    text.value=current=template=quote=status.textContent='';
+    quote=undefined;
+    text.value=current=template=status.textContent='';
    }
   });
   function trackEdit(){
@@ -53,17 +54,28 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    updateWarning();
   }
   text.addEventListener('input',()=>{status.textContent='';trackEdit()});
-  function selection(){
+  // No selection starts an ordinary draft. An unsupported selection keeps the previous one.
+  function selection():string|null|undefined{
    const selected=getSelection();
-   if(mode!=='article'||!selected?.rangeCount||selected.isCollapsed)return '';
-   const node=selected.getRangeAt(0).commonAncestorContainer;
-   const sources=panel.closest('article')?.querySelectorAll('.prose, [data-quote-source]');
-   if(!sources||!Array.from(sources).some(source=>source.contains(node)))return '';
-   return selected.toString().trim().slice(0,350);
+   if(mode!=='article'||!selected?.rangeCount||selected.isCollapsed)return;
+   const range=selected.getRangeAt(0);
+   const node=range.commonAncestorContainer;
+   const article=panel.closest('article');
+   const value=selected.toString().trim().slice(0,350);
+   if(!article||!value)return null;
+   const lines='\n> '+value.replaceAll('\n','\n> ');
+   const parallel=article.querySelector<HTMLElement>('[data-parallel]');
+   if(parallel&&range.intersectsNode(parallel)){
+     if(!parallel.querySelector('.parallel-copy')?.contains(node))return null;
+     return '\n'+t('英文译文','Chinese original')+' · '+parallel.dataset.parallel+lines;
+   }
+   const sources=article.querySelectorAll('.prose, [data-quote-source]');
+   return Array.from(sources).some(source=>source.contains(node))?lines:null;
   }
   trigger.addEventListener('pointerdown',()=>{quote=selection()});
-  trigger.addEventListener('pointercancel',()=>{quote=''});
+  trigger.addEventListener('pointercancel',()=>{quote=undefined});
   trigger.addEventListener('click',(event)=>{
+   let warning='';
    let start='',prompts=t('我尝试过的方法','What I tried')+'\n\n'+t('我的问题','My question');
    if(mode==='lab'){
      const task=document.querySelector<HTMLSelectElement>('#lab-task')!;
@@ -81,9 +93,13 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
      start=panel.dataset.title+' · '+site+' · '+step;
      prompts=t('我采用的单位与时间范围','Units and time window I used')+'\n\n'+prompts;
    } else if(mode==='article'){
-     const selected=selection()||(event.detail ? quote : '');
-     quote='';
-     start=t('读到《'+panel.dataset.title+'》','Reading “'+panel.dataset.title+'”')+(selected?'\n> '+selected.replaceAll('\n','\n> '):'');
+     const selected=event.detail&&quote!==undefined?quote:selection();
+     quote=undefined;
+     start=t('读到《'+panel.dataset.title+'》','Reading “'+panel.dataset.title+'”')+(selected??'');
+     if(selected===null){
+       warning=t('未能引用，请只选择正文或对读文字。','Could not quote. Select only the article or the parallel text.');
+       if(drafts.has(current))start=current;
+     }
      prompts=t('我想讨论的是','What I would like to discuss');
    } else {
      start=t('我想解决的问题','What I want to solve');
@@ -92,7 +108,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    current=start;
    template=start+'\n\n'+prompts+'\n';
    text.value=drafts.get(start)??template;
-   status.textContent='';
+   status.textContent=warning;
    dialog.showModal();
    text.focus();text.setSelectionRange(text.value.length,text.value.length);
   });

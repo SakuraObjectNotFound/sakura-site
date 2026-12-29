@@ -17,7 +17,7 @@ const n = navigation(zh);
 const primary = [n.learn,n.blog,n.ai,n.energy,n.reading,n.bank,n.tools,n.forum,n.games];
 const sections = [
   [t('我的空间','Personal'),[n.shelf,n.saved,n.recent,n.account]],
-  [t('编程与 AI','Code & AI'),[n.javaStart,n.firstCode,n.aiStart,n.aiPractice,n.code]],
+  [t('编程与 AI','Code & AI'),[n.javaStart,n.firstCode,n.aiStart,n.aiLibrary,n.aiPractice,n.code]],
   [t('储能与电力交易','Energy'),[n.station,n.solar,n.energyPractice,n.energyProjects,n.powerTools]],
   [t('探索与联系','Explore & contact'),[n.labs,n.projects,n.about,n.contact,n.privacy]]
 ] as const;
@@ -74,4 +74,6 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
   <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t('打开菜单','Open menu')} data-label-open={t('关闭菜单','Close menu')} data-label-close={t('打开菜单','Open menu')}><Icon name="menu" size={21}/>{t('更多','More')}</button>
  </div>
 </header>
+{/^(?:blog|ai\/lab\/code|labs|tool|energy)\//.test(path.replace(/^\/(?:zh\/)?/,'')) &&
+  <script is:inline type="module" src="/assets/practice-origin.js"></script>}
 <script is:inline type="module" src="/assets/site-navigation.js"></script>

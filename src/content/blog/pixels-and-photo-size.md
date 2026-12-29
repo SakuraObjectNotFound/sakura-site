@@ -41,7 +41,7 @@ In source code the tail of a semicolon might occupy only a few pixels. A pale ri
 
 ## Run a fair contest on your own images
 
-In the [image toolbox](/tool/lab/), pick a photograph and a screenshot. Record their dimensions and byte counts. Start each round from the original so that the damage from a previous round stays out of the next one.
+In the [image toolbox](/tool/lab/#image), pick a photograph and a screenshot. Record their dimensions and byte counts. Start each round from the original so that the damage from a previous round stays out of the next one.
 
 | Experiment | Hold constant | Inspect |
 |---|---|---|

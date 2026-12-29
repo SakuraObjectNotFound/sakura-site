@@ -4,6 +4,7 @@ import { isRecord } from '../data/series.mjs';
 import LabLinks from './LabLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { postSlug } from '../utils';
+import { practiceLink,publisher } from '../data/ai-resources';
 interface Props { lang: 'en' | 'zh'; month: string; posts: (CollectionEntry<'blog'> | CollectionEntry<'blogZh'>)[] }
 const {lang, month, posts} = Astro.props;
 const zh = lang === 'zh';
@@ -39,6 +40,10 @@ for (const post of reports) {
       <ul>{groups.get(day)!.sort((a,b) => a.id.localeCompare(b.id)).map(post => <li data-kind={category(post.data.tags)}>
         <h3><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h3>
         <p>{post.data.description}</p>
+        {post.data.ai?.kind==='news'&&<div class="sources">
+          <a href={post.data.ai.source} target="_blank" rel="noopener noreferrer">{zh?'原文':'Source'} · {publisher(post.data.ai.publisher)} ↗</a>
+          {practiceLink(postSlug(post))&&<a href={prefix+practiceLink(postSlug(post))}>{zh?'动手练习':'Try the exercise'} →</a>}
+        </div>}
       </li>)}</ul>
     </section>)}
   </div>
@@ -60,6 +65,9 @@ for (const post of reports) {
   }
 </script>
 <style>
+  .sources{display:flex;flex-wrap:wrap;column-gap:18px}
+  .sources a{color:var(--desk-green);display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  select{max-width:100%;min-height:44px}
   .archive { max-width: 55rem; padding-block: 2.5rem; overflow-wrap: anywhere; }
   h1 { font-family: var(--font-display); font-size: clamp(2.2rem,5vw,4rem); margin: .5rem 0; }
   h2 { border-top: 1px solid var(--line); padding-top: 1rem; font-variant-numeric: tabular-nums; }

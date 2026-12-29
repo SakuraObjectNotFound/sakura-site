@@ -1,11 +1,39 @@
 import {save,state,read,pending,refresh,type RecordState} from './energy-progress';
 import {decimal} from './energy-answer';
+import {inlineState} from './inline-switch';
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a:string,b:string)=>zh?a:b;
-for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
+const cards=[...document.querySelectorAll<HTMLElement>('[data-check]')];
+const openHints=inlineState('hints',()=>cards.filter(card=>card.querySelector('details[open]')).map(card=>card.dataset.check!));
+// Move only as far as the answer allows when feedback falls behind the phone bar.
+function fitAnswer(input:HTMLElement,feedback:HTMLElement){
+ const controller=new AbortController();
+ const {signal}=controller;
+ const stop=()=>controller.abort();
+ const adjust=()=>{
+   if(signal.aborted||location.hash!=='#energy-check')return;
+   const top=(document.querySelector('.site-header')?.getBoundingClientRect().bottom??0)+10;
+   const bar=document.querySelector<HTMLElement>('.phone-bar');
+   const bottom=(bar?.offsetHeight?bar.getBoundingClientRect().top:innerHeight)-10;
+   const shift=Math.min(feedback.getBoundingClientRect().bottom-bottom,input.getBoundingClientRect().top-top);
+   if(shift>0)window.scrollBy({top:shift,behavior:'instant'});
+ };
+ for(const name of ['pointerdown','keydown','wheel','touchmove','pagehide']){
+   window.addEventListener(name,stop,{capture:true,passive:true,signal});
+ }
+ const align=()=>{
+   adjust();
+   requestAnimationFrame(()=>{adjust();stop()});
+ };
+ if(document.readyState==='complete')align();
+ else window.addEventListener('pageshow',align,{once:true,signal});
+}
+for(const card of cards){
  const id=card.dataset.check!;
  const get=<T extends HTMLElement=HTMLElement>(sel:string)=>card.querySelector<T>(sel)!;
  const form=get<HTMLFormElement>('form');
+ const hint=get<HTMLDetailsElement>('details');
+ if(Array.isArray(openHints)&&openHints.includes(id))hint.open=true;
  const submit=get<HTMLButtonElement>('button[type=submit]');
  const reveal=get('[data-reveal]'),retry=get('[data-retry]'),why=get('[data-why]'),status=get('[data-result]');
  const field=get<HTMLInputElement>('input[type=text]');
@@ -118,7 +146,7 @@ for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
  };
  retry.onclick=()=>{
    write(credit());
-   get<HTMLDetailsElement>('details').open=false;
+   hint.open=false;
    restore();refresh();
    (field||radios[0]).focus();
  };
@@ -127,6 +155,10 @@ for(const card of document.querySelectorAll<HTMLElement>('[data-check]')){
    write({});restore();refresh();
  };
  restore();
+ if(card.id==='energy-check'&&location.hash==='#energy-check'&&Array.isArray(openHints)){
+   const input=field||radios.find(option=>option.checked);
+   if(input&&(raw()||hint.open))fitAnswer(input,status.textContent?status:hint.open?hint:input);
+ }
  window.addEventListener('pageshow',sync);
  window.addEventListener('storage',event=>{if(event.key===null||event.key==='energy:1:'+id)sync()});
 }

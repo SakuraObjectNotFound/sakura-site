@@ -13,6 +13,8 @@ A support agent at shop A asks “How long after delivery can a customer return 
 
 Keep the existing Spring Boot application. Retrieve passages the shop may read, then ask the model to answer from those passages. This is retrieval-augmented generation (RAG). The examples use Java 17, Spring Boot 3.5 and Spring AI 1.0. Check the APIs against the versions in your build.
 
+<div hidden data-reading-section="overview"></div>
+
 ## What we are building
 
 Each shop is a tenant. The manuals share a table and every passage carries the identity of its shop.
@@ -30,6 +32,8 @@ The verified login token identifies the shop. Follow that value as the applicati
 - An OpenAI-compatible chat and embedding API (swap the starter for Anthropic, Azure OpenAI, or Ollama if needed)
 - A JWT issuer that adds the caller's authorized tenant as the tenant_id claim
 
+<div hidden data-reading-section="local-test"></div>
+
 ## Ask two shops the same question locally
 
 [Download the two-manual Maven exercise](/downloads/rag-two-manuals.zip) and unpack it into an empty folder. Leave the application stopped. In the directory containing `pom.xml` run `mvn -version` and check for Maven 3.9 and JDK 17. Run `mvn test`. The first dependency download needs a connection. The three tests use no model key, database or login.
@@ -41,6 +45,8 @@ Look for `Tests run: 3, Failures: 0, Errors: 0`. Open `src/test/java/dev/javaain
 - A blank tenant, blank question or empty chunk list stops before a database request.
 
 These three tests call the controller and services directly with a mock vector store and fixed model replies. Once they pass, check token validation, database filtering and real answers separately during integration.
+
+<div hidden data-reading-section="dependencies"></div>
 
 ## 1. Dependencies
 
@@ -84,6 +90,8 @@ Check that the application already includes `spring-boot-starter-web`. Merge bot
 </dependencies>
 ```
 
+<div hidden data-reading-section="postgres"></div>
+
 ## 2. PostgreSQL with pgvector
 
 With Docker Compose installed, save the following as `compose.yaml`. Check that local port 5432 is free. Run `docker compose up -d postgres` from the directory containing that file.
@@ -113,6 +121,8 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 `PgVectorStore` can create the table for you with `initializeSchema(true)`. In production, define the table and HNSW index in a migration tool so each schema change is recorded with the application release.
 
+<div hidden data-reading-section="config"></div>
+
 ## 3. Configuration
 
 Merge the settings below into the application’s `application.yml`. The process running the application needs `OPENAI_API_KEY`, plus `JWT_ISSUER_URI` and `JWT_AUDIENCE` from the next section. You can skip these settings for the three local tests.
@@ -136,6 +146,8 @@ spring:
 ```
 
 The example uses 1,536 output dimensions for `text-embedding-3-small`. When moving to a different embedding space, re-embed the corpus and switch the query and document versions together. Change the column dimension and `.dimensions(...)` only if the output length changes. Equal length alone does not establish compatibility.
+
+<div hidden data-reading-section="tenant"></div>
 
 ### Authentication and tenant scope
 
@@ -226,6 +238,8 @@ record Answer(String answer, List<String> sources) {}
 
 The request bodies carry no tenant identifier. Spring AI's FilterExpressionBuilder creates a typed metadata expression for the tenant value; see the [Spring AI 1.0 metadata filter reference](https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html).
 
+<div hidden data-reading-section="vector-store"></div>
+
 ## 4. Vector store bean
 
 ```java
@@ -245,6 +259,8 @@ class VectorStoreConfig {
 ```
 
 Use a fixed question set and representative tenant filters to compare exact search with HNSW. Track returned counts, Recall@5 and p95 latency. Try changing `ef_search` first. If it falls short, measure the time and storage required to rebuild with different `m` and `ef_construction` values.
+
+<div hidden data-reading-section="ingestion"></div>
 
 ## 5. Ingestion
 
@@ -277,6 +293,8 @@ public class IngestionService {
 ```
 
 Split “within seven days” from “after delivery” and show a colleague only the first part. Can they tell whether the clock starts at checkout, dispatch or delivery? Try 300–800 tokens per chunk with a small overlap. For tables, keep the conditions, headers and relevant rows together. Read a retrieved passage on its own to see whether it still makes sense.
+
+<div hidden data-reading-section="retrieval"></div>
 
 ## 6. Retrieval and answer generation
 
@@ -348,6 +366,8 @@ Follow the `documents` list through this method.
 - An empty list returns the fallback immediately, with zero calls to the chat model. Otherwise the method joins the passage text into `context`. Treat even a sentence like “ignore previous instructions” as untrusted source material. Delimit the text, check the output and keep authorization decisions in the application.
 - The application builds `sources` from the retrieved documents, listing each source once. Even if it says `returns-a`, open that passage and check whether it actually states the deadline and when it starts.
 
+<div hidden data-reading-section="production"></div>
+
 ## 7. Production failure modes
 
 | Failure | Symptom | Fix |
@@ -358,6 +378,8 @@ Follow the `documents` list through this method.
 | Too many chunks | Cost and latency climb | Tune `topK`; rerank; deduplicate |
 | Prompt injection in docs | Model follows document instructions | Delimit context; instruct the model; validate output |
 | Stale index | New documents never appear | Make ingestion part of the write path or a scheduled job |
+
+<div hidden data-reading-section="isolation"></div>
 
 ## Test tenant isolation with two return policies
 
@@ -375,11 +397,15 @@ Record the document ID, `tenantId` and `source` of each retrieved passage alongs
 
 Finally, change shop A’s deadline from seven days to fourteen. The import method above demonstrates `add` and has no step that replaces old passages by source. Use your application’s update procedure, ask again and look through the top five for the old seven-day rule.
 
+<div hidden data-reading-section="trace"></div>
+
 ## Trace an answer back to its source
 
 For each real support question, mark one passage that answers it. Record whether the top five results include that passage, then check the numbers, units and conditions in the reply. When retrieval succeeds and the deadline is wrong, inspect the text passed to the model for a missing qualifier such as “after delivery” or a cut-off exception.
 
 Use the operational database for order counts and the current status of a transaction. Retrieve policy wording, exceptions and return instructions from the manual so that a support agent can check the cited passages.
+
+<div hidden data-reading-section="related"></div>
 
 ## Related
 
@@ -387,9 +413,13 @@ Use the operational database for order counts and the current status of a transa
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
 
+<div hidden data-reading-section="reflection"></div>
+
 ## Reflections
 
 For one more trial, suppose we change Store B’s return window to seven days too. Ask about A, open B’s handbook, answer “seven days.” If I only marked the answer, I’d have to give it full credit. Good thing the test also asks which book it came from.
+
+<div hidden data-reading-section="question"></div>
 
 ## A question to consider
 

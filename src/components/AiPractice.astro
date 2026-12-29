@@ -17,7 +17,7 @@ const prefix = zh ? '/zh' : '';
 ---
 <section class="practice" aria-label={zh ? '自测' : 'Self-assessment'}>
   <h2>{section === 'lab' ? (zh ? '先试一题' : 'Try an exercise') : (zh ? '我的岗位自评' : 'My role checklist')}</h2>
-  {section === 'lab' ? exercises.map(ex => <details>
+  {section === 'lab' ? exercises.map(ex => <details id={'quiz-'+ex.key}>
     <summary>{ex.title[i]}</summary><p>{ex.prompt[i]}</p>
     <form data-quiz data-correct={ex.correct} data-right={zh ? '答对了。' : 'Correct.'} data-retry={zh ? '再试一次。' : 'Try again.'} data-reason={ex.answer[i]}>
       <fieldset><legend>{zh ? '选择答案' : 'Choose an answer'}</legend>
@@ -33,28 +33,69 @@ const prefix = zh ? '/zh' : '';
       <button data-role-retry type="button" hidden>{zh ? '重试保存' : 'Retry saving'}</button>
       <button data-role-reload type="button" hidden>{zh ? '使用最新记录' : 'Use latest'}</button>
     </div>
-    {roles.map(role => <details><summary>{role.title[i]}</summary>
+    {roles.map(role => <details id={'role-'+role.key}><summary>{role.title[i]}</summary>
       <fieldset><legend>{zh ? '交付物' : 'Deliverables'}</legend>{role.checks.map((check,n) => <label><input type="checkbox" data-milestone={role.key+'-'+n} /> {check[i]}</label>)}</fieldset>
       <a href={prefix+'/blog/ai-joint-review/#case-ai-roles-'+role.key}>{zh ? '查看任务和验收条件' : 'Read the assignment and criteria'} →</a>
     </details>)}
   </>}
 </section>
 <script>
+  import { inlineState } from '../scripts/inline-switch';
   const zh=document.documentElement.lang.startsWith('zh');
   const tr=(cn:string,en:string)=>zh?cn:en;
-  document.querySelectorAll<HTMLFormElement>('form[data-quiz]').forEach(form => {
-    const button = form.querySelector<HTMLButtonElement>('[data-check]');
+  const cards = [...document.querySelectorAll<HTMLDetailsElement>('.practice details')];
+  // Role checkboxes stay under the existing local save and conflict controls.
+  const previous = inlineState('practice', () => cards.map(card => {
+    const {top, bottom} = card.getBoundingClientRect();
+    return {
+      id: card.id, open: card.open, visible: Math.min(bottom, innerHeight - 64) - Math.max(top, 64),
+      selected: card.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value,
+      result: card.querySelector('output')?.dataset.result,
+    };
+  }));
+  const returning = Array.isArray(previous) && cards.every(card =>
+    previous.some(item => item?.id === card.id && typeof item.open === 'boolean'));
+  for (const card of cards) {
+    const saved = returning ? previous.find(item => item?.id === card.id) : undefined;
+    if (saved) card.open = saved.open;
+    const form = card.querySelector<HTMLFormElement>('form[data-quiz]');
+    if (!form) continue;
+    const button = form.querySelector<HTMLButtonElement>('[data-check]')!;
     const output = form.querySelector('output')!;
-    if (button) button.hidden = false;
-    form.addEventListener('change',()=>{
-      if(output.textContent)output.textContent=tr('答案已更改，请重新核对。','Answer changed. Check again.');
+    button.hidden = false;
+    const display = (result: 'changed' | 'checked') => {
+      output.dataset.result = result;
+      const correct = form.querySelector<HTMLInputElement>('input:checked')?.value === form.dataset.correct;
+      output.textContent = result === 'changed'
+        ? tr('答案已更改，请重新核对。','Answer changed. Check again.')
+        : correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
+    };
+    const choice = [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')]
+      .find(input => input.value === saved?.selected);
+    if (choice && saved) {
+      choice.checked = true;
+      if (saved.result === 'checked' || saved.result === 'changed') display(saved.result);
+    }
+    form.addEventListener('change', () => {
+      if (output.dataset.result) display('changed');
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const correct = new FormData(form).get('answer') === form.dataset.correct;
-      output.textContent = correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
+      display('checked');
     });
-  });
+  }
+  function reveal() {
+    const card = cards.find(item => '#' + item.id === location.hash);
+    if (!card) return;
+    card.open = true;
+    card.scrollIntoView({block:'start'});
+  }
+  if (returning) {
+    const active = previous.filter(item => item?.open && item.visible >= 44).sort((a,b) => b.visible - a.visible)[0];
+    const resume = cards.find(card => card.id === active?.id);
+    if (resume) requestAnimationFrame(() => resume.scrollIntoView({block:'start'}));
+  } else reveal();
+  window.addEventListener('hashchange', reveal);
   const panel=document.querySelector<HTMLElement>('[data-role-storage]');
   if(panel){
     const status=panel.querySelector<HTMLElement>('[data-role-status]')!;
@@ -122,14 +163,15 @@ const prefix = zh ? '/zh' : '';
 </script>
 <style>
   .practice { margin: 1.6rem 0; max-width: 52rem; }
-  details { padding: .8rem 0; border-bottom: 1px solid var(--line); }
-  summary { font-weight: 650; cursor: pointer; }
-  fieldset { margin: .7rem 0; padding: .6rem 1rem; border: 1px solid var(--line); }
-  label { display: block; padding: .35rem 0; }
+  details { padding: .45rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--bar, 4rem) + 1rem); }
+  summary { min-height: 44px; padding-block: .5rem; font-weight: 650; cursor: pointer; }
+  fieldset { min-width: 0; margin: .7rem 0; padding: .6rem 1rem; border: 1px solid var(--line); }
+  label { display: block; min-height: 44px; padding: .5rem 0; cursor: pointer; overflow-wrap: anywhere; }
+  input { vertical-align: middle; width: 1.125rem; height: 1.125rem; }
   [data-role-storage]{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
-  [data-role-storage] button{min-height:44px}
   label[data-unsaved]::after{content:' · 未保存';color:var(--accent);font-weight:600}
   :global(html[lang^="en"]) label[data-unsaved]::after{content:' · Unsaved'}
-  button { padding: .45rem .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .35rem; cursor: pointer; }
-  output { margin-inline-start: .5rem; } details a { display: inline-block; margin-top: .7rem; }
+  button { min-height: 44px; padding: .45rem .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .35rem; cursor: pointer; }
+  details a { display: inline-block; min-height: 44px; margin-top: .7rem; padding-block: .4rem; }
+  output { margin-inline-start: .5rem; }
 </style>

@@ -1,0 +1,65 @@
+---
+interface Props { lang:'zh'|'en' }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(zhText:string,enText:string)=>zh?zhText:enText;
+const routes=[
+  {id:'everyday',name:t('日常办公','Office'),title:t('把邮件整理成待办，谁来负责？','Who owns the task in this email?'),
+    idea:t('先圈出原文里的负责人和期限。没有写明的地方，给同事留一个问题。','Mark the owner and deadline in the email. Turn missing details into questions for a colleague.'),
+    steps:[[t('区分事实和推断','Spot assumptions'),'blog/ai-prompt-acceptance/'],[t('核对两封邮件','Check two emails'),'blog/ai-prompt-acceptance/#mail-lab'],[t('自测未指定的负责人','Test a missing owner'),'ai/lab/#quiz-separate-shape-evidence']]},
+  {id:'product',name:t('产品','Product'),title:t('找到退货条款，为什么还答错？','Why did the returns assistant miss a fee?'),
+    idea:t('让同一个问题分别取回两条和四条材料。核对退货期限和附加费有没有一起找到。','Retrieve two passages, then four. Check whether the return deadline and the fee both appear.'),
+    steps:[[t('理解 RAG','Understand RAG'),'blog/ai-search-to-answer/'],[t('调整候选数','Change retrieval depth'),'blog/ai-search-to-answer/#retrieval'],[t('手算搜索排名','Score search rankings'),'ai/lab/#quiz-ranking-by-hand']]},
+  {id:'development',name:t('开发','Developer'),title:t('查不到续借工具，应该移除按钮吗？','Should a missing tool hide the Renew button?'),
+    idea:t('给工具清单的第二页换三种回包，分清查询超时、列表为空和找到工具。','Try three responses for page two. Distinguish a timeout from an empty page and a listed tool.'),
+    steps:[[t('读懂工具调用','Read a tool call'),'blog/ai-skill-to-arguments/'],[t('模拟第二页','Simulate page two'),'blog/langchain4j-mcp-unfinished-list/#article-exercise'],[t('核对后端交付物','Review backend deliverables'),'ai/roles/#role-java-integrator']]},
+  {id:'editorial',name:t('内容编辑','Editor'),title:t('一句调查结论，能经得住追问吗？','Can a survey claim stand up to scrutiny?'),
+    idea:t('把文案里的数字放回原表，核对受访者范围和措辞。找不到证据的动词要改。','Trace each number back to the table. Check who was surveyed and which verbs the data supports.'),
+    steps:[[t('找出统计口径变化','Check what was counted'),'blog/agent-oversight-denominator/'],[t('试做联合验收','Try the joint review'),'blog/ai-joint-review/#experiment'],[t('自查编辑交付物','Review editorial work'),'ai/roles/#role-editor-evidence']]}
+];
+---
+<section class="tasks" id="ai-tasks">
+  <h2>{t('从手边的任务开始','Choose a task')}</h2>
+  <div class="choices" role="group" aria-label={t('选择任务','Choose a task')} hidden>
+    {routes.map((r,i)=><button type="button" data-track={r.id} aria-pressed={i===0} aria-controls={'track-'+r.id}>{r.name}</button>)}
+  </div>
+  {routes.map(r=><div class="track" id={'track-'+r.id}>
+    <h3>{r.title}</h3><p>{r.idea}</p>
+    <ol>{r.steps.map(([label,url])=><li><a href={(zh?'/zh/':'/')+url}>{label}<span aria-hidden="true">→</span></a></li>)}</ol>
+  </div>)}
+</section>
+<script>
+  import {languageLink,passStudyState,takeStudyState} from '../scripts/study-switch';
+  const block=document.querySelector<HTMLElement>('#ai-tasks');
+  if(block){
+    const choices=[...block.querySelectorAll<HTMLButtonElement>('[data-track]')];
+    const restore=takeStudyState<string>('ai-task')??history.state?.aiTask;
+    function show(selected:HTMLButtonElement){
+      for(const choice of choices) {
+        choice.setAttribute('aria-pressed',String(choice===selected));
+        document.getElementById(choice.getAttribute('aria-controls')!)!.hidden=choice!==selected;
+      }
+      history.replaceState({...history.state,aiTask:selected.dataset.track},'');
+    }
+    for(const button of choices)button.addEventListener('click',()=>show(button));
+    show(choices.find(el=>el.dataset.track===restore)??choices[0]);
+    block.querySelector<HTMLElement>('.choices')!.hidden=false;
+    document.addEventListener('click',event=>{if(languageLink(event))passStudyState('ai-task',history.state?.aiTask)});
+  }
+</script>
+<style>
+  .tasks{min-width:0;align-self:start;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:14px;padding:clamp(14px,2vw,24px);scroll-margin-top:calc(var(--bar) + 16px)}
+  h2{font:700 20px/1.35 var(--desk-sans);margin:0 0 12px;color:var(--desk-ink)}
+  .choices:not([hidden]){display:flex;gap:3px;flex-wrap:wrap}
+  button{background:transparent;color:var(--desk-dim);border:none;min-height:44px;padding:6px 11px;border-radius:8px;cursor:pointer;font:600 14px/1.4 var(--desk-sans)}
+  button:hover{color:var(--desk-green)}
+  button[aria-pressed=true]{background:var(--desk-green);color:var(--desk-bg)}
+  h3{margin:18px 0 8px;font:700 clamp(18px,1.65vw,22px)/1.5 var(--desk-sans);color:var(--desk-ink)}
+  p{color:var(--desk-text);font-size:15px;margin:0 0 12px}
+  ol{margin:0;padding-inline-start:1.45rem;color:var(--desk-green)}
+  li{border-top:1px solid var(--desk-line);padding-left:4px}
+  li::marker{font-size:.9rem;font-weight:600}
+  a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding-block:6px;text-decoration:none;color:var(--desk-ink);font:600 15px/1.5 var(--desk-sans)}
+  a:hover{text-decoration:underline}span{color:var(--desk-green)}
+  @media(max-width:450px){.choices:not([hidden]){display:grid;grid-template-columns:1fr 1fr}}
+</style>

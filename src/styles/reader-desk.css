@@ -12,7 +12,8 @@ article.shell .article-view button[aria-pressed=true],article.shell .focus-readi
 article.shell .reader-toolbar:not([hidden]){flex-wrap:wrap}
 /* Reflow text in one paint even if several settings change together. */
 @media(prefers-reduced-motion:reduce){
- article[data-reader] .prose,article[data-reader] .prose *{transition-duration:0s!important}
+ article.shell:is(.post,.reading-article),article.shell .post-header,article.shell .article-view,
+ article.shell .prose,article.shell .prose *{transition-duration:0s!important}
 }
 article.shell .reader-progress-label{display:flex;gap:5px}
 article.shell .reading-progress{left:var(--rail);right:0;width:auto}
@@ -30,10 +31,26 @@ html.reader-focus{--rail:0px;--bar:0px}
 html.reader-focus :is(.site-header,.reading-body-aside,.post-aside,.reading-outline-mobile,.post-mobile-toc){display:none}
 html.reader-focus article.shell{max-width:750px}
 html.reader-focus :is(.reading-body-grid,.post-body-grid){display:block}
-html.reader-focus article.shell .focus-reading:not([hidden]){position:fixed;top:12px;right:16px;z-index:20;color:var(--desk-red);box-shadow:0 2px 12px #26201412}
-html.reader-focus article.shell .reader-toolbar:not([hidden]){padding-right:115px;top:0}
-html.reader-focus .reading-article{padding-top:48px}
-html.reader-focus .post .article-tools{padding-right:112px}
+html.reader-focus article.shell .article-view{position:fixed;inset:0 0 auto;z-index:20;justify-content:center;min-height:56px;background:var(--desk-bg);border-bottom:1px solid var(--desk-line)}
+html.reader-focus article.shell .focus-reading:not([hidden]){min-height:44px;color:var(--desk-red)}
+html.reader-focus article.shell .reader-toolbar:not([hidden]){top:0;background:var(--desk-bg)}
+html.reader-focus .post .post-header{padding-top:64px}
+html.reader-focus .post :is(.prose [id],#article-exercise,#energy-check,#energy-plot,#experiment,#retrieval,#mail-lab){scroll-margin-top:72px}
+article.shell :is(.reading-outline-mobile,.post-mobile-toc){padding:0}
+article.shell :is(.reading-outline-mobile,.post-mobile-toc)>summary{min-height:46px;padding:12px 14px;line-height:22px}
+article.shell .post-mobile-toc .toc,article.shell .reading-outline-mobile .reading-outline-list{margin:0;padding:0 14px 10px}
+article.shell .post-mobile-toc .toc a{display:block;min-height:44px;padding-block:10px}
+article.shell .prose .article-table-hint{display:block;color:var(--desk-dim);font:14px/1.5 var(--desk-sans);margin-top:1rem}
+article.shell .prose .article-table-hint[hidden]{display:none}
+article.shell .article-table-hint:not([hidden])+table{margin-top:.45rem}
+article.shell .prose table[tabindex]:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
+@media(max-width:740px){
+  .post-text:not(:has(.energy-rail)) .prose table :is(td,th){overflow-wrap:normal;word-break:normal}
+  .post-text:not(:has(.energy-rail)) .prose table:has(tr>:nth-child(4)) :is(td,th){min-width:5.8em}
+  .post-text:not(:has(.energy-rail)) .prose table:has(tr>:nth-child(4)) :is(td,th):first-child{min-width:4.4em}
+  .post-text:not(:has(.energy-rail)) .prose:lang(zh) table:not(:has(tr>:nth-child(4))) :is(td,th){min-width:5em}
+  .post-text:not(:has(.energy-rail)) .prose table:has(tr>:nth-child(5)) tr>:first-child{position:sticky;left:0;background:var(--desk-bg);border-inline-end:1px solid var(--desk-line)}
+}
 @media(max-width:920px){
  article.shell .post-text>.practice-card{display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 12px}
 }
