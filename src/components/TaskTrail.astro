@@ -1,0 +1,48 @@
+---
+import {aiTasks} from '../data/ai-tasks';
+interface Props {zh:boolean;slug:string}
+const {zh,slug}=Astro.props;
+const task=aiTasks(zh).find(r=>r.slug===slug);
+const home=(zh?'/zh/':'/')+'ai/';
+---
+{task&&<nav class="task-trail" hidden data-origin-task={task.id} data-lab-id={task.lab} aria-label={zh?'本次任务':'Current task'}>
+  <a data-next-check href={home+'#check-'+task.id}>{zh?'下一步 · ':'Next · '}{task.steps[2]} →</a>
+  <a href={home+'#track-'+task.id}>{zh?'回到任务 · ':'Back to task · '}{task.name}</a>
+</nav>}
+<script>
+  import {languageLink,passStudyState,takeStudyState} from '../scripts/study-switch';
+  const trail=document.querySelector<HTMLElement>('[data-origin-task]');
+  if(trail){
+    const id=trail.dataset.originTask;
+    const transfer=takeStudyState<{task:string;path:string}>('article-task');
+    const fromTask=transfer?.task===id&&transfer.path===location.pathname;
+    const ref=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
+    if(history.state?.articleTask===id||(fromTask&&ref?.type==='navigate')){
+      history.replaceState({...history.state,articleTask:id},'');
+      const lab=document.getElementById(trail.dataset.labId!);
+      trail.hidden=false;
+      if(lab) {
+        const next=trail.cloneNode(true) as HTMLElement;
+        next.removeAttribute('data-origin-task');
+        const note=lab.querySelector('#retrieval-note');
+        if(note)note.after(next);
+        else lab.append(next);
+        if(note)trail.remove();
+        else {
+          const redo=document.createElement('a');
+          redo.href='#'+lab.id;
+          redo.textContent=document.documentElement.lang.startsWith('zh')?'回到本页练习':'Return to the exercise';
+          trail.prepend(redo);
+        }
+      }
+      document.addEventListener('click',event=>{
+        const link=languageLink(event);
+        if(link)passStudyState('article-task',{task:id,path:link.pathname});
+      });
+    }
+  }
+</script>
+<style>
+  .task-trail:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--desk-line);margin-top:14px;padding-top:4px}
+  .task-trail a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.5 var(--desk-sans);color:var(--desk-green);text-underline-offset:4px}
+</style>

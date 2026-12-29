@@ -2,7 +2,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { postSlug } from '../utils';
 import { sections, sectionOf } from '../data/ai';
-import { terms, practiceLink, publisher } from '../data/ai-resources';
+import { terms, resourcePractice, newsSources } from '../data/ai-resources';
+import { introTerms } from '../scripts/search-terms';
 import { isRecord } from '../data/series.mjs';
 import { exercises } from '../lab/exercises';
 import LabLinks from './LabLinks.astro';
@@ -21,55 +22,69 @@ const items=posts.flatMap(p=>{
   const translated=pairs.get(slug)!;
   const kind=sectionOf(ai);
   const news=ai.kind==='news'?ai:undefined;
-  const source=news?publisher(news.publisher):'';
+  const sources=news?newsSources(news):[];
   const date=(news?.eventDate ?? p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10);
-  const exercise=tasks.find(row=>row.article===slug);
-  const action=practiceLink(slug)||(exercise?'/ai/lab/code/#'+exercise.id:'');
-  const extra=[translated.title,translated.description,...p.data.tags,...translated.tags,...(terms[slug]??[]),slug,sections[kind].zh,sections[kind].en].join(' ');
-  return [{slug,kind,date,source,url:news?.source,action,extra,title:p.data.title,summary:p.data.description}];
+  const dateLabel=news?.eventDate?t('事件','Event'):p.data.updatedDate?t('更新','Updated'):t('发布','Published');
+  const action=resourcePractice(slug,tasks);
+  const compare=action.startsWith('/labs/');
+  const extra=[p.data.title,p.data.description,translated.title,translated.description,...p.data.tags,...translated.tags,
+    ...(terms[slug]??[]),slug,introTerms(slug),sections[kind].zh,sections[kind].en,date,...sources.map(s=>s.name)].join(' ');
+  return [{slug,kind,date,dateLabel,sources,action,compare,extra,title:p.data.title,summary:p.data.description}];
 }).sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
-const sources=[...new Set(items.flatMap(item=>item.source?[item.source]:[]))].sort();
+const sources=[...new Set(items.flatMap(item=>item.sources.map(s=>s.name)))].sort();
 const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
 ---
 <section class="resources" data-resources>
   <div class="filters" data-filter-bar hidden>
-    <label class="query">{t('查资料','Find resources')}
-      <input type="search" autocomplete="off" maxlength="160" data-query placeholder={t('试试 RAG、MCP、上下文、Google','Try RAG, MCP, context or Google')}/>
+    <label class="query">{t('查资料','Find resources')} <span data-count aria-hidden="true"></span>
+      <input type="search" autocomplete="off" maxlength="160" data-query placeholder={t('试试 RAG、MCP、Google','Try RAG, MCP, Google')}/>
     </label>
     <label>{t('栏目','Section')}
       <select data-section><option value="">{t('全部栏目','All sections')}</option>
         {Object.entries(sections).map(([key,v])=><option value={key}>{v[lang]}</option>)}
       </select>
     </label>
-    <label>{t('情报来源','News source')}
+    <label class="source">{t('情报来源','News source')}
       <select data-source><option value="">{t('不限来源','Any source')}</option>
         {sources.map(v=><option>{v}</option>)}
       </select>
     </label>
     <label>{t('月份','Month')}
       <select data-month><option value="">{t('全部时间','All dates')}</option>
-        {months.map(v=><option>{v}</option>)}
+        {months.map(v=><option value={v}>{v}</option>)}
       </select>
     </label>
     <div class="row">
-      <label><input type="checkbox" data-hands/> {t('只看带互动练习的资料','With interactive exercises')}</label>
+      <label><input type="checkbox" data-hands/> {t('只看练习或实验','With exercises or experiments')}</label>
+      <label><input type="checkbox" data-comparisons/> {t('只看对比实验','Comparisons only')}</label>
       <button data-clear type="button">{t('清除筛选','Clear filters')}</button>
     </div>
+    <small data-source-note></small>
   </div>
   <div class="index-title">
     <h2 data-total role="status" aria-live="polite">{t('全部资料','All resources')} · {items.length}</h2>
-    <span>{t('情报按事件日期，其他资料按最近更新日期。','News uses event dates. Other entries use the latest update.')}</span>
+    <span>{t('情报按事件日期，其他资料按更新或发布日期。','News uses event dates. Other entries use update or publication dates.')}</span>
   </div>
-  <p data-empty hidden>{t('没有符合条件的资料。试试更短的关键词，或清除筛选。','No matches. Try a shorter term or clear the filters.')}</p>
+  <p data-intro hidden>
+    <a href={prefix+'/ai/'}>{t('AI 专栏概览','AI overview')}</a> ·
+    <a href={prefix+'/learn/#ai'}>{t('从初识 AI 开始','Start with AI basics')}</a>
+  </p>
+  <div data-empty hidden>
+    <p data-message></p>
+    <button data-drop-month type="button" hidden>{t('取消月份限制','Remove month')}</button>
+    <a data-site-search href={prefix+'/'} hidden>{t('用原词搜全站文章和样本','Search all articles and samples for this term')} →</a>
+  </div>
   <div data-list>
-    {items.map(item=><article data-item data-topic={item.kind} data-publisher={item.source} data-period={item.date.slice(0,7)} data-extra={item.extra}>
-      <div class="meta"><time datetime={item.date}>{item.date}</time><span>{sections[item.kind][lang]}</span></div>
+    {items.map(item=><article data-item={item.slug} data-topic={item.kind} data-publisher={item.sources.map(s=>s.name).join('|')} data-period={item.date.slice(0,7)} data-extra={item.extra}>
+      <div class="meta"><time datetime={item.date}>{item.dateLabel} {item.date}</time><span>{sections[item.kind][lang]}</span></div>
       <div>
         <h3><a href={prefix+'/blog/'+item.slug+'/'}>{item.title}</a></h3>
         <p>{item.summary}</p>
-        {(item.source||item.action)&&<div class="actions">
-          {item.source&&<a href={item.url} target="_blank" rel="noopener noreferrer">{t('原文','Source')} · {item.source} ↗</a>}
-          {item.action&&<a class="try" data-try href={prefix+item.action}>{t('动手练习','Try the exercise')} →</a>}
+        {!!(item.sources.length||item.action)&&<div class="actions">
+          {item.sources.map(s=><a href={s.url} target="_blank" rel="noopener noreferrer">{t('原文','Source')} · {s.name} ↗</a>)}
+          {item.action&&<a class="try" data-try={!item.compare||undefined} data-compare={item.compare||undefined} href={prefix+item.action}>
+            {item.compare?t('对比实验','Compare samples'):t('动手练习','Try the exercise')} →
+          </a>}
         </div>}
       </div>
     </article>)}
@@ -81,6 +96,7 @@ const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
 </section>
 <script>
   import {handOffSearch,readSearch,saveSearch} from '../scripts/search-state';
+  import {aiQuery,hasTerm} from '../scripts/search-terms';
   const library=document.querySelector<HTMLElement>('[data-resources]');
   if(library){
     const get=<T extends HTMLElement>(attr:string)=>library.querySelector<T>('[data-'+attr+']')!;
@@ -89,15 +105,17 @@ const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
     const source=get<HTMLSelectElement>('source');
     const month=get<HTMLSelectElement>('month');
     const hands=get<HTMLInputElement>('hands');
+    const comparisons=get<HTMLInputElement>('comparisons');
     const more=get<HTMLButtonElement>('more');
     const zh=document.documentElement.lang.startsWith('zh');
-    const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().trim();
+    const t=(cn:string,en:string)=>zh?cn:en;
     const rows=[...library.querySelectorAll<HTMLElement>('[data-item]')].map(el=>({
-      el,text:normalize(el.textContent+' '+el.dataset.extra),practice:!!el.querySelector('[data-try]')
+      el,text:el.dataset.extra!.normalize('NFKC').toLowerCase(),sources:el.dataset.publisher!.split('|'),
+      practice:!!el.querySelector('.try'),comparison:!!el.querySelector('[data-compare]')
     }));
     const saved=readSearch();
     const url=new URL(location.href);
-    const [pub,when,practical]=(saved.filters||'').split('|');
+    const [pub,when,practical,compare,automatic]=(saved.filters||'').split('|');
     const select=(el:HTMLSelectElement,value:string|null|undefined)=>{
       if([...el.options].some(o=>o.value===value))el.value=value!;
     };
@@ -106,42 +124,122 @@ const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
     select(source,pub);
     select(month,when??url.searchParams.get('month'));
     hands.checked=practical==='yes';
+    comparisons.checked=compare==='yes';
+    let autoNews=automatic==='yes';
     let limit=Math.max(12,saved.limit||0);
     function state(){
-      return {query:field.value,scope:topic.value,filters:[source.value,month.value,hands.checked?'yes':''].join('|'),limit};
+      const flags=[hands.checked,comparisons.checked,autoNews].map(v=>v?'yes':'');
+      return {query:field.value,scope:topic.value,filters:[source.value,month.value,...flags].join('|'),limit};
+    }
+    function counts(select:HTMLSelectElement, totals:Map<string,number>){
+      for(const option of select.options) {
+        if(!option.value)continue;
+        const label=option.dataset.label??=option.text;
+        option.text=label+' ('+(totals.get(option.value)??0)+')';
+      }
     }
     function render(){
-      const words=normalize(field.value).split(/\s+/).filter(Boolean);
-      let count=0;
-      for(const {el,text,practice} of rows){
+      const query=aiQuery(field.value);
+      const words=query.split(/\s+/).filter(Boolean);
+      const terms=words.filter(w=>!/^(练习|互动练习|exercises?)$/.test(w));
+      const practiceOnly=hands.checked||terms.length<words.length;
+      let count=0,withoutMonth=0;
+      const topics=new Map<string,number>(),months=new Map<string,number>();
+      for(const {el,text,sources,practice,comparison} of rows){
         const d=el.dataset;
-        const ok=(!topic.value||d.topic===topic.value)&&(!source.value||d.publisher===source.value)
-          &&(!month.value||d.period===month.value)&&(!hands.checked||practice)&&words.every(w=>text.includes(w));
+        const matches=(!practiceOnly||practice)&&(!comparisons.checked||comparison)&&terms.every(w=>hasTerm(text,w));
+        const inMonth=!month.value||d.period===month.value;
+        const inTopic=(!topic.value||d.topic===topic.value)&&(!source.value||sources.includes(source.value));
+        if(matches&&inMonth&&(d.topic!=='news'||!source.value||sources.includes(source.value)))
+          topics.set(d.topic!,1+(topics.get(d.topic!)??0));
+        if(matches&&inTopic){
+          months.set(d.period!,1+(months.get(d.period!)??0));
+          withoutMonth++;
+        }
+        const ok=matches&&inMonth&&inTopic;
         if(ok)count++;
         el.hidden=!ok||count>limit;
       }
+      counts(topic,topics);
+      counts(month,months);
+      source.disabled=!!topic.value&&topic.value!=='news';
+      get('source-note').hidden=topic.value==='news';
+      get('source-note').textContent=source.disabled
+        ?t('切换至 AI 情报才能选择来源。','Switch to AI Intelligence to filter by source.')
+        :t('选择来源会切换到 AI 情报。','Choosing a source switches to AI Intelligence.');
+      get('intro').hidden=!['人工智能','llm'].includes(query);
       get('total').textContent=zh?'找到 '+count+' 篇资料':count+' '+(count===1?'resource':'resources');
+      get('count').textContent=get('total').textContent;
       get('empty').hidden=!!count;
+      const dropMonth=!!month.value&&withoutMonth>0;
+      get('drop-month').hidden=!dropMonth;
+      get('site-search').hidden=!query;
+      get('message').textContent=dropMonth
+        ? t('这个月没有匹配的资料。','No matches this month.')
+        : query?t('专栏内没有匹配的资料。全站还可查找技术文章和实验样本。','No matches here. Site search also includes technical articles and lab samples.')
+          :t('此筛选组合没有结果。请放宽筛选条件。','No results for this combination. Remove a filter.');
       more.hidden=limit>=count;
-      saveSearch(state());
+      const next=Math.min(12,count-limit);
+      if(next>0)more.textContent=t('再看 '+next+' 篇','Show '+next+' more');
+      const target=new URL(location.href);
+      for(const [key,value] of [['section',topic.value],['month',month.value]]){
+        if(value) target.searchParams.set(key,value);
+        else target.searchParams.delete(key);
+      }
+      saveSearch(state(),target);
     }
     get('filter-bar').hidden=false;
     const reset=()=>{limit=12;render()};
     field.addEventListener('input',e=>{if(!(e as InputEvent).isComposing)reset()});
     field.addEventListener('compositionend',reset);
-    topic.addEventListener('change',()=>{if(topic.value!=='news')source.value='';reset()});
-    source.addEventListener('change',()=>{if(source.value)topic.value='news';reset()});
-    for(const ctrl of [month,hands])ctrl.addEventListener('change',reset);
+    topic.addEventListener('change',()=>{
+      autoNews=false;
+      if(topic.value!=='news')source.value='';
+      reset();
+    });
+    source.addEventListener('change',()=>{
+      if(source.value&&!topic.value){topic.value='news';autoNews=true}
+      else if(!source.value&&autoNews){topic.value='';autoNews=false}
+      reset();
+    });
+    for(const ctrl of [month,hands,comparisons])ctrl.addEventListener('change',reset);
+    get('drop-month').addEventListener('click',()=>{
+      month.value='';reset();month.focus();
+    });
     get('clear').addEventListener('click',()=>{
       field.value=topic.value=source.value=month.value='';
-      hands.checked=false;reset();field.focus();
+      autoNews=hands.checked=comparisons.checked=false;reset();field.focus();
     });
     more.addEventListener('click',()=>{
       const first=limit;limit+=12;render();
       library.querySelectorAll<HTMLAnchorElement>('[data-item]:not([hidden]) h3 a')[first]?.focus();
     });
-    handOffSearch('a[data-language-switch]',state,()=>!field.value||confirm(zh?'无法传递搜索词。清空后切换语言？':'Your search cannot be transferred. Switch languages and clear it?'));
+    const header=()=>document.querySelector<HTMLElement>('.site-header')?.offsetHeight??0;
+    function withPosition(){
+      if(get('filter-bar').getBoundingClientRect().bottom>header())return state();
+      const line=innerHeight/2;
+      const current=rows.find(({el})=>!el.hidden&&el.getBoundingClientRect().bottom>=line)?.el;
+      return current?{...state(),anchor:current.dataset.item,top:current.getBoundingClientRect().top-header()}:state();
+    }
+    handOffSearch('a[data-language-switch]',withPosition,()=>!field.value||confirm(t('无法传递搜索词。清空后切换语言？','Your search cannot be transferred. Switch languages and clear it?')));
+    handOffSearch('[data-site-search]',()=>({query:field.value.trim(),scope:'all'}),()=>{
+      const search=document.querySelector<HTMLInputElement>('#library-search');
+      if(search){
+        search.value=field.value.trim();
+        search.focus();
+        search.dispatchEvent(new Event('input'));
+      }
+      return false;
+    });
     render();
+    if(saved.anchor){
+      const target=rows.find(({el})=>!el.hidden&&el.dataset.item===saved.anchor)?.el;
+      if(target)requestAnimationFrame(()=>{
+        const rect=target.getBoundingClientRect();
+        const offset=Math.max(44-rect.height,Math.min(saved.top??0,innerHeight-header()-110));
+        window.scrollBy({top:rect.top-header()-offset,behavior:'instant'});
+      });
+    }
   }
 </script>
 <style>
@@ -149,14 +247,18 @@ const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
   .resources [hidden]{display:none}
   .filters{padding:16px 18px 8px;display:grid;grid-template-columns:2fr 1.1fr 1fr .85fr;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:12px;gap:6px 14px}
   label{min-width:0;color:var(--desk-text);font:600 14px/1.6 var(--desk-sans)}
+  [data-count]{display:none}
   select,input[type=search],button{background:var(--desk-bg);color:var(--desk-ink);font:400 15px/1.45 var(--desk-sans);border:1px solid var(--desk-line);border-radius:8px;min-height:44px;padding:8px 10px}
   select,input[type=search]{display:block;width:100%;margin-top:4px;font-size:16px}
-  .row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+  .row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+  [data-source-note]{grid-column:1/-1;color:var(--desk-dim);font:14px/1.5 var(--desk-sans);margin-bottom:6px}
+  [data-empty] a,[data-intro] a{display:inline-flex;align-items:center;min-height:44px;color:var(--desk-green)}
+  [data-empty] button{margin-right:12px}
   .row label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}
   input[type=checkbox]{accent-color:var(--desk-green);width:17px;height:17px}
   button{cursor:pointer;color:var(--desk-green);font-weight:600}
   button:hover{border-color:currentColor}
-  [data-clear]{padding-inline:0;border:0;background:transparent;font-size:14px}
+  [data-clear]{margin-left:auto;padding-inline:0;border:0;background:transparent;font-size:14px}
   .index-title,.actions,.meta{display:flex;flex-wrap:wrap;column-gap:16px;align-items:center}
   .index-title{margin:26px 0 8px;justify-content:space-between}
   h2{font-size:20px;margin:0;color:var(--desk-ink)}
@@ -173,7 +275,9 @@ const months=[...new Set(items.map(item=>item.date.slice(0,7)))];
   @media(max-width:840px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.query{grid-column:1/-1}}
   @media(max-width:640px){
     .filters{padding:10px 12px 4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
-    .query,.filters label:nth-child(2){grid-column:1/-1}
+    .filters>label{grid-column:1/-1}
+    [data-count]{display:inline;float:right;color:var(--desk-green)}
+    .row{gap:0 12px}
     article{grid-template-columns:minmax(0,1fr);padding:14px 0}.meta{flex-direction:row;gap:10px}
     h3{font-size:17px}.index-title span{font-size:13px}
   }

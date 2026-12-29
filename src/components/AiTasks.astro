@@ -3,20 +3,9 @@ interface Props { lang:'zh'|'en' }
 const {lang}=Astro.props;
 const zh=lang==='zh';
 const t=(zhText:string,enText:string)=>zh?zhText:enText;
-const routes=[
-  {id:'everyday',name:t('日常办公','Office'),title:t('把邮件整理成待办，谁来负责？','Who owns the task in this email?'),
-    idea:t('先圈出原文里的负责人和期限。没有写明的地方，给同事留一个问题。','Mark the owner and deadline in the email. Turn missing details into questions for a colleague.'),
-    steps:[[t('区分事实和推断','Spot assumptions'),'blog/ai-prompt-acceptance/'],[t('核对两封邮件','Check two emails'),'blog/ai-prompt-acceptance/#mail-lab'],[t('自测未指定的负责人','Test a missing owner'),'ai/lab/#quiz-separate-shape-evidence']]},
-  {id:'product',name:t('产品','Product'),title:t('找到退货条款，为什么还答错？','Why did the returns assistant miss a fee?'),
-    idea:t('让同一个问题分别取回两条和四条材料。核对退货期限和附加费有没有一起找到。','Retrieve two passages, then four. Check whether the return deadline and the fee both appear.'),
-    steps:[[t('理解 RAG','Understand RAG'),'blog/ai-search-to-answer/'],[t('调整候选数','Change retrieval depth'),'blog/ai-search-to-answer/#retrieval'],[t('手算搜索排名','Score search rankings'),'ai/lab/#quiz-ranking-by-hand']]},
-  {id:'development',name:t('开发','Developer'),title:t('查不到续借工具，应该移除按钮吗？','Should a missing tool hide the Renew button?'),
-    idea:t('给工具清单的第二页换三种回包，分清查询超时、列表为空和找到工具。','Try three responses for page two. Distinguish a timeout from an empty page and a listed tool.'),
-    steps:[[t('读懂工具调用','Read a tool call'),'blog/ai-skill-to-arguments/'],[t('模拟第二页','Simulate page two'),'blog/langchain4j-mcp-unfinished-list/#article-exercise'],[t('核对后端交付物','Review backend deliverables'),'ai/roles/#role-java-integrator']]},
-  {id:'editorial',name:t('内容编辑','Editor'),title:t('一句调查结论，能经得住追问吗？','Can a survey claim stand up to scrutiny?'),
-    idea:t('把文案里的数字放回原表，核对受访者范围和措辞。找不到证据的动词要改。','Trace each number back to the table. Check who was surveyed and which verbs the data supports.'),
-    steps:[[t('找出统计口径变化','Check what was counted'),'blog/agent-oversight-denominator/'],[t('试做联合验收','Try the joint review'),'blog/ai-joint-review/#experiment'],[t('自查编辑交付物','Review editorial work'),'ai/roles/#role-editor-evidence']]}
-];
+import {aiTasks} from '../data/ai-tasks';
+const routes=aiTasks(zh);
+const base=zh?'/zh/':'/';
 ---
 <section class="tasks" id="ai-tasks">
   <h2>{t('从手边的任务开始','Choose a task')}</h2>
@@ -25,7 +14,18 @@ const routes=[
   </div>
   {routes.map(r=><div class="track" id={'track-'+r.id}>
     <h3>{r.title}</h3><p>{r.idea}</p>
-    <ol>{r.steps.map(([label,url])=><li><a href={(zh?'/zh/':'/')+url}>{label}<span aria-hidden="true">→</span></a></li>)}</ol>
+    <ol>
+      <li><a data-route={r.id} href={base+'blog/'+r.slug+'/'}>{r.steps[0]}<span aria-hidden="true">→</span></a></li>
+      <li><a data-route={r.id} href={base+'blog/'+r.slug+'/#'+r.lab}>{r.steps[1]}<span aria-hidden="true">→</span></a></li>
+      <li><a href={'#check-'+r.id}>{r.steps[2]}<span aria-hidden="true">→</span></a></li>
+    </ol>
+  </div>)}
+  {routes.map(r=><div class="check" id={'check-'+r.id} tabindex="-1">
+    <h3>{r.steps[2]}</h3>
+    <p>{r.question}</p>
+    <details><summary>{t('查看核对依据','Check your reasoning')}</summary><p>{r.answer}</p></details>
+    <a href={'#track-'+r.id}>{t('回到任务','Back to the task')} ↑</a>
+    <a href={base+'ai/'+r.more}>{r.extra} →</a>
   </div>)}
 </section>
 <script>
@@ -33,23 +33,63 @@ const routes=[
   const block=document.querySelector<HTMLElement>('#ai-tasks');
   if(block){
     const choices=[...block.querySelectorAll<HTMLButtonElement>('[data-track]')];
-    const restore=takeStudyState<string>('ai-task')??history.state?.aiTask;
-    function show(selected:HTMLButtonElement){
+    const restore=takeStudyState<{task:string;open:boolean}>('ai-task');
+    const pick=(id?:string)=>choices.find(el=>el.dataset.track===id);
+    function show(selected:HTMLButtonElement,check=false){
       for(const choice of choices) {
         choice.setAttribute('aria-pressed',String(choice===selected));
         document.getElementById(choice.getAttribute('aria-controls')!)!.hidden=choice!==selected;
+        document.getElementById('check-'+choice.dataset.track)!.hidden=!check||choice!==selected;
       }
       history.replaceState({...history.state,aiTask:selected.dataset.track},'');
     }
-    for(const button of choices)button.addEventListener('click',()=>show(button));
-    show(choices.find(el=>el.dataset.track===restore)??choices[0]);
+    function route(){
+      const fragment=/^#(check|track)-([a-z]+)$/.exec(location.hash);
+      const active=pick(fragment?.[2])??pick(restore?.task)??pick(history.state?.aiTask)??choices[0];
+      const check=fragment?.[1]==='check';
+      show(active,check);
+      if(check&&restore?.open)block!.querySelector<HTMLDetailsElement>('.check:not([hidden]) details')!.open=true;
+      if(fragment||location.hash==='#ai-tasks'){
+        const node=check ? document.getElementById(location.hash.slice(1)) : block;
+        node?.scrollIntoView({behavior:'instant'});
+        if(check)node?.focus({preventScroll:true});
+      }
+    }
+    for(const button of choices)button.addEventListener('click',()=>{
+      if(/^#(track|check)-/.test(location.hash))history.replaceState(history.state,'','#ai-tasks');
+      show(button);
+    });
     block.querySelector<HTMLElement>('.choices')!.hidden=false;
-    document.addEventListener('click',event=>{if(languageLink(event))passStudyState('ai-task',history.state?.aiTask)});
+    block.addEventListener('click',event=>{
+      if(event.button||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey||event.defaultPrevented)return;
+      const link=event.target instanceof Element&&event.target.closest<HTMLAnchorElement>('a[data-route]');
+      if(link)passStudyState('article-task',{task:link.dataset.route,path:link.pathname},false);
+    });
+    route();
+    window.addEventListener('hashchange',route);
+    document.addEventListener('click',event=>{
+      const link=languageLink(event);
+      if(!link)return;
+      const check=block.querySelector<HTMLElement>('.check:not([hidden])');
+      const visible=(node:HTMLElement)=>{
+        const r=node.getBoundingClientRect();
+        return r.top<innerHeight*.65&&r.bottom>(document.querySelector('.site-header')?.clientHeight??0)+50;
+      };
+      const task=history.state?.aiTask;
+      if(check&&visible(check))link.hash=check.id;
+      else if(visible(block))link.hash='track-'+task;
+      else if(/^#(?:ai-tasks|check-|track-)/.test(link.hash))link.hash='';
+      passStudyState('ai-task',{task,open:!!check?.querySelector('details[open]')});
+    });
   }
 </script>
 <style>
   .tasks{min-width:0;align-self:start;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:14px;padding:clamp(14px,2vw,24px);scroll-margin-top:calc(var(--bar) + 16px)}
   h2{font:700 20px/1.35 var(--desk-sans);margin:0 0 12px;color:var(--desk-ink)}
+  .check{scroll-margin-top:calc(var(--bar) + 18px);border-top:1px solid var(--desk-line)}
+  .check details{margin-block:4px 10px}
+  .check summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--desk-green);font-weight:600}
+  .check a{color:var(--desk-green)}
   .choices:not([hidden]){display:flex;gap:3px;flex-wrap:wrap}
   button{background:transparent;color:var(--desk-dim);border:none;min-height:44px;padding:6px 11px;border-radius:8px;cursor:pointer;font:600 14px/1.4 var(--desk-sans)}
   button:hover{color:var(--desk-green)}

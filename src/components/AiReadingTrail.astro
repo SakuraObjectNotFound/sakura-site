@@ -18,7 +18,7 @@ const labels:Record<string,string>={
   };
 ---
 {current&&<nav class="more-in-shelf" aria-label={t('继续阅读','Read on')}>
-  <a href={root+'ai/'+current.href}>{t('本组目录','Series index')} · {current.index+1} / {current.slugs.length}</a>
+  <a href={root+'ai/'+current.href.split('#')[0]+'#term-'+slug}>{t('本组目录','Series index')} · {current.index+1} / {current.slugs.length}</a>
   {nextPost&&<a href={root+'blog/'+next+'/'}>{t('接着读','Read next')} · {nextPost.data.title} →</a>}
   {lab&&<a data-practice-link href={root+'ai/lab/code/#'+lab}>{t('动手练习','Try it')} · {labels[lab]} →</a>}
 </nav>}

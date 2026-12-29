@@ -347,21 +347,77 @@ export function mountLab() {
   }
   function edited() {
     next.hidden = true;
+    if(lastCheck)lastCheck={kind:'stale'};
     if (challenge && state.textContent) results();
     if (worker) end(t('代码已修改，请重新运行。','Code changed. Run again.'));
     else if (state.textContent) {
       state.dataset.status='idle';
-      state.textContent=t('上次运行的结果','Previous run');
+      state.textContent=t('上次运行的结果已过期。代码已修改，请重新运行。','Previous run is out of date. Code changed. Run again.');
     }
     updateDraft(read());
   }
   let key = '', starter = '', target = '', worker: Run | null = null, timer = 0;
+  // Only the public sample can be reconstructed. Never serialize console output.
+  type Check = {kind:'sample'|'line'|'extra'|'pass'|'preview'|'error'|'stale'; index?:number};
+  let lastCheck: Check | undefined;
+  function lineMessage(i:number,actual?:string) {
+    const lines=actual?.split('\n'), expected=target.split('\n');
+    const line=String(i+1);
+    const note=challenge && i<expected.length ? t('第 '+line+' 组用例未通过。','Case '+line+' failed.') :
+      i>=expected.length ? t('第 '+line+' 行是多余的输出。','Extra output on line '+line+'.') :
+      lines && (!actual || i>=lines.length) ? t('缺少第 '+line+' 行。','Missing output on line '+line+'.') :
+      t('第 '+line+' 行与目标不同。','Line '+line+' differs from the target.');
+    const exercise=challenges.find(ex=>ex.id===task.value);
+    const tip=exercise && actual===exercise.initial ? '\n'+(practiceHint(exercise.id,zh) ?? (solo?'':exercise.feedback)) : '';
+    return note+'\n'+t('预期','Expected')+'  '+(expected[i]??'—')+
+      (lines?'\n'+t('实际','Received')+'  '+(lines[i]?.slice(0,100)||'—'):'')+tip;
+  }
+  document.addEventListener('click',event=>{
+    if (!languageLink(event) || worker || !lastCheck || !target) return;
+    const {top,bottom}=get('result').getBoundingClientRect();
+    passStudyState('lab-check',{key,check:lastCheck,visible:top<innerHeight-70 && bottom>100});
+  });
+  function restoreCheck() {
+    const previous=takeStudyState<{key:string;check:Check;visible:boolean}>('lab-check');
+    if (!previous?.check || previous.key!==key || !target) return;
+    const check=previous.check;
+    const exercise=challenges.find(ex=>ex.id===task.value);
+    const i=check.index ?? -1;
+    const initial=check.kind==='sample' && exercise && read()===starter ? exercise.initial : undefined;
+    const extra=exercise?.checks[i];
+    let message='';
+    switch(check.kind){
+      case 'sample':
+      case 'line':
+        if(!Number.isInteger(i)||i<0||i>target.split('\n').length)return;
+        message=lineMessage(i,initial);
+        break;
+      case 'extra':
+        if(!extra)return;
+        message=t('追加输入 '+(i+1)+' 的输出有误。','Extra input '+(i+1)+' failed.')+
+          '\n'+extra.call+'\n'+t('预期','Expected')+'  '+extra.target.replaceAll('\n',' ↵ ');
+        break;
+      case 'pass': message=t('上次运行已通过。','The previous run passed.'); break;
+      case 'preview': message=t('参考解输出正确，练习进度保持不变。','Reference output matches. Progress unchanged.'); break;
+      case 'error': message=t('上次运行出错。请重新运行查看详情。','The previous run failed. Run again for details.'); break;
+      case 'stale': message=t('代码已修改，上次结果已过期。请重新运行。','Code changed. The previous result is out of date. Run again.'); break;
+      default: return;
+    }
+    lastCheck=check;
+    output.textContent=initial ?? t('仅保留上次判题信息，需重新运行查看输出。','Only the previous check is shown. Run again to see output.');
+    state.textContent=message;
+    state.dataset.status=['sample','line','extra'].includes(check.kind)?'miss':'idle';
+    if(previous.visible) requestAnimationFrame(()=>{
+      if(lastCheck===check)get('result').scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
   function fromHash() {
     const [id,language] = location.hash.slice(1).split('/');
     task.value = titles.has(id) ? id : tasks[0].id;
     mode.value = language === 'python' ? 'py' : ['ts','java','py'].includes(language) ? language : 'js';
   }
   function end(message = '', error = false) {
+    lastCheck=error ? {kind:'error'} : undefined;
     window.clearTimeout(timer);
     worker?.terminate();
     worker = null;
@@ -391,6 +447,7 @@ export function mountLab() {
     const checks = exercise && (language()==='js' || language()==='ts') ? exercise.checks : [];
     const source = preview ? get('reference').textContent : read();
     if (source === null || (preview && !source)) return;
+    lastCheck=undefined;
     results();
     if (source.length > 48000) {
       output.textContent = '';
@@ -451,14 +508,8 @@ export function mountLab() {
           const lines = actual.split('\n'), expected = target.split('\n');
           let i = 0;
           while (lines[i] === expected[i]) i++;
-          const line = String(i + 1);
-          const note = challenge && i < expected.length ? t('第 ' + line + ' 组用例未通过。','Case ' + line + ' failed.') :
-            i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
-            !actual || i >= lines.length ? t('缺少第 ' + line + ' 行。','Missing output on line ' + line + '.') :
-            t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
-          const tip = exercise && actual===exercise.initial ? '\n'+(practiceHint(exercise.id,zh) ?? (solo?'':exercise.feedback)) : '';
-          finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
-            '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—') + tip);
+          finish(lineMessage(i,actual));
+          lastCheck={kind:source===starter && actual===exercise?.initial?'sample':'line',index:i};
           state.dataset.status = 'miss';
           return;
         }
@@ -468,6 +519,7 @@ export function mountLab() {
           finish(t('示例已通过，追加输入 '+(miss+1)+' 的输出有误。','Sample passed. Extra input '+(miss+1)+' failed.') +
             '\n'+check.call+'\n'+t('预期','Expected')+'  '+check.target.replaceAll('\n',' ↵ ') +
             '\n'+t('实际','Received')+'  '+(data.checks?.[miss]?.trim().slice(0,140).replaceAll('\n',' ↵ ') || '—'));
+          lastCheck={kind:'extra',index:miss};
           state.dataset.status = 'miss';
           return;
         }
@@ -475,11 +527,13 @@ export function mountLab() {
         if (preview) {
           finish(t('参考解输出正确，练习进度保持不变。','Reference output matches. Progress unchanged.') + report);
           state.dataset.status = 'preview';
+          lastCheck={kind:'preview'};
           return;
         }
         recordPass();
         finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + report);
         state.dataset.status = 'pass';
+        lastCheck={kind:'pass'};
         const upcoming = remaining();
         if (course) {
           rememberLanguage(language());
@@ -840,6 +894,10 @@ export function mountLab() {
   if(incoming && task.value==='scratch' && incoming.key==='sakura:code:v1:scratch:'+mode.value+track && typeof incoming.value==='string')
     inputs.set(incoming.key,incoming.value.slice(0,input.maxLength));
   open();
+  root.querySelector<HTMLElement>('[data-lab-wait]')!.hidden=true;
+  delete root.dataset.loading;
+  updateJump();
+  restoreCheck();
   const enhanceWhenReady = () => void upgrade();
   const network = (navigator as Navigator & {connection?: {saveData?: boolean, effectiveType?:string}}).connection;
   if (network?.saveData || network?.effectiveType?.endsWith('2g')) {

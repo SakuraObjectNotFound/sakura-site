@@ -5,10 +5,10 @@ export function languageLink(event:MouseEvent) {
   if(link && link.origin===location.origin && (!link.target || link.target==='_self'))return link;
 }
 
-export function passStudyState(slot:string, value:unknown) {
+export function passStudyState(slot:string, value:unknown, acrossLanguages=true) {
   try {
     sessionStorage.setItem('study:switch:'+slot,JSON.stringify({
-      time:Date.now(), zh:!document.documentElement.lang.startsWith('zh'), value,
+      time:Date.now(), zh:document.documentElement.lang.startsWith('zh')!==acrossLanguages, value,
     }));
     return true;
   }catch{return false}

@@ -87,6 +87,9 @@
 .code-lab .lab-out pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font: .93rem/1.7 Consolas,ui-monospace,monospace;padding:1rem}
 .lab-out #lab-output {background:var(--desk-soft);color:var(--desk-ink);max-height:38vh;min-height:68px;overflow:auto;flex:1;border-radius:0}
 .lab-check {padding:.9rem 1rem;font-size:.94rem}
+.lab-check [data-result-return]{display:flex;align-items:center;min-height:44px;width:fit-content;text-decoration:underline}
+.code-lab[data-loading] :is(.workbench,.work-jump,.lab-tabs,.lab-tips,.lab-details){display:none!important}
+.code-lab [data-lab-wait]{min-height:45vh;padding:1rem 0}
 .lab-check p {margin:0 0 .6rem}
 .lab-check small {color:var(--muted)}
 .lab-check #lab-target {background:var(--surface-2);color:var(--ink);padding:.55rem .7rem;margin:.4rem 0 .8rem}

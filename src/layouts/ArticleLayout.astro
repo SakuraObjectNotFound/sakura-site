@@ -4,6 +4,7 @@ import MailLab from '../components/MailLab.astro';
 import ArticleExercise from '../components/ArticleExercise.astro';
 import { paths } from '../data/paths';
 import AiReadingTrail from '../components/AiReadingTrail.astro';
+import TaskTrail from '../components/TaskTrail.astro';
 import EnergyTrail from '../components/EnergyTrail.astro';
 import {energyPart} from '../data/energy';
 import LessonMap from '../components/LessonMap.astro';
@@ -80,7 +81,9 @@ const jsonLd = {
       <h1>{title}</h1>
       <p class="post-lead">{description}</p>
       <div class="post-meta">
-        <time datetime={published.toISOString()}>{showDate(published)}</time>
+        <time datetime={published.toISOString()}>{ai && (zh?'发布 ':'Published ')}{showDate(published)}</time>
+        {ai?.kind==='news' && ai.eventDate.toISOString().slice(0,10)!==published.toISOString().slice(0,10) &&
+          <time datetime={ai.eventDate.toISOString()}>{zh?'事件 ':'Event '}{showDate(ai.eventDate)}</time>}
         {pubDate.valueOf() !== published.valueOf() &&
           <span>{zh ? '资料归档 ' : 'Archived '}<time datetime={pubDate.toISOString()}>{showDate(pubDate)}</time></span>}
         {updatedDate && updatedDate > published &&
@@ -132,6 +135,7 @@ const jsonLd = {
           <a class="post-practice" data-code-task href={base+'/'+s.href}>{path.name} · {s.title} →</a>))}
         {slug==='js-data-first'&&<a class="post-practice" data-code-task href={base+'/learn/#practice'}>{zh?'回到 AI 专项练习':'Back to AI practice'} →</a>}
         {retrieval && <RetrievalLab lang={lang}/>}
+        {ai&&<TaskTrail {slug} {zh}/>}
         {lesson && <LessonLink {lang} href={'blog/'+slug+'/'} />}
         {matched.map(exercise=><a data-practice-link class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
           {lesson ? (zh?'选做 · 写代码':'Optional coding exercise') : (zh ? '动手练习' : 'Try the exercise')} · {exercise.title.replace(/^\d+\s+/, '')} →

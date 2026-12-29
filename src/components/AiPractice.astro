@@ -13,17 +13,27 @@ const roles = [
   { key:'product-owner', title:['产品经理','Product manager'], checks:[['为三种会议记录建立参考答案','Prepare reference answers for three kinds of notes'],['请两人分别评分','Collect independent scores from two reviewers'],['记录分歧和验收条件的修订','Record disagreements and rubric revisions']] },
 ];
 const i = zh ? 0 : 1;
+const hints = zh ? [
+  ['第一名的倒数是 1，别把这次查询漏掉。', '', '没命中的查询也要计入总次数。'],
+  ['核对必填键是否还在。', '原文支持把 Lee 写成负责人吗？', ''],
+  ['先把 UTC 时间换成本地时间，再看有没有跨日。', '', '加八小时后，数一数经过了几次午夜。'],
+] : [
+  ['Rank one contributes 1. Did you include it?', '', 'Count the missed search in the denominator too.'],
+  ['Check whether the required key is present.', 'Does the note name Lee as the owner?', ''],
+  ['Convert UTC to local time before checking the date.', '', 'How many midnights do you cross in eight hours?'],
+];
 const prefix = zh ? '/zh' : '';
 ---
 <section class="practice" aria-label={zh ? '自测' : 'Self-assessment'}>
   <h2>{section === 'lab' ? (zh ? '先试一题' : 'Try an exercise') : (zh ? '我的岗位自评' : 'My role checklist')}</h2>
-  {section === 'lab' ? exercises.map(ex => <details id={'quiz-'+ex.key}>
+  {section === 'lab' ? exercises.map((ex,index) => <details id={'quiz-'+ex.key}>
     <summary>{ex.title[i]}</summary><p>{ex.prompt[i]}</p>
     <form data-quiz data-correct={ex.correct} data-right={zh ? '答对了。' : 'Correct.'} data-retry={zh ? '再试一次。' : 'Try again.'} data-reason={ex.answer[i]}>
       <fieldset><legend>{zh ? '选择答案' : 'Choose an answer'}</legend>
-        {ex.options[i].map((option,n) => <label><input type="radio" name="answer" value={n} required /> {option}</label>)}
+        {ex.options[i].map((option,n) => <label><input type="radio" name="answer" value={n} data-hint={hints[index][n]} required /> {option}</label>)}
       </fieldset>
       <button hidden data-check type="submit">{zh ? '核对答案' : 'Check answer'}</button><output aria-live="polite"></output>
+      <span data-tip role="status"></span>
     </form>
     <a href={prefix+'/blog/ai-lab-'+ex.key+'/'}>{zh ? '阅读完整解法' : 'Read the worked solution'} →</a>
   </details>) : <>
@@ -44,20 +54,43 @@ const prefix = zh ? '/zh' : '';
   const zh=document.documentElement.lang.startsWith('zh');
   const tr=(cn:string,en:string)=>zh?cn:en;
   const cards = [...document.querySelectorAll<HTMLDetailsElement>('.practice details')];
-  // Role checkboxes stay under the existing local save and conflict controls.
-  const previous = inlineState('practice', () => cards.map(card => {
-    const {top, bottom} = card.getBoundingClientRect();
-    return {
-      id: card.id, open: card.open, visible: Math.min(bottom, innerHeight - 64) - Math.max(top, 64),
-      selected: card.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value,
-      result: card.querySelector('output')?.dataset.result,
-    };
+  let current = cards.find(card => '#' + card.id === location.hash);
+  function activate(card: HTMLDetailsElement) {
+    current = card;
+    if (location.hash !== '#' + card.id || !history.state?.practiceAnchor)
+      history.replaceState({...history.state,practiceAnchor:true},'', '#' + card.id);
+  }
+  // Checklists use their own local storage. Keep quiz state only for translation and Back.
+  const snapshot = () => cards.map(card => ({
+    id: card.id, open: card.open, active: card===current,
+    selected: card.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value,
+    result: card.querySelector('output')?.dataset.result,
   }));
+  const navigation = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type;
+  const back = navigation==='back_forward' && history.state?.practice;
+  const switched = inlineState('practice', () => {
+    const visible=cards.filter(card=>card.open).map(card=>{
+      const {top,bottom}=card.getBoundingClientRect();
+      return {card,area:Math.min(bottom,innerHeight-64)-Math.max(top,64)};
+    }).filter(item=>item.area>=44).sort((a,b)=>b.area-a.area);
+    if (!visible.some(item=>item.card===current)) current=visible[0]?.card;
+    return snapshot();
+  });
+  const previous: ReturnType<typeof snapshot> | undefined = back || switched;
   const returning = Array.isArray(previous) && cards.every(card =>
     previous.some(item => item?.id === card.id && typeof item.open === 'boolean'));
   for (const card of cards) {
     const saved = returning ? previous.find(item => item?.id === card.id) : undefined;
     if (saved) card.open = saved.open;
+    card.querySelector('summary')!.addEventListener('click',()=>{
+      if(!card.open) activate(card);
+    });
+    card.addEventListener('change',()=>activate(card));
+    card.querySelector('a')!.addEventListener('click',event=>{
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      activate(card);
+      history.replaceState({...history.state,practice:snapshot()},'');
+    });
     const form = card.querySelector<HTMLFormElement>('form[data-quiz]');
     if (!form) continue;
     const button = form.querySelector<HTMLButtonElement>('[data-check]')!;
@@ -65,7 +98,10 @@ const prefix = zh ? '/zh' : '';
     button.hidden = false;
     const display = (result: 'changed' | 'checked') => {
       output.dataset.result = result;
-      const correct = form.querySelector<HTMLInputElement>('input:checked')?.value === form.dataset.correct;
+      const option = form.querySelector<HTMLInputElement>('input:checked');
+      const correct = option?.value === form.dataset.correct;
+      form.querySelector<HTMLElement>('[data-tip]')!.textContent =
+        result==='checked' && !correct ? option?.dataset.hint ?? '' : '';
       output.textContent = result === 'changed'
         ? tr('答案已更改，请重新核对。','Answer changed. Check again.')
         : correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
@@ -81,19 +117,38 @@ const prefix = zh ? '/zh' : '';
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
+      activate(card);
       display('checked');
     });
   }
   function reveal() {
     const card = cards.find(item => '#' + item.id === location.hash);
     if (!card) return;
+    current = card;
     card.open = true;
     card.scrollIntoView({block:'start'});
   }
   if (returning) {
-    const active = previous.filter(item => item?.open && item.visible >= 44).sort((a,b) => b.visible - a.visible)[0];
-    const resume = cards.find(card => card.id === active?.id);
-    if (resume) requestAnimationFrame(() => resume.scrollIntoView({block:'start'}));
+    const resume = cards.find(card => card.open && previous.some(item=>item.id===card.id && item.active));
+    if (resume) {
+      activate(resume);
+      const align=()=>{
+        if(back){
+          const link=resume.querySelector('a')!;
+          link.focus({preventScroll:true});
+          link.scrollIntoView({block:'center',behavior:'instant'});
+          return;
+        }
+        resume.scrollIntoView({block:'start',behavior:'instant'});
+        const result=resume.querySelector<HTMLElement>('[data-tip]:not(:empty)') ?? resume.querySelector<HTMLElement>('output:not(:empty)');
+        if(result && result.getBoundingClientRect().bottom > innerHeight-70)
+          result.scrollIntoView({block:'center',behavior:'instant'});
+      };
+      requestAnimationFrame(align);
+      window.addEventListener('pageshow',()=>requestAnimationFrame(align),{once:true});
+    }
+  } else if(navigation==='reload' && history.state?.practiceAnchor) {
+    history.replaceState({...history.state,practice:undefined,practiceAnchor:false},'',location.pathname+location.search);
   } else reveal();
   window.addEventListener('hashchange', reveal);
   const panel=document.querySelector<HTMLElement>('[data-role-storage]');
@@ -174,4 +229,5 @@ const prefix = zh ? '/zh' : '';
   button { min-height: 44px; padding: .45rem .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .35rem; cursor: pointer; }
   details a { display: inline-block; min-height: 44px; margin-top: .7rem; padding-block: .4rem; }
   output { margin-inline-start: .5rem; }
+  [data-tip]:not(:empty) { display:block; margin-top:.45rem; }
 </style>

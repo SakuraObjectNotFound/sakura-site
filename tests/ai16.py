@@ -58,7 +58,7 @@ class AiResources(unittest.TestCase):
         expect(match.locator('a[target="_blank"]')).to_have_attribute('href', re.compile('^https://github.com/langchain4j/'))
         self.layout()
         p.locator('.lang-switch').click()
-        expect(p).to_have_url(self.base + '/ai/library/')
+        expect(p).to_have_url(self.base + '/ai/library/?section=news&month=2026-12')
         expect(query).to_have_value('续借 MCP')
         expect(match.locator('h3')).to_contain_text('Renew')
         expect(p.locator('[data-hands]')).to_be_checked()

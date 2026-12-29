@@ -42,13 +42,21 @@ function restore(origin) {
 const incoming = takeOrigin();
 if (incoming?.source === here) requestAnimationFrame(() => restore(incoming));
 const origin = incoming ?? readOrigin(history.state?.practiceOrigin);
-let back;
+let back, resultBack;
 if (origin?.exercise === here) {
   back = document.createElement('a');
   back.dataset.practiceReturn = '';
   back.href = (zh ? '/zh' : '') + origin.source;
   back.textContent = zh ? '← 回到刚才的文章' : '← Back to the article you opened';
   document.querySelector('.site-header')?.after(back);
+  const state = document.querySelector('#lab-state');
+  if (state) {
+    resultBack = document.createElement('a');
+    resultBack.href = back.href;
+    resultBack.textContent = back.textContent;
+    resultBack.dataset.resultReturn = '';
+    state.after(resultBack);
+  }
   // Only this entry gets a return link. A fresh visit has no referring article.
   history.replaceState({...history.state, practiceOrigin:origin}, '');
 }
@@ -64,7 +72,7 @@ document.addEventListener('click', event => {
   if (article.test(here) && practice.test(exercise)) {
     const index = links(exercise).indexOf(link);
     if (index !== -1) pending = {source:here, exercise, index, path:link.pathname};
-  } else if (back && (link === back || (link.matches('[data-language-switch]') && exercise === here))) {
+  } else if (back && (link === back || link === resultBack || (link.matches('[data-language-switch]') && exercise === here))) {
     pending = {...origin, path:link.pathname};
   }
 });

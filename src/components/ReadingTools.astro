@@ -122,8 +122,16 @@ const zh = Astro.props.lang === 'zh';
   });
   let active = -1;
   let pending = false;
+  let viewport=innerWidth;
+  let lastAnchor:ReturnType<typeof place.layoutAnchor>;
   function updateReading() {
     pending = false;
+    // Rotation changes width. Browser chrome and a soft keyboard usually only change height.
+    if (viewport !== innerWidth) {
+      viewport=innerWidth;
+      if(lastAnchor) place.restoreLayout(lastAnchor);
+    }
+    lastAnchor=place.layoutAnchor();
     const bounds = text.getBoundingClientRect();
     let ratio = (innerHeight - bounds.top) / Math.max(1, bounds.height);
     let activeOffset = 125;
@@ -159,7 +167,8 @@ const zh = Astro.props.lang === 'zh';
     schedule();
   }
   size.hidden = false;
-  const place=readingPlace(text,()=> (header?.offsetHeight??0)+(toolbar?toolbar.offsetHeight+20:52));
+  const place=readingPlace(text,()=> (header?.offsetHeight??0)+(toolbar?toolbar.offsetHeight+20:
+    document.documentElement.classList.contains('reader-focus') ? focusButton.parentElement!.offsetHeight+16 : 52));
   if (toolbar) {
     const font = toolbar.querySelector<HTMLSelectElement>('[data-reader-size]')!;
     const spacing = toolbar.querySelector<HTMLSelectElement>('[data-reader-spacing]')!;
@@ -220,10 +229,22 @@ const zh = Astro.props.lang === 'zh';
     try { resize(localStorage.getItem('sakura-large-type') === '1'); } catch {}
     size.addEventListener('click', () => {
       const large = !article.classList.contains('large-type');
+      const anchor=place.layoutAnchor();
       resize(large);
+      place.restoreLayout(anchor);
       try { localStorage.setItem('sakura-large-type', large ? '1' : '0'); } catch {}
     });
   }
+  const wrapObserver=new ResizeObserver(entries=>{
+    for(const {target} of entries) {
+      const panel=target.parentElement!;
+      const toggle=panel.querySelector<HTMLButtonElement>('.code-wrap');
+      if(!toggle || panel.classList.contains('code-original')) continue;
+      const height=parseFloat(getComputedStyle(target).lineHeight);
+      toggle.hidden=target.scrollWidth<=target.clientWidth+1 &&
+        ![...target.querySelectorAll('.line')].some(line=>line.getBoundingClientRect().height>height*1.45);
+    }
+  });
   for (const pre of text.querySelectorAll('pre')) {
     const code = pre.querySelector('code');
     if (!code) continue;
@@ -234,7 +255,7 @@ const zh = Astro.props.lang === 'zh';
     button.setAttribute('aria-live', 'polite');
     button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(code.innerText);
+        await navigator.clipboard.writeText(code.textContent??'');
         button.textContent = zh ? '已复制' : 'Copied';
       } catch {
         const selection = window.getSelection();
@@ -246,7 +267,23 @@ const zh = Astro.props.lang === 'zh';
     const wrapper = document.createElement('div');
     wrapper.className = 'code-panel';
     pre.replaceWith(wrapper);
-    wrapper.append(pre, button);
+    const wrap=document.createElement('button');
+    wrap.className='code-wrap';
+    wrap.type='button';
+    wrap.hidden=true;
+    wrap.textContent=zh?'原行显示':'Show original lines';
+    const hint=document.createElement('small');
+    hint.className='code-hint';
+    hint.textContent=zh?'↔ 左右滑动查看原行':'↔ Scroll sideways to read long lines';
+    hint.hidden=true;
+    wrap.addEventListener('click',()=>{
+      const original=wrapper.classList.toggle('code-original');
+      wrap.textContent=original ? zh?'折行显示':'Wrap lines' : zh?'原行显示':'Show original lines';
+      hint.hidden=!original;
+      pre.scrollLeft=0;
+    });
+    wrapper.append(pre, wrap, button, hint);
+    wrapObserver.observe(pre);
   }
   const part = /^#part-(\d+)-(\d+)$/.exec(location.hash);
   if (part) {

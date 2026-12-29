@@ -1,7 +1,7 @@
 // Keep typed queries on the current history entry. Only an explicit share puts one in a URL.
 export type SearchState = {
   query:string; scope?:string; limit?:number; focus?:number; top?:number;
-  filters?:string; task?:string; index?:number;
+  filters?:string; task?:string; index?:number; anchor?:string;
 };
 const transfer = 'desk:search-transition';
 

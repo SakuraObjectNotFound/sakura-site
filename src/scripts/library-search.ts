@@ -1,5 +1,5 @@
 import { practiceLanguage } from '../lab/practice-language';
-import { searchTerm, correction } from './search-terms';
+import { aiQuery, correction, hasTerm, introTerms, isAcronym } from './search-terms';
 import { handOffSearch, readSearch, saveSearch, type SearchState } from './search-state';
 import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
@@ -53,7 +53,8 @@ const original=once(async():Promise<[ArticleRecord[],Extra[]]>=>shared
   : Promise.all([loadLibrary(lang),read<Extra[]>('/discovery/'+lang+'.json')]));
 function prepare(row:ArticleRecord) {
   const title=normalize(row.title);
-  const fields=[title,row.id.split(':')[1],row.byline,row.aliases,section(row),
+  const slug=row.id.split(':')[1];
+  const fields=[title,slug,introTerms(slug),row.byline,row.aliases,section(row),
     ...row.topics.map(id=>topicName(id,lang))].join(' ').toLowerCase();
   const chapters=row.chapters?.map(entry=>({entry,names:normalize(entry.join(' ')),exact:entry.map(v=>v&&normalize(v))}));
   return {row,title,fields,chapters};
@@ -182,14 +183,14 @@ function section(row: ArticleRecord) {
 function rank(records: ReturnType<typeof prepare>[], query: string, words:string[]) {
   const matches = [];
   for (const {row,title,fields,chapters} of records) {
-    const direct = words.every(word => fields.includes(word));
-    let score = title === query ? 6 : title.startsWith(query) ? 4 : title.includes(query) ? 3 :
-      words.some(word => title.includes(word)) ? 1 : 0;
+    const direct = words.every(word => hasTerm(fields,word));
+    let score = title === query ? 6 : hasTerm(title,query) ? (title.startsWith(query)?4:3) :
+      words.some(word => hasTerm(title,word)) ? 1 : 0;
     let chapter: Chapter | undefined;
     for (const {entry:section,names,exact:values} of chapters ?? []) {
-      if (!words.every(word => fields.includes(word) || names.includes(word))) continue;
+      if (!words.every(word => hasTerm(fields,word) || hasTerm(names,word))) continue;
       const exact = values.includes(query);
-      const weight = exact ? 5 : names.includes(query) ? 2 : 0;
+      const weight = exact ? 5 : hasTerm(names,query) ? 2 : 0;
       if (direct && score >= weight) continue;
       if (!chapter || weight > score) {
         chapter = section;
@@ -236,7 +237,7 @@ async function update() {
   try {
     const [rows,records,extras] = await catalogue(scope);
     if (seq !== revision) return;
-    const needle=searchTerm(query);
+    const needle=aiQuery(query);
     const words=needle.split(/\s+/);
     const matches=rank(rows.concat(records),needle,words).flatMap(({row,score,chapter})=>{
       const group=row.record?'samples':row.id.startsWith('reading:')?'reading':'articles';
@@ -245,18 +246,18 @@ async function update() {
     if(scope==='all'||scope==='pages'){
       for(const {label,href,keys,icon} of destinations){
         const tags=normalize(keys);
-        if(needle.length<2 || !words.every(w=>tags.includes(w))) continue;
+        if(needle.length<2 || !words.every(w=>hasTerm(tags,w))) continue;
         const exact=normalize(label)===needle || tags.split(' ').includes(needle);
         matches.push({score:exact?10:2,group:'pages',create:()=>resource([label,href,'pages',keys],icon)});
       }
     }
-    const terms=words.some(word=>/[+#]/.test(word)) ? [] : words.map(compact).filter(Boolean);
+    const terms=words.some(word=>/[+#]/.test(word)||isAcronym(word)) ? [] : words.map(compact).filter(Boolean);
     for(const {item,label,fields,tool} of extras){
       const group=item[2];
       if(scope!=='all'&&scope!==group)continue;
       const number=group==='problems' && /^\d{1,3}$/.test(needle) && label.startsWith(needle.padStart(3,'0')+' ');
       const toolMatch=tool && terms.length && terms.every(w=>tool.includes(w));
-      if(number||toolMatch||words.every(w=>fields.includes(w)))matches.push({
+      if(number||toolMatch||words.every(w=>hasTerm(fields,w)))matches.push({
         score:number || label===needle || label.replace(/^\d+\s+/,'')===needle?8:label.startsWith(needle)?5:label.includes(needle)?3:1,
         group:group==='samples'?'series':group,create:()=>resource(item)
       });
@@ -272,14 +273,15 @@ async function update() {
       suggest.textContent=(zh?'改搜 ':'Try ')+alternative;
       suggest.hidden=false;
     }
-    list.replaceChildren(...firstPage(matches).slice(0, limit).map(entry=>entry.create()));
+    const sorted=words.some(isAcronym)?matches:firstPage(matches);
+    list.replaceChildren(...sorted.slice(0, limit).map(entry=>entry.create()));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
   } catch {
     if (seq !== revision) return;
     if(scope==='all'||scope==='pages'){
       for(const {label,href,keys,icon} of destinations){
-        if(normalize(keys).includes(normalize(query)))list.append(resource([label,href,'pages',keys],icon));
+        if(hasTerm(normalize(keys),aiQuery(query)))list.append(resource([label,href,'pages',keys],icon));
       }
     }
     summary.textContent = zh ? '目录加载失败，仍可浏览下方选文。' : 'Search is unavailable. You can still browse the selections below.';

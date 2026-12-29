@@ -1,5 +1,15 @@
 import { labSteps } from './ai-reading-order';
 
+export function resourcePractice(slug:string,tasks:readonly {article?:string;id:string}[]) {
+  if(slug==='field-notes-ai-wheel') {
+    return '/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0&with=ai-wheel-accelerate-1-16-0#inspect';
+  }
+  const direct=practiceLink(slug);
+  if(direct) return direct;
+  const task=tasks.find(row=>row.article===slug);
+  return task ? '/ai/lab/code/#'+task.id : '';
+}
+
 export const library = {
   zh:'AI 资料库', en:'AI Library',
   intro: {
@@ -39,4 +49,14 @@ export function practiceLink(slug:string) {
 }
 export function publisher(value:string) {
   return value.toLowerCase()==='langchain4j' ? 'LangChain4j' : value==='onnx' ? 'ONNX' : value;
+}
+
+export function newsSources(news:{publisher:string;source:string}) {
+  if (news.publisher==='OpenAI · Google' && news.source==='https://openai.com/index/introducing-gpt-live-1-2') {
+    return [
+      {name:'OpenAI',url:news.source},
+      {name:'Google',url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/'},
+    ];
+  }
+  return [{name:publisher(news.publisher),url:news.source}];
 }

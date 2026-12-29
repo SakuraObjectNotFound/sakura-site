@@ -75,7 +75,8 @@ const options = [
     }
     let index = Math.max(0,renderScore());
     const incoming=inlineState('mail',()=>({
-      index, selected:choices.findIndex(choice=>choice.getAttribute('aria-pressed')==='true')
+      index, selected:choices.findIndex(choice=>choice.getAttribute('aria-pressed')==='true'),
+      result:read(mailKeys[index])
     }));
     const valid=incoming?.index===0||incoming?.index===1;
     if(valid)index=incoming.index;
@@ -86,10 +87,17 @@ const options = [
       feedback.textContent='';
       delete feedback.dataset.result;
     }
-    window.addEventListener('pageshow',event=>{
-      if(!event.persisted)return;
+    function syncFeedback() {
       renderScore();
-      if(!read(mailKeys[index]))resetFeedback();
+      const value=read(mailKeys[index]);
+      if(!value)return resetFeedback();
+      if(feedback.dataset.result && (feedback.dataset.result==='correct')!==(value==='correct')){
+        resetFeedback();
+        feedback.textContent=zh?'另一页已更新这封邮件的记录，请重新选择。':'Another tab updated this email. Choose again.';
+      }
+    }
+    window.addEventListener('pageshow',event=>{
+      if(event.persisted)syncFeedback();
     });
     clear.onclick=()=>{
       if(!confirm(zh?'清除两封邮件的答题记录？已读标记不变。':'Clear both email results and keep your reading progress?'))return;
@@ -103,8 +111,7 @@ const options = [
       if(event.key!==null&&!mailKeys.some(k=>k===event.key))return;
       if(event.key===null)local.clear();
       else local.delete(event.key);
-      renderScore();
-      if(event.newValue===null&&(event.key===null||event.key===mailKeys[index]))resetFeedback();
+      syncFeedback();
     });
     function select(choice?: HTMLButtonElement) {
       next.hidden = true;
@@ -124,7 +131,8 @@ const options = [
     }
     toggle.hidden = false;
     mailLab.querySelector<HTMLElement>('[role=group]')!.hidden = false;
-    if(valid && Number.isInteger(incoming.selected) && choices[incoming.selected] && read(mailKeys[index])){
+    if(valid && Number.isInteger(incoming.selected) && choices[incoming.selected] &&
+       incoming.result && read(mailKeys[index])===incoming.result){
       showAnswer(choices[incoming.selected]);
     }
     toggle.addEventListener('click', () => {

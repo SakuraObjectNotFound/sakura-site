@@ -59,3 +59,8 @@ Sometimes during a rest at a concert you hear one cough from the audience. If I 
 ## A question to consider
 
 The faders still read sixty, thirty and ten percent. The piano sends two and the headphones read 0.6. Find two different pairs of readings for the host and back row that could produce this result. If you could connect one more meter, which channel would you choose? How could you recover the other reading from it?
+
+<details>
+<summary>Check your reasoning</summary>
+<p>The piano already contributes 0.3 × 2 = 0.6. The host and the back row must cancel each other out. Try (0, 0) and (0.1, −0.6). Since 0.6 × host + 0.1 × back row = 0, a reading from either channel gives you the other one.</p>
+</details>

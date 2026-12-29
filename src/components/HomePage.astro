@@ -101,7 +101,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
         <a href={root+'blog/'+slug+'/'}>
          {i<3&&<span class={'desk-art art-'+i} aria-hidden="true"/>}
          <div>
-          <div class="feed-meta"><b>{topic}</b><i></i><time>{post.data.pubDate.toISOString().slice(0,10).replaceAll('-','.')}</time><i></i><Icon name="clock-3" size={13}/>{minutes(post.body)}{t(' 分钟',' min')}</div>
+          <div class="feed-meta"><b>{topic}</b><i></i><time datetime={post.data.pubDate.toISOString()}>{ai&&t('发布 ','Published ')}{post.data.pubDate.toISOString().slice(0,10).replaceAll('-','.')}</time><i></i><Icon name="clock-3" size={13}/>{minutes(post.body)}{t(' 分钟',' min')}</div>
           <h3>{zh&&slug==='java-mcp-task-receipt'?'Codex 跟到任务完成，导出按钮为什么还得等？':post.data.title}</h3><p>{post.data.description}</p>
          </div>
         </a>

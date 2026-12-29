@@ -28,6 +28,27 @@ const title = t('代码实训','Code playground');
       <h1><i class="section-mark" aria-hidden="true"><Icon name="square-terminal" size={23}/></i>{title}</h1>
       <span>{t('本机运行 · 无需登录','Runs locally · No sign-in')}</span>
     </div>
+    <div hidden data-lab-wait>
+      <p role="status">{t('正在读取题目和本机草稿…','Loading the exercise and local draft…')}</p>
+      <button type="button" hidden>{t('重试','Retry')}</button>
+    </div>
+    <script is:inline>
+      // A deep link may point at any exercise. Keep the first example out of view until ready.
+      {
+        const root = document.currentScript.parentElement;
+        const loading = root.querySelector('[data-lab-wait]');
+        const retry = loading.querySelector('button');
+        root.dataset.loading = '';
+        loading.hidden = false;
+        retry.onclick = () => location.reload();
+        setTimeout(() => {
+          if (loading.hidden) return;
+          loading.querySelector('p').textContent = root.dataset.lang === 'zh'
+            ? '练习还没加载好，请检查网络后重试。' : 'The exercise has not loaded. Check your connection and try again.';
+          retry.hidden = false;
+        }, 8000);
+      }
+    </script>
     <nav class="lab-tabs" aria-label={t('实训方式','Practice mode')}>
       <a id="lab-ai" href="#cosine">{t('AI 练习','AI exercises')}</a>
       <a id="lab-bank" href={base + 'algorithms/'}>{t('算法题库','Algorithms')}</a>

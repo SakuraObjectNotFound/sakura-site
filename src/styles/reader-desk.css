@@ -44,6 +44,13 @@ article.shell .prose .article-table-hint{display:block;color:var(--desk-dim);fon
 article.shell .prose .article-table-hint[hidden]{display:none}
 article.shell .article-table-hint:not([hidden])+table{margin-top:.45rem}
 article.shell .prose table[tabindex]:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
+article.shell .code-panel .code-wrap{position:absolute;left:.55rem;top:.55rem;min-height:1.85rem;padding:.22rem .48rem;font:12px var(--desk-sans);color:#c9d1d9;background:#161b22;border:1px solid #303b4d;border-radius:var(--radius);cursor:pointer}
+article.shell .code-panel.code-original pre{white-space:pre!important;overflow-wrap:normal!important;word-break:normal}
+article.shell .code-panel.code-original pre{padding-top:4.35rem}
+article.shell .code-hint:not([hidden]){position:absolute;left:.65rem;top:2.7rem;font:12px/1.5 var(--desk-sans);color:#c9d1d9}
+@media(max-width:740px){
+ article.shell .code-panel:not(.code-original) pre .line>span{display:inline-block;vertical-align:top;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+}
 @media(max-width:740px){
   .post-text:not(:has(.energy-rail)) .prose table :is(td,th){overflow-wrap:normal;word-break:normal}
   .post-text:not(:has(.energy-rail)) .prose table:has(tr>:nth-child(4)) :is(td,th){min-width:5.8em}

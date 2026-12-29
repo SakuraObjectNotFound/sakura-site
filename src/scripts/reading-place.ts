@@ -37,6 +37,30 @@ export function readingPlace(text:HTMLElement, top:()=>number) {
         total:clamp((y-box.top)/box.height)};
     }
   }
+  // Keep the visible code line, not the percentage of a whole code sample.
+  const blocks=groups.flat();
+  function layoutAnchor() {
+    const y=top(),box=text.getBoundingClientRect();
+    if(box.top>y || box.bottom<=y) return;
+    const firstVisible=(nodes:ArrayLike<HTMLElement>)=>{
+      let lo=0,hi=nodes.length;
+      while(lo<hi) {
+        const mid=(lo+hi)>>>1;
+        if(nodes[mid].getBoundingClientRect().bottom<=y) lo=mid+1;
+        else hi=mid;
+      }
+      return nodes[lo];
+    };
+    const block=firstVisible(blocks);
+    if(!block || block.getBoundingClientRect().top>y+48) return;
+    const node=block.matches('pre') ? firstVisible(block.querySelectorAll<HTMLElement>('.line'))??block : block;
+    const rect=node.getBoundingClientRect();
+    if(rect.height>0) return {node,part:clamp((y-rect.top)/rect.height)};
+  }
+  function restoreLayout(anchor?:ReturnType<typeof layoutAnchor>) {
+    if(anchor?.node.isConnected) follow(anchor.node,anchor.part);
+    else stop?.();
+  }
   function sectionOf(place:Place) {
     return place.key ? groups[keys.indexOf(place.key)] :
       place.sections===groups.length ? groups[place.section] : undefined;
@@ -103,6 +127,16 @@ export function readingPlace(text:HTMLElement, top:()=>number) {
     const dest=new URL(link.href);
     if(dest.origin!==location.origin || dest.pathname===location.pathname ||
        (dest.hash && !/^#(?:part|case)-/.test(dest.hash))) return;
+    const sources=document.querySelector<HTMLDetailsElement>('#reading-sources[open]');
+    if(sources) {
+      const rect=sources.getBoundingClientRect();
+      const inset=document.querySelector<HTMLElement>('.site-header')?.offsetHeight??0;
+      if(rect.top<=Math.max(144,top()) && rect.bottom>inset+20) {
+        dest.hash=sources.id;
+        link.href=dest.href;
+        return;
+      }
+    }
     const parallel=parallelPlace();
     if(parallel) {
       dest.hash=parallel;
@@ -153,5 +187,5 @@ export function readingPlace(text:HTMLElement, top:()=>number) {
     const place={section,sections,block,blocks,key:fragment[2],part:clamp(part/10000),within:clamp(within/10000),total:clamp(total/10000)};
     requestAnimationFrame(()=>restore(place));
   }
-  return {current,restore};
+  return {current,restore,layoutAnchor,restoreLayout};
 }

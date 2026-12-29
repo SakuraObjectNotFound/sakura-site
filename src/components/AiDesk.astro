@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import AiTasks from './AiTasks.astro';
 import AiLibrary from './AiLibrary.astro';
-import { library, terms, practiceLink, publisher } from '../data/ai-resources';
+import { library, terms, practiceLink, publisher, resourcePractice, newsSources } from '../data/ai-resources';
 import '../styles/directories.css';
 import { exercises } from '../lab/exercises';
 import { problemCount } from '../lab/problems';
@@ -29,7 +29,7 @@ const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.dr
 const news = posts.flatMap(post => {
   const item = post.data.ai;
   if (item?.kind !== 'news') return [];
-  return [{ ...item, publisher:publisher(item.publisher), slug:postSlug(post), record: isRecord(postSlug(post)), day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
+  return [{ ...item, post, publisher:publisher(item.publisher), slug:postSlug(post), record: isRecord(postSlug(post)), day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
 }).sort((a, b) => b.day.localeCompare(a.day) || a.href.localeCompare(b.href));
 const byMonth = new Map<string, typeof news>();
 for (const item of news) {
@@ -65,7 +65,11 @@ const shelf = learning.find(item => item.key === view);
 const highlights = news.filter(item => !item.record);
 const latestMonth = highlights[0]?.day.slice(0, 7);
 const otherHeadlines = highlights.filter(item => item.day.startsWith(latestMonth ?? '')).slice(1, 10);
-const count=exercises(lang==='zh',false).filter(q=>q.target).length;
+const tasks=exercises(zh,false);
+const actionLabel=(url:string)=>url.startsWith('/labs/') ? label('对比实验','Compare samples')
+  : url.startsWith('/ai/lab/code/') ? label('代码练习','Coding exercise')
+  : url.startsWith('/ai/lab/') ? label('自测','Self-check') : label('动手练习','Try it');
+const count=tasks.filter(q=>q.target).length;
 const latest = highlights[0];
 const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
 ---
@@ -95,12 +99,12 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
       <section>
         <h2>{label('最新情报', 'Latest reports')}</h2>
         {latest && <article class="desk-lead">
-          <p class="desk-meta"><time datetime={latest.day}>{latest.day}</time> · <a href={latest.source} rel="noopener noreferrer" target="_blank">{latest.publisher} ↗</a></p>
+          <p class="desk-meta"><time datetime={latest.day}>{label('事件 ','Event ')}{latest.day}</time>{newsSources(latest).map(source=><> · <a href={source.url} rel="noopener noreferrer" target="_blank">{source.name} ↗</a></>)}</p>
           <h3><a href={latest.href}>{latest.title}</a></h3>
           <p>{latest.description}</p>
           {practiceLink(latest.slug)&&<a class="lead-action" href={prefix+practiceLink(latest.slug)}>{label('动手试一遍','Try the exercise')} →</a>}
         </article>}
-        {highlights.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
+        {highlights.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{label('事件 ','Event ')}{item.day}</time><a href={item.href}>{item.title}</a></p>)}
         <a class="desk-more" href={base + 'news/'}>{label('查看完整时间线', 'Open the full timeline')} →</a>
       </section>
       <AiTasks {lang}/>
@@ -158,13 +162,13 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
         {shelf.posts.map(post=><a href={'#term-'+postSlug(post)}>{terms[postSlug(post)]?.[zh?0:1]??post.data.title}</a>)}
       </nav>}
       {shelf.posts.map(post=>{
-        const slug=postSlug(post),term=terms[slug],exercise=practiceLink(slug);
+        const slug=postSlug(post),term=terms[slug],exercise=resourcePractice(slug,tasks);
         return <article class="desk-item" id={'term-'+slug}>
           <h2>{term?term[zh?0:1]:<a href={prefix+'/blog/'+slug+'/'}>{post.data.title}</a>}</h2>
           <p>{term?term[zh?2:3]:post.data.description}</p>
           {(term||exercise)&&<div class="term-links">
             {term&&<a href={prefix+'/blog/'+slug+'/'}>{post.data.title}</a>}
-            {exercise&&<a href={prefix+exercise}>{label('动手练习','Try it')} →</a>}
+            {exercise&&<a href={prefix+exercise}>{actionLabel(exercise)} →</a>}
           </div>}
         </article>;
       })}
@@ -177,22 +181,32 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
           : groups.map(group => <a href={'#' + group.key}>{group.title}</a>)}
       </nav>
       <div class="desk-groups">
-        {view === 'news' ? Array.from(byMonth, ([month, entries]) => <section id={'m-' + month}>
+        {view === 'news' ? Array.from(byMonth, ([month, entries]) => {
+          const reports=entries.filter(item=>!item.record);
+          const samples=entries.length-reports.length;
+          return <section id={'m-' + month}>
           <h2>{monthLabel(month)}</h2>
-          {entries.filter(item => !item.record).slice(0, 1).map(item => <article class="desk-item">
-            <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
+          <p class="month-count">{label(reports.length+' 篇报道 · '+samples+' 条对比样本',
+            reports.length+(reports.length===1?' report':' reports')+' · '+samples+' comparison samples')}</p>
+          {reports.slice(0, 1).map(item => <article class="desk-item">
+            <p class="desk-meta"><time datetime={item.day}>{label('事件 ','Event ')}{item.day}</time>{newsSources(item).map(source=><> · <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} ↗</a></>)}</p>
             <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
             {practiceLink(item.slug)&&<a class="lead-action" href={prefix+practiceLink(item.slug)}>{label('动手练习','Try the exercise')} →</a>}
           </article>)}
           {month === latestMonth && otherHeadlines.map(item =>
-            <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>
+            <p class="desk-brief"><time datetime={item.day}>{label('事件 ','Event ')}{item.day}</time><a href={item.href}>{item.title}</a></p>
           )}
-          <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 条资料', 'Browse all ' + entries.length + ' entries')} →</a>
-        </section>) : groups.map(group => <section id={group.key}>
+          {reports.length ? <a class="desk-more" href={base+'month/'+month+'/'}>{label('查看本月报道与样本','View reports and samples')} →</a>
+            : <LabLinks {lang} {month} compact posts={entries.map(item=>item.post)} />}
+        </section>}) : groups.map(group => <section id={group.key}>
           <h2>{group.title} · {group.entries.length}</h2>
-          {group.entries.map(post => <article class="desk-item">
-            <h3><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h3><p>{post.data.description}</p>
-          </article>)}
+          {group.entries.map(post => {
+            const slug=postSlug(post),exercise=resourcePractice(slug,tasks);
+            return <article class="desk-item" id={'term-'+slug}>
+              <h3><a href={prefix+'/blog/'+slug+'/'}>{post.data.title}</a></h3><p>{post.data.description}</p>
+              {exercise && <a class="lead-action" href={prefix+exercise}>{actionLabel(exercise)} →</a>}
+            </article>
+          })}
         </section>)}
       </div>
     </div>}
@@ -227,8 +241,10 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
   .desk-lead h3 { font-size: clamp(1.65rem, 3.5vw, 2.5rem); }
   .desk-lead p, .desk-item p { margin: .5rem 0 0; max-width: 68ch; }
   .desk-meta, .desk-brief time { color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
-  .desk-meta a { color: inherit; }
-  .desk-brief { display: grid; grid-template-columns: 6rem 1fr; padding: .7rem 0; margin: 0; gap: .4rem; border-bottom: 1px solid var(--line); }
+  .desk-meta a { color: inherit; display:inline-block; padding-block:5px }
+  .desk-item:target{border-inline-start:3px solid var(--desk-green);padding-inline-start:12px}
+  .month-count{color:var(--desk-dim);font-size:14px;margin:0 0 6px}
+  .desk-brief { display: grid; grid-template-columns: max-content minmax(0,1fr); padding: .7rem 0; margin: 0; gap: .4rem; border-bottom: 1px solid var(--line); }
   .desk-learn{padding:14px 0;border-top:1px solid var(--desk-line)}
   .desk-item{padding:1rem 0;border-bottom:1px solid var(--desk-line);scroll-margin-top:calc(var(--bar) + 18px)}
   .desk-learn>div,.term-index,.term-links{display:flex;gap:2px 20px;flex-wrap:wrap}
@@ -249,13 +265,13 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
   .ai-desk .desk-tabs a{min-height:44px}
   .desk-more,.desk-head>a{color:var(--accent)}
   .mobile-sections{display:none}
-  @media(max-width:780px){
+  @media(max-width:780px),(max-width:960px) and (max-height:480px){
     .ai-desk nav.desk-tabs{display:none}
     .mobile-sections{display:flex;align-items:flex-start;position:relative;gap:7px;margin-bottom:14px}
     .mobile-sections :is(a,summary){text-align:center;border:1px solid var(--desk-line);border-radius:9px;padding:11px 9px;min-height:44px;cursor:pointer;text-decoration:none;font:600 14px/20px var(--desk-sans);color:var(--desk-text)}
     .mobile-sections [aria-current],.mobile-sections details[open] summary{color:var(--desk-red);background:var(--desk-tint)}
     .mobile-sections details{flex:1}
-    .mobile-sections details div{position:absolute;top:calc(100% + 5px);inset-inline:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:10px;z-index:5;padding:10px;max-height:60dvh;overflow:auto}
+    .mobile-sections details div{position:absolute;top:calc(100% + 5px);inset-inline:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:10px;z-index:5;padding:10px;max-height:var(--menu-room,60dvh);overflow:auto;overscroll-behavior:contain}
     .desk-overview .desk-brief{grid-template-columns:minmax(0,1fr);gap:2px}
     .desk-lookup{padding:12px}
   }
@@ -279,8 +295,35 @@ const articleCount=posts.filter(p=>!isRecord(postSlug(p))).length;
   }
 </style>
 <script>
+  import {languageLink} from '../scripts/study-switch';
+  const topBar=()=>document.querySelector<HTMLElement>('.site-header')?.offsetHeight??0;
+  const cards=[...document.querySelectorAll<HTMLElement>('.desk-item[id^="term-"]')];
+  if(cards.length)document.addEventListener('click',event=>{
+    const link=languageLink(event);
+    if(!link)return;
+    const top=topBar();
+    const card=cards.find(node=>{
+      const box=node.getBoundingClientRect();
+      return box.bottom>top+42 && box.top<Math.min(innerHeight*.48,top+160);
+    });
+    if(card)link.hash=card.id;
+    else if(link.hash.startsWith('#term-'))link.hash='';
+  });
   const menu=document.querySelector<HTMLDetailsElement>('.mobile-sections details');
   if(menu){
+    function fitMenu(){
+      if(!menu?.open || !menu.offsetHeight)return;
+      const nav=menu.parentElement!;
+      const bottom=document.querySelector<HTMLElement>('.phone-bar')?.offsetHeight??0;
+      const limit=innerHeight-bottom-10;
+      const panelTop=nav.getBoundingClientRect().bottom+5;
+      const space=limit-panelTop;
+      const offset=space<150 ? Math.max(0,nav.getBoundingClientRect().top-topBar()-6) : 0;
+      if(offset)window.scrollBy({top:offset,behavior:'instant'});
+      menu.style.setProperty('--menu-room',Math.max(64,space+offset)+'px');
+    }
+    menu.addEventListener('toggle',fitMenu);
+    window.addEventListener('resize',fitMenu);
     document.addEventListener('pointerdown',event=>{
       if(!menu.contains(event.target as Node))menu.open=false;
     });
