@@ -132,16 +132,18 @@ export function startReader(root: HTMLElement) {
       const needsCatalog = view === 'home' || (view === 'account' && p.items.length > 0);
       if (needsCatalog && !catalog.length) {
         loadingCatalog = true;
-        if(view==='account' && !openedLibrary && ['#saved','#recent'].includes(location.hash)) {
+        if(view==='account' && ['#saved','#recent'].includes(location.hash)) {
           const saved=location.hash==='#saved';
           const count=p.items.filter(item=>saved?item.saved>0:item.seconds>0).length;
           const section=element('section');
           section.id=saved?'saved':'recent';
           section.append(element('h3',(saved?tr('收藏列表','Saved articles'):tr('最近阅读','Recently read'))+' ('+count+')'));
-          body.replaceChildren(section);
+          body.replaceChildren();
+          renderAccountIntro();
+          body.append(section);
           message.textContent=tr('正在加载文章标题…','Loading article titles…');
           root.hidden=false;
-          section.scrollIntoView({block:'start'});
+          if(!openedLibrary) section.scrollIntoView({block:'start'});
           openedLibrary=true;
         }
         const rows = await loadLibrary(lang);
@@ -158,7 +160,8 @@ export function startReader(root: HTMLElement) {
       render();
     } catch (error) {
       if (seq !== revision) return;
-      profile = undefined; resetClock(false); fallback();
+      profile = undefined; resetClock(false);
+      if (!loadingCatalog || view!=='account' || !body.querySelector('#saved,#recent')) fallback();
       if (error instanceof RequestError && error.code === 'login') { void refreshAccount(); return; }
       root.hidden=false;
       const reason = loadingCatalog ? tr('文章目录暂未载入。','The article catalogue could not be loaded.')
@@ -294,9 +297,12 @@ export function startReader(root: HTMLElement) {
     body.append(grid);
     publicFeed.forEach(s => s.hidden = false);
   }
-  function renderAccount(p:ReaderProfile) {
+  function renderAccountIntro() {
     body.append(element('h2',member ? tr('我的阅读','My reading') : tr('本机阅读','Reading on this device')));
     if (!member) body.append(element('p',tr('关注、收藏和活跃阅读时长保存在当前浏览器。登录后使用独立的账号档案。','Your follows, bookmarks and active reading time stay in this browser. Signing in opens your separate account profile.')));
+  }
+  function renderAccount(p:ReaderProfile) {
+    renderAccountIntro();
     const followed=element('section');
     followed.id='reader-settings';
     const controls=actions();

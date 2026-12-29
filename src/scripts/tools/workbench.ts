@@ -1,4 +1,5 @@
 import { tr, byteCount, UserError } from './input';
+import { guardLinks } from '../../toolkit/guard';
 import { pdfTools } from './pdf';
 
 const el = <T extends HTMLElement = HTMLElement>(id:string)=>document.getElementById('wb-'+id) as T;
@@ -59,6 +60,7 @@ function reset() {
 }
 export type Actions = {say:typeof say;busy:typeof busy;link:typeof link;reset:typeof reset};
 const pdf = kind==='pdf' ? pdfTools({say,busy,link,reset}) : null;
+if(pdf)guardLinks(()=>!!el('files').children.length,()=>[...el('downloads').querySelectorAll<HTMLAnchorElement>('a[download]')]);
 const oversized = () => new UserError(tr('输入超过大小限制，请分批处理。','Input is too large. Try smaller sections.'));
 const delim = ()=>separator.value==='tab'?'\t':separator.value;
 const star = el('star');
@@ -233,8 +235,8 @@ page.querySelectorAll<HTMLInputElement>('[data-open]').forEach(picker=>{
 });
 el('sample').onclick=()=>confirmChange(tr('替换为示例','Replace with sample'),()=>{
   protect(false);
-  reset();
   if (pdf) {pdf.sample();return;}
+  reset();
   if (kind==='qr') input.value='https://example.org/';
   if (kind==='diff') {
     input.value='{\n  "state": "draft",\n  "count": 4\n}';

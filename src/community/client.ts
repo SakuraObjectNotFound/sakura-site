@@ -1,4 +1,5 @@
 import { staffAssistant } from './staff-assistant';
+import { guardInputs, updateWarning } from './leave-guard';
 import { reportTools, reviewReport } from './reports';
 import { communityCopy } from './copy';
 import { entryActions, type Entry } from './entry-actions';
@@ -109,15 +110,18 @@ export function startCommunity(root: HTMLElement, opened = false) {
   const guestText = () => user?.member ? '' : [title.value,body.value].filter(Boolean).join('\n\n');
   let copied = '';
   const unsaved = () => !!guestText() && guestText() !== copied;
-  function warnGuest(event: BeforeUnloadEvent) {
-    if (!unsaved()) return;
-    event.preventDefault();
-    event.returnValue = true;
-  }
+  guardInputs({
+    label:lang==='zh'?'访客草稿':'the guest draft',
+    changed:unsaved,
+    clear:()=>{
+      if (user?.member) return;
+      title.value=body.value=copied=copyStatus.textContent='';
+      guestNote.hidden=true;
+    }
+  });
   function updateGuestNote() {
     guestNote.hidden = !guestText();
-    window.removeEventListener('beforeunload',warnGuest);
-    if (unsaved()) window.addEventListener('beforeunload',warnGuest);
+    updateWarning();
   }
   find('copy-draft').addEventListener('click',async () => {
     const draft = guestText();
@@ -140,16 +144,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
       body.focus();
       return;
     }
-    window.removeEventListener('beforeunload',warnGuest);
-    window.setTimeout(updateGuestNote,1000);
   }
-  document.addEventListener('click',event=>{
-    const a=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
-    if(!a||a.target==='_blank'||a.hasAttribute('download')||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    const url=new URL(a.href);
-    if(!/^https?:$/.test(url.protocol)||url.origin+url.pathname+url.search===location.origin+location.pathname+location.search)return;
-    protectGuest(event);
-  },true);
   root.addEventListener('submit', event=>{
     if(event.target instanceof Element && event.target.matches('[data-community-login],[data-community-register]'))protectGuest(event);
   },true);

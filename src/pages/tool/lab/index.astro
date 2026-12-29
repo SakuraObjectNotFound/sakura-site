@@ -51,7 +51,12 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <textarea id="text-input" spellcheck="false" placeholder={zh ? "粘贴或输入文本" : "Paste or type text"}></textarea>
         <div class="text-metrics" aria-live="polite"><span><strong id="text-chars">0</strong> {zh ? "字符" : "Characters"}</span><span><strong id="text-words">0</strong> {zh ? "词" : "Words"}</span><span><strong id="text-lines">0</strong> {zh ? "行" : "Lines"}</span><span><strong id="text-bytes">0</strong> {zh ? "UTF-8 字节" : "UTF-8 bytes"}</span></div>
         <div class="tool-toolbar text-actions"><button class="button" type="button" data-text-action="trim">{zh ? "清理每行空格" : "Trim each line"}</button><button class="button" type="button" data-text-action="sort">{zh ? "排序行" : "Sort lines"}</button><button class="button" type="button" data-text-action="unique">{zh ? "删除重复行" : "Remove duplicate lines"}</button><button class="button" type="button" data-text-action="upper">{zh ? "转大写" : "Uppercase"}</button><button class="button" type="button" data-text-action="lower">{zh ? "转小写" : "Lowercase"}</button></div>
-        <p id="text-status" class="field-help" role="status" aria-live="polite">{zh ? "处理结果会写入输入框，方便继续编辑。" : "Results replace the text in the editor so you can keep working."}</p>
+        <div class="tool-toolbar" id="text-backups" hidden>
+          <button class="button button-quiet" type="button" id="undo-text">{zh?'撤销上一步':'Undo last change'}</button>
+          <button class="button button-quiet" type="button" id="original-text">{zh?'下载原文':'Download original'}</button>
+          <button class="button button-quiet" type="button" id="current-text">{zh?'下载结果':'Download result'}</button>
+        </div>
+        <p id="text-status"  class="field-help" role="status" aria-live="polite">{zh ? "处理结果会写入输入框，方便继续编辑。" : "Results replace the text in the editor so you can keep working."}</p>
       </section>
     </section>
 
@@ -104,5 +109,5 @@ const zh = Astro.url.pathname.startsWith('/zh/');
  </main>
   <footer class="site-footer"><span>{zh ? "计算发生在当前浏览器" : "Runs in your browser"}</span><span><a href="../privacy/">{zh ? "隐私说明" : "Privacy"}</a> · <a href="../">{zh ? "全部工具" : "All tools"}</a></span></footer>
   <script>import '../../../toolkit/lab-guard';</script>
-  <script is:inline src="/tool/assets/tool.js" defer></script>
+  <script is:inline src="/tool/assets/tool.js?v=7" defer></script>
 </UtilityLayout>

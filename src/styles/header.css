@@ -89,7 +89,9 @@ html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
 .desk-search #library-results {position:absolute;top:calc(100% + 5px);right:max(2.5%,(100% - 1320px)/2);box-shadow:0 12px 60px #0d1d3630;width:min(680px,95%)}
 .result-summary output{flex:1 1 auto}
 #library-results [data-edit-query]{display:none}
+#library-results [data-switch-search-language]{display:none}
 @media(max-width:700px){
+ #library-results [data-switch-search-language]{display:block}
  #library-results [data-edit-query]{display:flex;gap:8px;align-items:baseline;min-height:30px;text-align:left;max-width:100%;margin-bottom:4px}
  #library-results [data-edit-query] span{white-space:nowrap}
  #library-results [data-edit-query] bdi{color:var(--desk-ink);overflow-wrap:anywhere}

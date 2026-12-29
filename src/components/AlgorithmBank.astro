@@ -122,6 +122,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   node('solo').hidden = !solo;
   const base = (zh ? '/zh' : '') + '/ai/lab/code/';
   let page = Math.max(1, Math.trunc(Number(params.get('page')) || 1));
+  let explicitLanguage = params.has('lang');
   mode.value = params.get('lang') ?? practiceLanguage('py');
   if (!mode.value) mode.value = 'py';
   topic.value = params.get('topic') ?? '';
@@ -180,7 +181,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     if (solo) filters.set('study','solo');
     filters.delete('q');
     const url = base + (solo ? '?study=solo' : '');
-    if (mode.value !== 'py' || params.has('lang') || practiceLanguage('py')!=='py') filters.set('lang', mode.value);
+    if (mode.value !== 'py' || explicitLanguage || practiceLanguage('py')!=='py') filters.set('lang', mode.value);
     const path = location.pathname + (filters.size ? '?' + filters : '');
     saveSearch({query:find.value},new URL(path,location.origin));
 
@@ -244,7 +245,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
   node('prev').onclick = () => changePage(page-1);
   node('next').onclick = () => changePage(page+1);
   pagePicker.onchange = () => changePage(Number(pagePicker.value));
-  mode.onchange = () => { rememberLanguage(mode.value); refresh(); };
+  mode.onchange = () => { explicitLanguage=true; rememberLanguage(mode.value); refresh(); };
   bank.querySelectorAll<HTMLButtonElement>('[data-track]').forEach(b=>b.onclick=()=>{
     track.value=b.dataset.track!; update();
   });

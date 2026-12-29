@@ -81,25 +81,30 @@ const options = [
     });
     messages.forEach((el,i)=>el.hidden=i!==index);
     toggle.textContent=messages[index].dataset.next!;
-    function refreshResults(){
-      local.clear();
-      const target=renderScore();
-      index=Math.max(0,target);
-      messages.forEach((el,i)=>el.hidden=i!==index);
-      toggle.textContent=messages[index].dataset.next!;
+    function resetFeedback(){
       select();
       feedback.textContent='';
       delete feedback.dataset.result;
     }
-    window.addEventListener('pageshow',event=>{if(event.persisted&&!local.size)refreshResults()});
+    window.addEventListener('pageshow',event=>{
+      if(!event.persisted)return;
+      renderScore();
+      if(!read(mailKeys[index]))resetFeedback();
+    });
     clear.onclick=()=>{
       if(!confirm(zh?'清除两封邮件的答题记录？已读标记不变。':'Clear both email results and keep your reading progress?'))return;
       try{for(const key of mailKeys)localStorage.removeItem(key)}
       catch{score.textContent=zh?'无法清除本机记录。':'Could not clear local results.';return}
-      refreshResults();
+      local.clear();
+      renderScore();
+      resetFeedback();
     };
     window.addEventListener('storage',event=>{
-      if(event.key===null||mailKeys.some(k=>k===event.key))refreshResults();
+      if(event.key!==null&&!mailKeys.some(k=>k===event.key))return;
+      if(event.key===null)local.clear();
+      else local.delete(event.key);
+      renderScore();
+      if(event.newValue===null&&(event.key===null||event.key===mailKeys[index]))resetFeedback();
     });
     function select(choice?: HTMLButtonElement) {
       next.hidden = true;
@@ -112,9 +117,7 @@ const options = [
       index = 1 - index;
       messages[index].hidden = false;
       toggle.textContent = messages[index].dataset.next!;
-      feedback.textContent = '';
-      delete feedback.dataset.result;
-      select();
+      resetFeedback();
     });
     next.onclick=()=>{
       toggle.click();

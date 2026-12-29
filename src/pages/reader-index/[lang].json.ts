@@ -26,7 +26,8 @@ export async function getStaticPaths() {
       const original = originals.get(slug) ?? post;
       const cn=localized.get(slug)?.data;
       rows.push({id: 'blog:' + slug,
-        aliases: [lang==='zh'?original.data.title:cn?.title,...original.data.tags,...(cn?.tags??[])].join(' '),
+        aliases: [lang==='zh'?original.data.title:cn?.title,...original.data.tags,...(cn?.tags??[]),
+          !isRecord(slug) && !post.data.ai ? post.data.description : ''].join(' ').trim(),
         revision: isRecord(slug) ? undefined : revision(post.data.description, post.body), chapters: chapters(post.body, lang), record: isRecord(slug) || undefined, title: post.data.title, ai: post.data.ai ? true : undefined, topics: blogTopics(original.data.tags, original.data.ai),
         date: post.data.pubDate.toISOString().slice(0,10), minutes: lang === 'zh' ? readingTimeZh(post.body) : readingTime(post.body)});
     }

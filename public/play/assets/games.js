@@ -1,4 +1,6 @@
 import { visit } from './arcade/storage.js';
+import { enableFocus } from './arcade/focus.js';
+import { guardRound, takeRound } from './arcade/round-transfer.js';
 let started = false;
 function markPlayed() {
   if (!started) visit(game);
@@ -6,6 +8,7 @@ function markPlayed() {
 }
 const zh = document.documentElement.lang.startsWith('zh');
 const game = document.querySelector('[data-game]')?.dataset.game;
+const saved = takeRound();
 
 if (game === '2048') {
   const size = 4;
@@ -116,6 +119,7 @@ if (game === '2048') {
   }
 
   function newGame() {
+    started = false;
     board = Array(size * size).fill(0);
     score = 0;
     won = false;
@@ -154,7 +158,13 @@ if (game === '2048') {
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
   }, { passive: true });
   document.querySelector('#new-game').addEventListener('click', newGame);
-  newGame();
+  guardRound(() => started && hasMoves(), () => ({ board, score, won }));
+  if (saved?.board?.length === 16 && saved.board.every(Number.isSafeInteger) && Number.isSafeInteger(saved.score)) {
+    ({ board, score, won } = saved);
+    started = true;
+    statusElement.textContent = zh ? '已恢复棋盘。' : 'Board restored.';
+    render();
+  } else newGame();
 }
 
 if (game === 'minesweeper') {
@@ -298,6 +308,7 @@ if (game === 'minesweeper') {
   }
 
   function newGame() {
+    started = false;
     cells = Array.from({ length: size * size }, () => ({ mine: false, opened: false, flagged: false, count: 0, hit: false }));
     planted = false;
     finished = false;
@@ -328,5 +339,15 @@ if (game === 'minesweeper') {
     flagButton.setAttribute('aria-pressed', String(flagMode));
     flagButton.textContent = (zh ? '旗帜模式：' : "Flag mode ") + (flagMode ? (zh ? '开' : "on") : (zh ? '关' : "off"));
   });
-  newGame();
+  guardRound(() => started && !finished, () => ({ size, cells, planted, opened, flagMode }));
+  const level = [...document.querySelectorAll('[data-size]')].find(b => Number(b.dataset.size) === saved?.size);
+  if (level && Array.isArray(saved.cells) && saved.cells.length === saved.size ** 2 && saved.cells.every(c => typeof c?.mine === 'boolean')) {
+    level.click();
+    ({ cells, planted, opened } = saved);
+    if (saved.flagMode) flagButton.click();
+    started = true;
+    status.textContent = zh ? '已恢复棋盘。' : 'Board restored.';
+    render();
+  } else newGame();
 }
+enableFocus(document.querySelector('[data-game]'));

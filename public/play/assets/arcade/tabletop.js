@@ -1,9 +1,14 @@
 import { pick, random, range, shuffle, element } from './core.js';
 
 const zh = document.documentElement.lang.startsWith('zh');
+const count = n => Number.isSafeInteger(n) && n >= 0;
+const unique = (list, valid) => Array.isArray(list) && list.every(valid) && new Set(list).size === list.length;
 
 function lines(ctx) {
-  const board = Array(9).fill('');
+  const saved = ctx.resume?.board;
+  const board = Array.isArray(saved) && saved.length === 9 && saved.every(mark => ['', '✿', '❧'].includes(mark))
+    ? [...saved] : Array(9).fill('');
+  ctx.snapshot = () => ({ board: [...board] });
   const patterns = [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
   const winner = (mark) => patterns.some((line) => line.every((index) => board[index] === mark));
   let waiting = false;
@@ -12,10 +17,13 @@ function lines(ctx) {
     board[index] = '✿';
     render();
     if (end('✿')) return;
-    waiting = true;
-    ctx.status((zh ? '电脑落子中。' : "Computer is moving…"));
-    ctx.delay(computer, 280);
+    schedule();
   });
+  function schedule() {
+    waiting = true;
+    ctx.status(zh ? '电脑落子中。' : 'Computer is moving…');
+    ctx.delay(computer, 280);
+  }
   function end(mark) {
     if (winner(mark)) { ctx.finish(mark === '✿' ? (zh ? '花排成三连，你赢了。' : "Three flowers in a row. You win!") : (zh ? '叶排成三连，电脑获胜。' : "Three leaves in a row. Computer wins.")); return true; }
     if (board.every(Boolean)) { ctx.finish((zh ? '棋盘已满，平局。' : "Board full. It’s a draw.")); return true; }
@@ -39,17 +47,26 @@ function lines(ctx) {
     draw((index) => ({ text: board[index], cls: board[index] === '✿' ? 'on' : board[index] ? 'cool' : '', disabled: Boolean(board[index]) }));
   }
   render();
-  ctx.status((zh ? '你先落子。' : "You go first."));
+  const turns = board.filter(Boolean).length;
+  if (turns && end(turns % 2 ? '✿' : '❧')) return;
+  if (turns % 2) schedule();
+  else ctx.status(turns ? (zh ? '轮到你，选择空白格。' : 'Your turn. Pick an empty square.') : (zh ? '你先落子。' : 'You go first.'));
 }
 
 function stones(ctx) {
-  const piles = [2 + random(4), 3 + random(5), 4 + random(5)];
-  let selected = -1;
+  const saved = ctx.resume;
+  const resume = Array.isArray(saved?.piles) && saved.piles.length === 3
+    && saved.piles.every(n => count(n) && n <= 8) && saved.piles.some(Boolean);
+  const piles = resume ? [...saved.piles] : [2 + random(4), 3 + random(5), 4 + random(5)];
+  let selected = resume && count(saved.selected) && piles[saved.selected] ? saved.selected : -1;
   let waiting = false;
-  let message = (zh ? '选择一个石堆。' : "Choose a pile.");
+  let last = resume && Array.isArray(saved.last) && saved.last.length === 2 && saved.last.every(count) ? [...saved.last] : null;
+  ctx.snapshot = () => ({ piles: [...piles], selected, waiting, last: last && [...last] });
   function render() {
     ctx.stage.replaceChildren();
-    ctx.status(message);
+    if (waiting) ctx.status(zh ? '电脑正在选石堆。' : 'Computer is choosing a pile…');
+    else if (last) ctx.status(zh ? `电脑从石堆 ${last[0] + 1} 拿走 ${last[1]} 颗。轮到你。` : `Computer took ${last[1]} from pile ${last[0] + 1}. Your turn.`);
+    else ctx.status(zh ? '选择一个石堆。' : 'Choose a pile.');
     const choices = ctx.controls(piles.map((count, index) => [
       (zh ? `石堆 ${index + 1} · ${count} 颗` : `Pile ${index + 1} · Stones: ${count}`), () => { selected = index; render(); }, index === selected ? 'on' : '',
     ]));
@@ -65,8 +82,10 @@ function stones(ctx) {
       ctx.finish((zh ? '你拿到了最后一颗石子。' : "You took the last stone!"));
       return;
     }
+    schedule();
+  }
+  function schedule() {
     waiting = true;
-    message = (zh ? '电脑正在选石堆。' : "Computer is choosing a pile…");
     render();
     ctx.delay(() => {
       const xor = piles.reduce((total, value) => total ^ value, 0);
@@ -80,41 +99,61 @@ function stones(ctx) {
       const removed = piles[index] - remain;
       piles[index] = remain;
       waiting = false;
-      message = (zh ? `电脑从石堆 ${index + 1} 拿走 ${removed} 颗。轮到你。` : `Computer took ${removed} from pile ${index + 1}. Your turn.`);
+      last = [index, removed];
       render();
       if (piles.every((value) => !value)) ctx.finish((zh ? '电脑拿到了最后一颗石子。' : "Computer took the last stone."));
     }, 360);
   }
-  render();
+  if (resume && saved.waiting === true) schedule();
+  else render();
 }
 
 function code(ctx) {
-  const secret = shuffle(range(10)).slice(0, 4).join('');
-  let attempts = 0;
+  const saved = ctx.resume;
+  const digits = value => unique(value, n => count(n) && n < 10) && value.length === 4;
+  const resume = digits(saved?.secret) && Array.isArray(saved.guesses) && saved.guesses.length < 10 && saved.guesses.every(digits);
+  const secret = resume ? [...saved.secret] : shuffle(range(10)).slice(0, 4);
+  const guesses = resume ? saved.guesses.map(guess => [...guess]) : [];
+  // Only completed moves travel with the board. Never save the input field.
+  ctx.snapshot = () => ({ secret: [...secret], guesses: guesses.map(guess => [...guess]) });
   const log = element('ol');
+  function show(guess) {
+    const exact = guess.filter((digit, i) => secret[i] === digit).length;
+    const displaced = guess.filter(digit => secret.includes(digit)).length - exact;
+    log.append(element('li', guess.join('') + (zh ? ` · ${exact} 位位置正确，${displaced} 位数字正确但位置不同` : ` · Correct spots: ${exact} · Misplaced digits: ${displaced}`)));
+    return exact;
+  }
+  function remaining() {
+    ctx.status(zh ? `还有 ${10 - guesses.length} 次机会。` : `Attempts left: ${10 - guesses.length}`);
+  }
   const input = ctx.input((zh ? '四个不同的数字' : "Four different digits"), (value) => {
     if (!/^\d{4}$/.test(value) || new Set(value).size !== 4) {
       ctx.status((zh ? '输入四个不同的数字。' : "Enter four different digits."));
       return;
     }
-    attempts++;
-    const exact = [...value].filter((digit, i) => secret[i] === digit).length;
-    const displaced = [...value].filter((digit) => secret.includes(digit)).length - exact;
-    log.append(element('li', (zh ? `${value} · ${exact} 位位置正确，${displaced} 位数字正确但位置不同` : `${value} · Correct spots: ${exact} · Misplaced digits: ${displaced}`)));
+    const guess = [...value].map(Number);
+    const attempts = guesses.push(guess);
+    const exact = show(guess);
     input.value = '';
     if (exact === 4) ctx.finish((zh ? `解锁灯塔，用了 ${attempts} 次。` : `Lighthouse unlocked in ${attempts} tries.`));
-    else if (attempts === 10) ctx.finish((zh ? `本局密码为 ${secret}。` : `The code was ${secret}.`));
-    else ctx.status((zh ? `还有 ${10 - attempts} 次机会。` : `Attempts left: ${10 - attempts}`));
+    else if (attempts === 10) ctx.finish(zh ? `本局密码为 ${secret.join('')}。` : `The code was ${secret.join('')}.`);
+    else remaining();
   }, { max: 4 });
   ctx.stage.append(log);
-  ctx.status((zh ? '猜出四位密码，共有 10 次机会。' : "Guess the four-digit code in ten tries."));
+  guesses.forEach(show);
+  if (guesses.length) remaining();
+  else ctx.status((zh ? '猜出四位密码，共有 10 次机会。' : "Guess the four-digit code in ten tries."));
 }
 
 function dice(ctx) {
-  let round = 1;
-  let held = 0;
-  let bank = 0;
-  const prompt = ctx.text('⚄', 'game-prompt');
+  const saved = ctx.resume;
+  const resume = count(saved?.round) && saved.round >= 1 && saved.round <= 5 && count(saved.held) && count(saved.bank) && count(saved.face) && saved.face <= 6;
+  let round = resume ? saved.round : 1;
+  let held = resume ? saved.held : 0;
+  let bank = resume ? saved.bank : 0;
+  let face = resume ? saved.face : 0;
+  ctx.snapshot = () => ({ round, held, bank, face });
+  const prompt = ctx.text('', 'game-prompt');
   const buttons = ctx.controls([[(zh ? '掷骰' : "Roll"), roll], [(zh ? '收分' : "Bank points"), () => advance(true)]]);
   function advance(save) {
     if (save) bank += held;
@@ -125,25 +164,42 @@ function dice(ctx) {
     render(save ? (zh ? '已收分。' : "Points banked.") : (zh ? '掷到 1，本轮分数清空。' : "You rolled a 1 and lost this round’s points."));
   }
   function roll() {
-    const value = 1 + random(6);
-    prompt.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][value - 1] + ' ' + value;
-    if (value === 1) advance(false);
-    else { held += value; render(); }
+    face = 1 + random(6);
+    prompt.textContent = faceText();
+    if (face === 1) advance(false);
+    else { held += face; render(); }
+  }
+  function faceText() {
+    return face ? '⚀⚁⚂⚃⚄⚅'[face - 1] + ' ' + face : '⚄';
   }
   function render(message = '') {
     ctx.status((zh ? `${message} 第 ${round} / 5 轮 · 本轮 ${held} · 已收分 ${bank} / 55` : `${message} Round ${round} / 5 · Held ${held} · Banked ${bank} / 55`).trim());
     buttons.children[1].disabled = held === 0;
   }
+  prompt.textContent = faceText();
   render();
 }
 
 function arithmetic(ctx) {
-  let values = range(4).map(() => 1 + random(9));
-  const [a, b, c, d] = values;
-  const target = (a + b) * c - d;
-  values = shuffle(values).map((number) => ({ number, label: String(number) }));
-  let selected = [];
-  const history = [];
+  const saved = ctx.resume;
+  const valid = (row, step) => Array.isArray(row) && row.length === 4 - step &&
+    row.every(value => Number.isSafeInteger(value?.number) && typeof value.label === 'string' && /^[0-9() ＋−×÷]{1,64}$/.test(value.label));
+  const copy = row => row.map(({ number, label }) => ({ number, label }));
+  let target, values, selected = [], history = [];
+  if (Number.isSafeInteger(saved?.target) && Array.isArray(saved.history) && saved.history.length <= 3 &&
+    saved.history.every(valid) && valid(saved.values, saved.history.length) &&
+    unique(saved.selected, i => count(i) && i < saved.values.length) && saved.selected.length <= 2) {
+    target = saved.target;
+    values = copy(saved.values);
+    history = saved.history.map(copy);
+    selected = [...saved.selected];
+  } else {
+    const numbers = range(4).map(() => 1 + random(9));
+    const [a, b, c, d] = numbers;
+    target = (a + b) * c - d;
+    values = shuffle(numbers).map(number => ({ number, label: String(number) }));
+  }
+  ctx.snapshot = () => ({ target, values: copy(values), selected: [...selected], history: history.map(copy) });
   const operations = [['＋', (x,y) => x + y], ['−', (x,y) => x - y], ['×', (x,y) => x * y], ['÷', (x,y) => y && x % y === 0 ? x / y : NaN]];
   function render() {
     ctx.stage.replaceChildren();
@@ -230,6 +286,16 @@ function parcels(ctx) {
       return { text: '•', disabled: true };
     });
     ctx.status((zh ? `${waiting ? '电脑回合' : '你的回合'} · 你 ${ours()} : ${owner.size - ours()} 电脑` : `${waiting ? 'Computer’s turn' : 'Your turn'} · You ${ours()} · Computer ${owner.size - ours()}`));
+  }
+  ctx.snapshot = () => ({ lines: [...lines] });
+  const saved = ctx.resume?.lines;
+  if (unique(saved, index => edges.includes(index))) {
+    // Replay the original edge order to recover scored boxes and extra turns.
+    for (const index of saved) {
+      if (!claim(index, waiting ? 'computer' : 'player')) waiting = !waiting;
+    }
+    if (finish()) return;
+    if (waiting) ctx.delay(computer, 360);
   }
   render();
 }

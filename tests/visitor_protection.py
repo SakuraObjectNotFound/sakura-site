@@ -133,6 +133,7 @@ class VisitorProtection(unittest.TestCase):
             expect(link).to_have_attribute('href',prefix+'/tool/csv/')
             expect(link).to_contain_text('重新打开' if prefix else 'Reopen')
             p.goto(self.base+prefix+'/tool/?filter=recent')
+            p.once('dialog',lambda dialog: dialog.accept())
             p.locator('#clear-recent').click()
             p.goto(self.base+prefix+'/')
             expect(link).to_have_attribute('href',prefix+'/tool/json/')

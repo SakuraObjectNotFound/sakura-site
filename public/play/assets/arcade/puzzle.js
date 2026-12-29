@@ -1,13 +1,19 @@
 import { adjacent, neighbor, directions, pick, random, range, shuffle, element } from './core.js';
 
 const zh = document.documentElement.lang.startsWith('zh');
+const cells = (board, size, valid) => Array.isArray(board) && board.length === size && board.every(valid);
+const flag = value => typeof value === 'boolean';
+const counter = value => Number.isSafeInteger(value) && value >= 0;
 
 function lights(ctx) {
   const size = 5;
-  const field = range(size ** 2).map(() => false);
-  let moves = 0;
+  const saved = ctx.resume;
+  const resume = cells(saved?.field, size ** 2, flag) && counter(saved.moves);
+  const field = resume ? [...saved.field] : Array(size ** 2).fill(false);
+  let moves = resume ? saved.moves : 0;
+  ctx.snapshot = () => ({ field: [...field], moves });
   const toggle = (index) => [index, ...adjacent(index, size)].forEach((cell) => { field[cell] = !field[cell]; });
-  for (const cell of shuffle(range(field.length)).slice(0, 9)) toggle(cell);
+  if (!resume) for (const cell of shuffle(range(field.length)).slice(0, 9)) toggle(cell);
   if (!field.includes(true)) toggle(12);
   const draw = ctx.grid(size, size, (cell) => {
     toggle(cell);
@@ -23,17 +29,20 @@ function lights(ctx) {
 }
 
 function slider(ctx) {
-  const board = [...range(8).map((index) => index + 1), 0];
-  let blank = 8;
+  const saved = ctx.resume;
+  const resume = cells(saved?.board, 9, n => counter(n) && n < 9) && new Set(saved.board).size === 9 && counter(saved.moves);
+  const board = resume ? [...saved.board] : [...range(8).map((index) => index + 1), 0];
+  let blank = board.indexOf(0);
   let previous = -1;
-  let moves = 0;
+  let moves = resume ? saved.moves : 0;
+  ctx.snapshot = () => ({ board: [...board], moves });
   const swap = (index) => {
     [board[index], board[blank]] = [board[blank], board[index]];
     previous = blank;
     blank = index;
   };
   const solved = () => board.every((number, index) => number === (index + 1) % 9);
-  for (let n = 0; n < 27; n++) swap(pick(adjacent(blank, 3).filter((index) => index !== previous)));
+  if (!resume) for (let n = 0; n < 27; n++) swap(pick(adjacent(blank, 3).filter((index) => index !== previous)));
   if (solved()) swap(pick(adjacent(blank, 3)));
   const draw = ctx.grid(3, 3, (index) => {
     if (!adjacent(blank, 3).includes(index)) return;
@@ -51,10 +60,13 @@ function slider(ctx) {
 
 function maze(ctx) {
   const width = 9;
-  const passages = Array(width ** 2).fill(false);
   const start = width + 1;
   const exit = (width - 2) * width + width - 2;
-  const stack = [start];
+  const saved = ctx.resume;
+  const resume = cells(saved?.passages, width ** 2, flag) && saved.passages[start] && saved.passages[exit]
+    && counter(saved.position) && saved.passages[saved.position] && counter(saved.moves);
+  const passages = resume ? [...saved.passages] : Array(width ** 2).fill(false);
+  const stack = resume ? [] : [start];
   passages[start] = true;
   while (stack.length) {
     const index = stack.at(-1);
@@ -67,8 +79,9 @@ function maze(ctx) {
     passages[middle] = passages[end] = true;
     stack.push(end);
   }
-  let position = start;
-  let moves = 0;
+  let position = resume ? saved.position : start;
+  let moves = resume ? saved.moves : 0;
+  ctx.snapshot = () => ({ passages: [...passages], position, moves });
   const draw = ctx.grid(width, width, (index) => {
     if (!adjacent(position, width).includes(index)) return;
     enter(index);
@@ -94,7 +107,10 @@ const hues = [
 
 function flood(ctx) {
   const width = 6;
-  let field = range(width ** 2).map(() => random(hues.length));
+  const saved = ctx.resume;
+  const resume = cells(saved?.field, width ** 2, n => counter(n) && n < hues.length)
+    && counter(saved.budget) && saved.budget > 0;
+  let field = resume ? [...saved.field] : range(width ** 2).map(() => random(hues.length));
   function area(board) {
     const found = new Set([0]);
     const pending = [0];
@@ -109,15 +125,18 @@ function flood(ctx) {
     const region = area(board);
     return board.map((cell, index) => region.has(index) ? color : cell);
   };
-  field[1] = (field[0] + 1) % hues.length;
-  let solution = [...field];
-  let budget = 3;
-  while (area(solution).size < solution.length) {
-    const options = hues.map((_, color) => recolor(solution, color));
-    options.sort((a, b) => area(b).size - area(a).size);
-    solution = options[0];
-    budget++;
+  let budget = resume ? saved.budget : 3;
+  if (!resume) {
+    field[1] = (field[0] + 1) % hues.length;
+    let solution = [...field];
+    while (area(solution).size < solution.length) {
+      const options = hues.map((_, color) => recolor(solution, color));
+      options.sort((a, b) => area(b).size - area(a).size);
+      solution = options[0];
+      budget++;
+    }
   }
+  ctx.snapshot = () => ({ field: [...field], budget });
   const draw = ctx.grid(width, width, (index) => change(field[index]));
   ctx.controls(hues.map(([name, cls], index) => [name, () => change(index), 'choice ' + cls]));
   function change(color) {
@@ -146,11 +165,15 @@ function pixels(ctx) {
     ['00100', '01110', '11111', '01110', '00100'],
     ['10001', '11011', '10101', '10001', '10001'],
   ];
-  const model = pick(shapes);
+  const saved = ctx.resume;
+  const resume = counter(saved?.shape) && saved.shape < shapes.length && cells(saved.board, width ** 2, n => n === 0 || n === 1);
+  const shape = resume ? saved.shape : random(shapes.length);
+  const model = shapes[shape];
   const clue = (values) => Array.from(values).join('').split(/0+/).filter(Boolean).map((segment) => segment.length).join(' ') || '0';
   const rowClues = model.map(clue);
   const colClues = range(width).map((x) => clue(model.map((row) => row[x])));
-  const board = Array(width * width).fill(0);
+  const board = resume ? [...saved.board] : Array(width * width).fill(0);
+  ctx.snapshot = () => ({ shape, board: [...board] });
   const grid = element('div', '', 'game-grid-board');
   grid.style.setProperty('--cols', width + 1);
   const tiles = [];
@@ -164,7 +187,8 @@ function pixels(ctx) {
       const tile = element('button');
       tile.type = 'button';
       tile.setAttribute('aria-label', (zh ? `${y + 1} 行 ${x + 1} 列` : `Row ${y + 1}, column ${x + 1}`));
-      tile.setAttribute('aria-pressed', 'false');
+      tile.classList.toggle('on', Boolean(board[index]));
+      tile.setAttribute('aria-pressed', String(Boolean(board[index])));
       tile.onclick = () => {
         board[index] ^= 1;
         tile.classList.toggle('on', Boolean(board[index]));
@@ -192,9 +216,15 @@ function crates(ctx) {
   const width = 7;
   const rows = 6;
   const goals = new Set(range(map.length).filter((index) => map[index] === '.'));
-  let boxes = new Set(range(map.length).filter((index) => map[index] === '$'));
-  let position = map.indexOf('@');
-  const history = [];
+  const saved = ctx.resume;
+  const floor = n => counter(n) && n < map.length && map[n] !== '#';
+  const valid = (pos, crates) => floor(pos) && cells(crates, 2, floor) && !crates.includes(pos) && crates[0] !== crates[1];
+  const resume = valid(saved?.position, saved?.boxes) && Array.isArray(saved.history)
+    && saved.history.every(step => Array.isArray(step) && valid(step[0], step[1]));
+  let boxes = new Set(resume ? saved.boxes : range(map.length).filter((index) => map[index] === '$'));
+  let position = resume ? saved.position : map.indexOf('@');
+  const history = resume ? saved.history.map(([pos, crates]) => [pos, new Set(crates)]) : [];
+  ctx.snapshot = () => ({ position, boxes: [...boxes], history: history.map(([pos, crates]) => [pos, [...crates]]) });
   const draw = ctx.grid(width, rows, (index) => {
     const delta = directions.find(([dx, dy]) => neighbor(position, dx, dy, width, rows) === index);
     if (delta) move(...delta);

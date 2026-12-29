@@ -1,0 +1,54 @@
+.play-frame { width:100%; min-width:0 }
+.play-option {
+  padding:8px 12px; min-height:40px; border-radius:8px; background:var(--surface);
+  color:var(--ink); border:1px solid var(--line-strong); font:600 14px/1.3 var(--desk-sans);
+  cursor:pointer;
+}
+.play-option[hidden] { display:none }
+.play-option:hover { background:var(--surface-2) }
+html.playing { overflow:hidden }
+html.playing .play-page #main.play-focus, html.playing .play-page .game-panel.play-focus {
+  position:fixed; z-index:10000; inset:0; width:100%; max-width:none; min-height:0;
+  height:100dvh; margin:0; padding:10px; border:0; border-radius:0;
+  box-sizing:border-box; background:var(--surface); overflow:auto; overscroll-behavior:contain;
+}
+.play-focus .play-frame { overflow:auto; overscroll-behavior:contain }
+.play-focus .play-frame>* { margin:0 auto }
+.play-focus .play-frame.magnified>* { min-width:max(520px,135%) }
+.play-focus :is(.back-link,.game-help,.mine-hint,.game-title-row>div:first-child,.game-controls>span) { display:none }
+.play-focus :is(.game-title-row,.game-controls,.mine-toolbar,.game-tools,.game-status) {
+  display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; padding:0; border:none;
+}
+.play-focus .game-stage { padding:0; gap:8px }
+.play-focus .game-status { font-size:14px }
+.play-focus .game-grid-board button { line-height:1; font-size:clamp(12px,4vmin,20px) }
+.play-focus .tile { font-size:clamp(12px,6vmin,28px) }
+.play-focus .mine-grid { padding:4px; gap:2px }
+.play-focus .mine-grid.size-16 { gap:1px }
+.play-focus .mine-grid.size-16 button { font-size:clamp(9px,3.3vmin,14px) }
+.play-focus .difficulty { flex-wrap:wrap; max-width:100% }
+.play-focus :is(.game-tools,.mine-toolbar,.game-controls) button { min-width:0; padding:7px 10px; overflow-wrap:anywhere }
+@media (orientation:landscape) {
+  html.playing .play-page #main.play-focus, html.playing .play-page .game-panel.play-focus {
+    --board-space:min(100vw - 225px, 62vw);
+    padding-left:calc(var(--board-space) + 10px);
+    padding-right:max(10px,env(safe-area-inset-right));
+  }
+  .play-focus .play-frame {
+    position:fixed; inset:8px auto 8px max(8px,env(safe-area-inset-left));
+    width:calc(var(--board-space) - max(8px,env(safe-area-inset-left)));
+    display:grid; align-items:safe center;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .play-focus .play-frame:not(.magnified)>* { width:min(100%,100dvh - 18px) }
+  .play-focus .play-frame:not(.magnified)>.game-canvas { width:min(100%,(100dvh - 18px)*1.6) }
+  .play-focus .game-grid-board { gap:2px }
+  .play-focus :is(.score-board,.mine-counter) { display:flex; align-items:center; gap:10px; padding:0; margin:0 }
+  .play-focus :is(.score-board,.mine-counter) strong { font-size:16px }
+  .play-focus .touch-controls { margin:0 auto; gap:3px }
+  .play-focus .touch-controls button { width:44px; height:40px }
+}
+@media (orientation:portrait) {
+  .play-focus .play-frame { max-height:calc(100dvh - 160px) }
+  .play-focus .play-frame:not(.magnified)>* { max-width:calc(100dvh - 164px) }
+}

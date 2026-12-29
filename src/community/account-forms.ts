@@ -1,5 +1,6 @@
 import { api, canManage, contributionLevel, errorText, memberBadges, updateAccount, watchAccount, type Account } from './account';
 import { communityCopy } from './copy';
+import { guardInputs } from './leave-guard';
 
 export function startAccountForms(root: HTMLElement) {
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
@@ -322,19 +323,13 @@ export function startAccountForms(root: HTMLElement) {
   }
   find('login-tab').addEventListener('click', () => switchView('login'));
   find('register-tab').addEventListener('click', () => switchView('register'));
-  // Decide before the header records the new language. Never transfer form values.
-  window.addEventListener('click',event=>{
-    if (guest.hidden || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (!(event.target instanceof Element && event.target.closest('a[data-language-switch]'))) return;
-    const forms=[login,register,activation];
-    if (!forms.some(form=>Array.from(form.querySelectorAll('input')).some(i=>i.value))) return;
-    if (!window.confirm(lang==='zh'?'切换语言会清空已填的登录或注册信息。继续切换？':'Switching languages clears sign-in and registration details. Continue?')) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
-    forms.forEach(form=>form.reset());
-  },true);
+  const forms=[login,register,activation];
+  guardInputs({
+    languageOnly:true,
+    label:lang==='zh'?'登录或注册信息':'sign-in or registration details',
+    changed:()=>!guest.hidden && forms.some(form=>Array.from(form.querySelectorAll('input')).some(i=>i.value)),
+    clear:()=>forms.forEach(form=>form.reset())
+  });
   find('setup').addEventListener('click', () => select(register.hidden ? 'register' : 'login'));
   activation.querySelector('[data-activation-cancel]')?.addEventListener('click', () => select('login'));
 

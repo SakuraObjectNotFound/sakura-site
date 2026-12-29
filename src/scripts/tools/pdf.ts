@@ -43,7 +43,6 @@ export function pdfTools(ui:Actions) {
     worker:tr('处理未完成。请刷新页面或尝试较小的文件。','Processing stopped. Reload or try a smaller file.'),
   };
   function request(data:object,onResult:(result:{file:File;counts:number[];outputs:Output[]})=>void) {
-    ui.reset();
     ui.busy(true);
     ui.say(tr('正在本机处理…','Working locally…'));
     const fail = (code:string) => { stop(); ui.say(errors[code],true); };
@@ -99,7 +98,6 @@ export function pdfTools(ui:Actions) {
   }
   function add(selected:File[]) {
     if (worker || !selected.length) return;
-    ui.reset();
     const all = [...entries.map(e=>e.file),...selected];
     if (all.length>8 || all.reduce((sum,f)=>sum+f.size,0)>30_000_000) {
       ui.say(tr('最多 8 个文件，总大小不超过 30 MB。','Select up to 8 files and 30 MB in total.'),true); return;
@@ -110,6 +108,7 @@ export function pdfTools(ui:Actions) {
     request({mode:'inspect',sources:selected.map(file=>({file}))},({counts})=>{
       const total = [...entries.map(e=>e.count),...counts].reduce((sum,n)=>sum+n,0);
       if (total>300) {ui.say(errors.pages,true);return;}
+      ui.reset();
       entries.push(...selected.map((file,i)=>({file,count:counts[i],rotation:0,range:''})));
       renderFiles();
       ui.say(tr('已添加，共 '+total+' 页。','Files ready · '+total+' pages.'));

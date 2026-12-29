@@ -81,7 +81,9 @@ async function setup(page:HTMLElement) {
   if(!matched||!module){say(t('工具加载失败，请刷新重试。','Cannot load the tool. Please reload.'),true);return}
   tool=matched;
   const region=module.previewImage&&page.querySelector('#kit-region')?regionPicker(form,module.previewImage,zh):null;
+  const accepted=new WeakMap<HTMLInputElement,File[]>();
   function fileInfo(input:HTMLInputElement){
+    accepted.set(input,[...(input.files??[])]);
     const list=input.parentElement!.querySelector('[data-files]')!;
     list.replaceChildren();
     for(const file of [...(input.files??[])].slice(0,10)){
@@ -119,9 +121,9 @@ async function setup(page:HTMLElement) {
     reset();
   }
   form.addEventListener('input',event=>{
-    reset();
     const field=event.target as HTMLInputElement;
-    if(field.type!=='file')region?.paint();
+    if(field.type==='file')return;
+    reset();region?.paint();
   });
   for(const button of form.querySelectorAll<HTMLButtonElement>('[data-import]')){
     button.onclick=()=>{
@@ -151,16 +153,35 @@ async function setup(page:HTMLElement) {
   }
   for(const box of form.querySelectorAll<HTMLElement>('[data-drop]')){
     const el=box.querySelector('input')!;
-    el.onchange=()=>{
-      reset();fileInfo(el);const ticket=current;
-      region?.load([...(el.files??[])],true).catch(e=>{if(ticket===current)error(e)});
-    };
+    let selection=0;
+    async function replace(files:File[]){
+      if(!files.length)return;
+      const attempt=++selection,version=current;
+      const validate=module?.validateImages&&el.accept.includes('image/')?module.validateImages:null;
+      try{
+        if(!el.multiple&&files.length>1)throw Error(t('请选择一个文件。','Choose a single file.'));
+        if(validate){
+          // The native picker updates files before change fires. Keep old files active until decoding succeeds.
+          const oldFiles=new DataTransfer();
+          for(const old of accepted.get(el)??[])oldFiles.items.add(old);
+          el.files=oldFiles.files;
+          busy(true);
+          await validate(files,zh);
+        }
+        if(attempt!==selection||version!==current)return;
+        reset();
+        await setFiles(el,files,true);
+      }catch(e){
+        if(attempt===selection&&version===current)error(e);
+      }finally{if(attempt===selection&&version===current)busy(false)}
+    }
+    el.onchange=()=>void replace([...(el.files??[])]);
     box.ondragover=e=>{e.preventDefault();box.classList.add('over')};
     box.ondragleave=()=>box.classList.remove('over');
     box.ondrop=e=>{
-      e.preventDefault();box.classList.remove('over');reset();
-      const ticket=current;form.dataset.edited='true';
-      setFiles(el,[...(e.dataTransfer?.files??[])],true).catch(e=>{if(ticket===current)error(e)});
+      e.preventDefault();box.classList.remove('over');
+      form.dataset.edited='true';
+      void replace([...(e.dataTransfer?.files??[])]);
     };
   }
   function save(name:string,blob:Blob){

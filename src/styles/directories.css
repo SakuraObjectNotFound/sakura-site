@@ -8,6 +8,8 @@ html .shell:is(.article-directory,.ai-desk){max-width:1110px;padding-block:clamp
 .article-directory [data-topic-panel]{padding:10px;border:1px solid var(--desk-line);border-radius:10px;margin-block:8px}
 .article-directory [data-topic-options]{max-height:min(36dvh,310px);overflow:auto;overscroll-behavior:contain;margin:0}
 .article-directory [data-foreign-topic]{font-size:14px;color:var(--desk-red)}
+.article-directory [data-topic-options] button[data-topic-size]::after{content:' · ' attr(data-topic-size);font-variant-numeric:tabular-nums;color:var(--desk-dim)}
+.article-directory [data-other-kind]:not([hidden]){color:var(--desk-red);margin:6px 8px 6px 0}
 .article-directory [data-topic-list]{scroll-margin-top:calc(var(--bar,64px) + 12px)}
 .article-directory .article-topic,.article-directory .article-topic-more{font:14px/1.45 var(--desk-sans);border:1px solid var(--desk-line);border-radius:20px;padding:7px 13px;background:var(--desk-bg);color:var(--desk-text)}
 .article-directory .article-topic:is([aria-pressed=true],:hover),.article-directory .article-topic-more:hover{color:var(--desk-red);background:var(--desk-tint);border-color:transparent}

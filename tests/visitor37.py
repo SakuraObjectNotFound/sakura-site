@@ -146,6 +146,7 @@ class Visitor37(unittest.TestCase):
             read(40)
             expect(hero).to_have_attribute('href','/blog/')
             p.goto(self.base+prefix+'/tool/?filter=recent')
+            p.once('dialog',lambda dialog: dialog.accept())
             p.locator('#clear-recent').click()
             self.assertIsNone(p.evaluate("localStorage.getItem('sakura:recent-tools:v1:last')"))
 

@@ -23,6 +23,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
  </dialog>
 </div>
 <script>
+ import { guardInputs, updateWarning } from '../community/leave-guard';
  for(const panel of document.querySelectorAll<HTMLElement>('.question-draft')){
   const trigger=panel.querySelector<HTMLButtonElement>('[data-prepare]')!;
   const dialog=panel.querySelector('dialog')!;
@@ -32,9 +33,26 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   const t=(a:string,b:string)=>zh?a:b;
   const mode=panel.dataset.draftMode;
   const drafts=new Map<string,string>();
+  const pending=new Set<string>();
+  const copied=new Map<string,string>();
+  let template='';
   let current='';
   let quote='';
   panel.hidden=false;
+  guardInputs({
+   label:t('未复制的提问草稿','uncopied questions'),
+   changed:()=>pending.size>0,
+   clear:()=>{
+    drafts.clear(); pending.clear(); copied.clear();
+    text.value=current=template=quote=status.textContent='';
+   }
+  });
+  function trackEdit(){
+   if(text.value.trim() && text.value!==template && text.value!==copied.get(current)) pending.add(current);
+   else pending.delete(current);
+   updateWarning();
+  }
+  text.addEventListener('input',()=>{status.textContent='';trackEdit()});
   function selection(){
    const selected=getSelection();
    if(mode!=='article'||!selected?.rangeCount||selected.isCollapsed)return '';
@@ -72,7 +90,8 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
      prompts=t('复现步骤与预期结果','Steps and expected result')+'\n\n'+t('实际结果','Actual result')+'\n\n'+prompts;
    }
    current=start;
-   text.value=drafts.get(start)??start+'\n\n'+prompts+'\n';
+   template=start+'\n\n'+prompts+'\n';
+   text.value=drafts.get(start)??template;
    status.textContent='';
    dialog.showModal();
    text.focus();text.setSelectionRange(text.value.length,text.value.length);
@@ -80,7 +99,14 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   dialog.addEventListener('close',()=>{if(text.value.trim())drafts.set(current,text.value);else drafts.delete(current)});
   dialog.querySelector('a')!.addEventListener('click',()=>dialog.close());
   dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
-    try {await navigator.clipboard.writeText(text.value);status.textContent=t('已复制，尚未发布。','Copied. Nothing has been posted.')}
+    const draft=text.value;
+    try {
+     await navigator.clipboard.writeText(draft);
+     if(text.value!==draft)return;
+     copied.set(current,draft);
+     trackEdit();
+     status.textContent=t('已复制，尚未发布。','Copied. Nothing has been posted.');
+    }
     catch {text.focus();text.select();status.textContent=t('请手动复制选中文本。','Please copy the selection.')}
   });
  }

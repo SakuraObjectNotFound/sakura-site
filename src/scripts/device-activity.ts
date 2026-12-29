@@ -39,13 +39,29 @@ let local:Entry[] = [];
 let localNote = '';
 const pageSize = 8;
 let limit = pageSize;
-const resume=takeStudyState<{type:string; query:string; limit:number; item?:string}>('shelf');
-let anchor=resume?.item;
-if(resume){
-  if([...type.options].some(option=>option.value===resume.type))type.value=resume.type;
-  query.value=resume.query;
-  limit=Math.max(pageSize, Number(resume.limit)||pageSize);
+type ShelfView={type:string;query:string;limit:number;item?:string};
+const resume=takeStudyState<ShelfView>('shelf')??history.state?.shelfView;
+let anchor:string|undefined;
+let removed=false;
+let loaded=false;
+function restore(view:ShelfView){
+  if([...type.options].some(option=>option.value===view.type))type.value=view.type;
+  query.value=view.query;
+  limit=Math.max(pageSize, Number(view.limit)||pageSize);
+  anchor=view.item;
 }
+function view(item?:string):ShelfView{
+  return {type:type.value,query:query.value,limit,item};
+}
+function remember(item?:string){
+  history.replaceState({...history.state,shelfView:results.hidden?null:view(item)},'');
+}
+if(resume)restore(resume);
+list.addEventListener('click',event=>{
+  const link=event.target instanceof Element&&event.target.closest('a');
+  if(link && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey)
+    remember(link.closest('li')?.dataset.entry);
+});
 document.addEventListener('click',event=>{
   const link=languageLink(event);
   if(!link || results.hidden)return;
@@ -53,7 +69,7 @@ document.addEventListener('click',event=>{
     const rect=row.getBoundingClientRect();
     return rect.top>=60 && rect.top<innerHeight-60;
   }) as HTMLElement|undefined;
-  passStudyState('shelf',{type:type.value,query:query.value,limit,item:visible?.dataset.entry});
+  passStudyState('shelf',view(visible?.dataset.entry));
 });
 
 function draftControls(row:HTMLElement,ref:DraftRef,title:string) {
@@ -124,15 +140,27 @@ function render() {
     if(item.draft)draftControls(row,item.draft,item.title);
     entries.append(row);
   }
+  const focused=list.querySelector<HTMLElement>('li:focus-within')?.dataset.entry;
   list.replaceChildren(entries);
-  if(anchor){
-    const current=[...list.children].find(row=>(row as HTMLElement).dataset.entry===anchor);
-    if(current){
+  const target=anchor??focused;
+  if(target){
+    const row=[...list.children].find(row=>(row as HTMLElement).dataset.entry===target);
+    if(row){
+      const link=row.querySelector('a')!;
+      requestAnimationFrame(()=>{
+        if(!link.isConnected||!results.contains(link))return;
+        link.focus({preventScroll:true});
+        link.scrollIntoView({block:'center'});
+        anchor=undefined;
+      });
+    }else if(anchor?.startsWith('sakura:code:')&&loaded&&!localNote&&!local.some(entry=>entry.draft?.key===anchor)){
+      removed=true;
       anchor=undefined;
-      requestAnimationFrame(()=>current.scrollIntoView({block:'nearest'}));
+      remember();
+      requestAnimationFrame(()=>shelf.scrollIntoView({block:'start'}));
     }
   }
-  message.textContent = localNote;
+  message.textContent = localNote || (removed?tr('刚打开的草稿已删除，列表已更新。','The draft you opened was deleted. The list has been updated.'):'');
   source.textContent = !bookmarks.links
     ? tr('阅读档案尚未载入。','Reading profile not loaded yet.')
     : bookmarks.account ? tr('文章来自账号，草稿和星标只在本机。','Bookmarks are from your account. Drafts and stars stay here.')
@@ -158,15 +186,20 @@ function expand(open:boolean) {
 }
 function filter() {
   anchor = undefined;
+  removed=false;
   limit = pageSize;
   expand(true);
+  if(history.state?.shelfView)remember();
 }
 query.addEventListener('input',filter);
 query.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.isComposing) filter();
 });
 type.addEventListener('change',filter);
-toggle.addEventListener('click',() => expand(results.hidden));
+toggle.addEventListener('click',()=>{
+  expand(results.hidden);
+  if(results.hidden)remember();
+});
 clear.addEventListener('click',() => {
   query.value = '';
   type.value = 'all';
@@ -183,7 +216,6 @@ reader.addEventListener('desk-bookmarks', event => {
   bookmarks = (event as CustomEvent<ShelfBookmarks>).detail;
   if (!bookmarks.links) {
     list.replaceChildren();
-    if(!anchor)limit = pageSize;
   }
   if (!results.hidden) render();
 });
@@ -203,6 +235,7 @@ let version = 0;
 let directory:string[][] | undefined;
 async function updateActivity() {
   const current = ++version;
+  loaded=false;
   lab.href = editor;
   label.textContent = initial;
   local = [];
@@ -261,9 +294,13 @@ async function updateActivity() {
     if (current !== version) return;
     localNote = tr('本机存储或目录暂不可用，请通过下方入口访问。','Local storage or the catalogue is unavailable. Use the shortcuts below.');
   }
+  loaded=true;
   if (!results.hidden) render();
 }
-window.addEventListener('pageshow', updateActivity);
+window.addEventListener('pageshow',()=>{
+  if(history.state?.shelfView)restore(history.state.shelfView);
+  void updateActivity();
+});
 window.addEventListener('storage', event => {
   if (!event.key || keys.includes(event.key) || event.key.startsWith(draftPrefix)||event.key.startsWith('sakura:draft-path:v1:')) void updateActivity();
 });
@@ -272,7 +309,7 @@ if(resume)expand(true);
 function showLinkedShelf(){
   if(location.hash==='#shelf'){
     if(results.hidden) toggle.click();
-    if(!resume?.item)requestAnimationFrame(()=>shelf.scrollIntoView({block:'start'}));
+    if(!anchor)requestAnimationFrame(()=>shelf.scrollIntoView({block:'start'}));
   }
 }
 window.addEventListener('hashchange',showLinkedShelf);

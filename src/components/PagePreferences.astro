@@ -9,6 +9,18 @@
         location.replace('/zh/' + location.search + location.hash);
       }
     } catch {}
+    // A directory can be edited (or cleared) while its module is still loading.
+    if (/^\/(?:zh\/)?(?:blog\/|reading\/(?:shelf\/[^/]+\/)?)$/.test(location.pathname)) {
+      const early = new AbortController();
+      for (const name of ['input','compositionstart','compositionend']) {
+        document.addEventListener(name, event => {
+          const field = event.target;
+          if (!field.matches?.('[data-article-search],#reading-query')) return;
+          field.dataset.earlyEdit = name==='compositionstart' || event.isComposing ? 'composing' : 'edited';
+        }, {capture:true,signal:early.signal});
+      }
+      document.addEventListener('directory-ready',()=>early.abort(),{once:true});
+    }
     // A reader can activate a link before the practice module has downloaded.
     const keepStudy = event => {
       const link = event.target instanceof Element && event.target.closest('a[href]');

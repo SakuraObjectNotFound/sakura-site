@@ -36,5 +36,5 @@ const related = games.filter((entry) => entry.category === game.category && entr
       <ul>{related.map((entry) => <li><a href={`${base}${entry.id}/`}>{entry.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
     </aside>
   </section>
-  <script is:inline type="module" src="/play/assets/arcade/player.js"></script>
+  <script is:inline type="module" src="/play/assets/arcade/player.js?v=3"></script>
 </ArcadeLayout>

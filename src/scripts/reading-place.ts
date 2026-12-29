@@ -71,7 +71,17 @@ export function readingPlace(text:HTMLElement, top:()=>number) {
     const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
     if(!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const dest=new URL(link.href);
-    if(dest.origin!==location.origin || (dest.hash && !dest.hash.startsWith('#part-'))) return;
+    if(dest.origin!==location.origin) return;
+    if(dest.hash.startsWith('#case-')) {
+      // Keep a deep link on entry. Once the reader moves, follow the visible chapter.
+      const active=[...text.querySelectorAll<HTMLElement>('[id^="case-"]')]
+        .filter(marker=>marker.getBoundingClientRect().top<=top()+12).at(-1);
+      if(active && active.getBoundingClientRect().top>=top()-70) {
+        dest.hash=active.id;
+        link.href=dest.href;
+        return;
+      }
+    } else if(dest.hash && !dest.hash.startsWith('#part-')) return;
     const here=current();
     if(!here || here.total<.005) return;
     dest.hash='reading-place-'+[here.section,here.sections,here.block,here.blocks,

@@ -140,5 +140,19 @@ export function worksheet({key,fields,groups,decode,encode,render,unavailable}){
  if(pending.size)run(flush);
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
  window.addEventListener('pageshow',sync);
- return {sync,commit};
+ // An untouched field can still show the old value while focused.
+ function prepareExport(){
+   let latest;
+   try{latest=read()}catch{unavailable();return 'offline'}
+   held=undefined;
+   const {conflicts,record}=mergeEdits(latest,pending,groups);
+   const all=new Set(fields.map((_,i)=>i));
+   if(conflicts.length){
+     show(latest,all);choose();
+     return 'conflict';
+   }
+   show(record,all);
+   return 'ready';
+ }
+ return {sync,commit,prepareExport,dirty:()=>pending.size>0};
 }

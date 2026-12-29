@@ -129,12 +129,14 @@ const zh = Astro.props.lang === 'zh';
       if ([...spacing.options].some(option => option.value === saved?.spacing)) spacing.value = saved.spacing;
     } catch {}
     function apply(save: boolean) {
-      const anchor=save ? place.current() : undefined;
+      const anchor=save && article.dispatchEvent(new Event('before-reader-layout',{cancelable:true}))
+        ? place.current() : undefined;
       article.dataset.textSize = font.value;
       article.dataset.lineSpacing = spacing.value;
       const large = font.value === 'large' || font.value === 'extra-large';
       resize(large);
       place.restore(anchor);
+      article.dispatchEvent(new Event('reader-layout'));
       if (save) {
         try {
           localStorage.setItem(key, JSON.stringify({ size: font.value, spacing: spacing.value }));

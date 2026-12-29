@@ -27,7 +27,12 @@ const prefix = zh ? '/zh' : '';
     </form>
     <a href={prefix+'/blog/ai-lab-'+ex.key+'/'}>{zh ? '阅读完整解法' : 'Read the worked solution'} →</a>
   </details>) : <>
-    <p>{zh ? '勾选你已经交付、而且同事能够复核的项目。勾选记录保存在当前浏览器。' : 'Mark the items you have delivered and a colleague can verify. Selections are saved in this browser.'}</p>
+    <p>{zh ? '勾选你已经交付、而且同事能够复核的项目。' : 'Mark the items you have delivered and a colleague can verify.'}</p>
+    <div data-role-storage>
+      <span data-role-status role="status"></span>
+      <button data-role-retry type="button" hidden>{zh ? '重试保存' : 'Retry saving'}</button>
+      <button data-role-reload type="button" hidden>{zh ? '使用最新记录' : 'Use latest'}</button>
+    </div>
     {roles.map(role => <details><summary>{role.title[i]}</summary>
       <fieldset><legend>{zh ? '交付物' : 'Deliverables'}</legend>{role.checks.map((check,n) => <label><input type="checkbox" data-milestone={role.key+'-'+n} /> {check[i]}</label>)}</fieldset>
       <a href={prefix+'/blog/ai-joint-review/#case-ai-roles-'+role.key}>{zh ? '查看任务和验收条件' : 'Read the assignment and criteria'} →</a>
@@ -35,23 +40,85 @@ const prefix = zh ? '/zh' : '';
   </>}
 </section>
 <script>
+  const zh=document.documentElement.lang.startsWith('zh');
+  const tr=(cn:string,en:string)=>zh?cn:en;
   document.querySelectorAll<HTMLFormElement>('form[data-quiz]').forEach(form => {
     const button = form.querySelector<HTMLButtonElement>('[data-check]');
+    const output = form.querySelector('output')!;
     if (button) button.hidden = false;
+    form.addEventListener('change',()=>{
+      if(output.textContent)output.textContent=tr('答案已更改，请重新核对。','Answer changed. Check again.');
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const output = form.querySelector('output');
       const correct = new FormData(form).get('answer') === form.dataset.correct;
-      if (output) output.textContent = correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
+      output.textContent = correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
     });
   });
-  document.querySelectorAll<HTMLInputElement>('[data-milestone]').forEach(input => {
-    const key = 'sakura:ai-role:v1:' + input.dataset.milestone;
-    try { input.checked = localStorage.getItem(key) === '1'; } catch {}
-    input.addEventListener('change', () => {
-      try { if (input.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch {}
+  const panel=document.querySelector<HTMLElement>('[data-role-storage]');
+  if(panel){
+    const status=panel.querySelector<HTMLElement>('[data-role-status]')!;
+    const retry=panel.querySelector<HTMLButtonElement>('[data-role-retry]')!;
+    const reload=panel.querySelector<HTMLButtonElement>('[data-role-reload]')!;
+    const items=new Map<string,HTMLInputElement>();
+    const pending=new Set<string>();
+    const conflicts=new Set<string>();
+    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue=''};
+    function render(){
+      status.textContent=conflicts.size
+        ? tr('另一页改过未保存的项目。可保留本页选择或使用最新记录。','Another tab changed an unsaved item. Keep your choices or use the latest.')
+        : pending.size
+        ? tr(pending.size+' 项未保存，仅本页有效。',pending.size+' unsaved. Changes are only on this page.')
+        : tr('自评已与本机记录同步。','Checklist synced with this browser.');
+      retry.hidden=!pending.size;
+      reload.hidden=!conflicts.size;
+      for(const [key,box] of items)box.parentElement!.toggleAttribute('data-unsaved',pending.has(key));
+      if(pending.size)window.addEventListener('beforeunload',warn);
+      else window.removeEventListener('beforeunload',warn);
+    }
+    function save(key:string){
+      try{
+        if(items.get(key)!.checked)localStorage.setItem(key,'1');
+        else localStorage.removeItem(key);
+        pending.delete(key);
+        conflicts.delete(key);
+      }catch{pending.add(key)}
+      render();
+    }
+    function refresh(changed?:string|null,discard=false){
+      try{
+        for(const [key,box] of items){
+          if(changed && changed!==key)continue;
+          const checked=localStorage.getItem(key)==='1';
+          if(pending.has(key) && checked!==box.checked && !(discard && conflicts.has(key))){
+            if(changed!==undefined)conflicts.add(key);
+            continue;
+          }
+          box.checked=checked;
+          pending.delete(key);
+          conflicts.delete(key);
+        }
+        render();
+      }catch{
+        status.textContent=tr('无法读取本机记录。当前选择可能未保存。','Cannot read local records. Changes may not be saved.');
+      }
+    }
+    document.querySelectorAll<HTMLInputElement>('[data-milestone]').forEach(box=>{
+      const key='sakura:ai-role:v1:'+box.dataset.milestone;
+      items.set(key,box);
+      box.onchange=()=>save(key);
     });
-  });
+    retry.onclick=()=>{
+      if(conflicts.size&&!confirm(tr('用本页选择更新冲突项？','Use your choices for conflicting items?')))return;
+      for(const key of [...pending])save(key);
+    };
+    reload.onclick=()=>refresh(undefined,true);
+    window.addEventListener('storage',event=>{
+      if(event.key===null||items.has(event.key))refresh(event.key);
+    });
+    window.addEventListener('pageshow',()=>refresh());
+    refresh();
+  }
 </script>
 <style>
   .practice { margin: 1.6rem 0; max-width: 52rem; }
@@ -59,6 +126,10 @@ const prefix = zh ? '/zh' : '';
   summary { font-weight: 650; cursor: pointer; }
   fieldset { margin: .7rem 0; padding: .6rem 1rem; border: 1px solid var(--line); }
   label { display: block; padding: .35rem 0; }
+  [data-role-storage]{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+  [data-role-storage] button{min-height:44px}
+  label[data-unsaved]::after{content:' · 未保存';color:var(--accent);font-weight:600}
+  :global(html[lang^="en"]) label[data-unsaved]::after{content:' · Unsaved'}
   button { padding: .45rem .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .35rem; cursor: pointer; }
   output { margin-inline-start: .5rem; } details a { display: inline-block; margin-top: .7rem; }
 </style>

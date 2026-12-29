@@ -159,6 +159,7 @@ async function load(source,isSample,patch=false){
    el('repair').disabled=!demo||!n;
    el('proof').disabled=!n;
    el('clean').disabled=!!n;
+   rememberStep('quality');
    if(!n)status('run',t('请设置样机和合同参数，逐点推演。','Choose a unit and terms to replay the month.'));
  }catch(e){
    if(id!==sequence)return;
@@ -274,6 +275,7 @@ async function run(){
    const next=await compute('run',{action:'dispatch',params});
    if(id!==sequence)return;
    model=next;
+   rememberStep('dispatch');
    runUnit={name:el('unit').value,power:params.power,capacity:params.capacity,params};
    syncUnit();
  }catch(e){if(id===sequence)status('run',e.message,true);return}
@@ -443,6 +445,7 @@ async function audit(file){
    const r=await compute('meter',{action:'meter',source:text});
    if(id!==sequence)return;
    meter={file:file===sample.meter?null:file};
+   rememberStep('bill');
    if(!meter.file)el('meter').value='';
    notice.hidden=true;
    const mismatch=r.errors.length;
@@ -495,6 +498,10 @@ function syncMeter(){
 window.addEventListener('storage',event=>{if(event.key===draftKey||event.key===null)syncMeter()});
 window.addEventListener('pageshow',syncMeter);
 syncMeter();
+
+function rememberStep(step){
+ document.dispatchEvent(new CustomEvent('solar-step',{detail:step}));
+}
 
 // Only a built-in example can pass parameters to the other language in this tab.
 const transferKey='solar:jiangwan:language';

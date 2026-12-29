@@ -25,7 +25,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
   <header>
    <div class="s-crumb"><a href={root+'tool/energy/'}>← {t('储能计算器','Energy calculators')}</a><a href={root+'energy/'}>{t('储能学习中心','Energy lessons')} →</a></div>
    <a class="s-return" href={root+'energy/solar/'}>{t('光储整月实战 · 领取八月工单','Solar month project · Open the August assignment')} →</a>
-   <h1>{title}</h1><p>{description}</p>
+    <h1>{title}</h1><p>{description} {t('再次打开时，请重新导入文件或载入示例。','Reimport your files or load the example when you reopen this tool.')}</p>
    <nav>{solarTools.map((tool,i)=><a href={'#'+tool.id}><b>{'0'+(i+1)}</b>{tool.title[l]}</a>)}</nav>
   </header>
   <noscript>{t('请启用 JavaScript 进行本地计算。','Enable JavaScript for local calculations.')}</noscript>

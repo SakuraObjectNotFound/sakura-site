@@ -8,7 +8,9 @@ export function ask(label:string, files:Backup[], proceed:()=>void, note='') {
   const urls:string[]=[];
   const next=box.querySelector<HTMLButtonElement>('#guard-proceed')!;
   const cancel=box.querySelector<HTMLButtonElement>('#guard-cancel')!;
-  box.querySelector('#guard-message')!.textContent=note||t('继续会丢失当前内容。可先下载，再决定是否继续。','Continuing will discard your work. Download a copy first.');
+  box.querySelector('#guard-message')!.textContent=note||(files.length
+    ?t('继续会丢失当前内容。可先下载，再决定是否继续。','Continuing will discard your work. Download a copy first.')
+    :t('继续会丢失当前内容。','Continuing will discard your work.'));
   for(const file of files) {
     const a=document.createElement('a');
     if(file instanceof HTMLAnchorElement) {

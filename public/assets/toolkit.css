@@ -26,7 +26,7 @@
 .kit-results,.kit-work>*{min-width:0}
 .kit-head{gap:12px;flex-wrap:wrap;min-height:43px;margin-bottom:13px}
 .kit-head h2{font:650 20px/1.4 var(--desk-sans);margin:0}
-.kit-head button{color:var(--desk-green);font-weight:600;gap:5px}
+.kit-head button{color:var(--desk-green);font-weight:600;gap:5px;min-height:42px}
 .kit-head button:first-of-type{margin-left:auto}
 #tool-count{color:var(--desk-dim);font-size:14px}
 .kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}

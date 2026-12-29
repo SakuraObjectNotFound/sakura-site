@@ -2,6 +2,7 @@ import { practiceHref, practiceLanguage, rememberLanguage } from '../lab/practic
 import { mailProgress } from './mail-progress';
 import { choosePath, lastPathKey, nextStep } from './learning-resume';
 import { readingMarks, saveReadingMark } from './reading-marks';
+import { languageLink, passStudyState, takeStudyState } from './study-switch';
 
 const hub=document.querySelector<HTMLElement>('.learning')!;
 const paths=[...hub.querySelectorAll<HTMLElement>('[data-path]')];
@@ -37,7 +38,19 @@ function values(key:string){
   return new Set<string>();
 }
 const picker=hub.querySelector<HTMLSelectElement>('[data-practice-language]')!;
+const savedMode=takeStudyState<string>('practice')??history.state?.practiceMode;
+let practiceMode=practiceLanguage();
+if(['py','java','js','ts'].includes(savedMode))practiceMode=savedMode;
+function rememberMode(){
+  history.replaceState({...history.state,practiceMode},'');
+}
+rememberMode();
+document.addEventListener('click',event=>{
+  if(languageLink(event))passStudyState('practice',practiceMode);
+});
 picker.addEventListener('change',()=>{
+  practiceMode=picker.value as typeof practiceMode;
+  rememberMode();
   rememberLanguage(picker.value);
   sync();
 });
@@ -46,7 +59,7 @@ for(const toggle of switches) toggle.addEventListener('change',()=>{
   const url=new URL(location.href);
   if(toggle.checked) url.searchParams.set('study','solo');
   else url.searchParams.delete('study');
-  history.replaceState(null,'',url);
+  history.replaceState(history.state,'',url);
   const active=paths.find(p=>!p.hidden);
   if(active)write(last(),active.id);
   sync();
@@ -57,7 +70,6 @@ function sync(){
   const suffix=solo?':solo':'';
   for(const toggle of switches) toggle.checked=solo;
   hub.querySelector<HTMLElement>('[data-independent-note]')!.hidden=!solo;
-  const practiceMode=practiceLanguage();
   picker.value=practiceMode;
   hub.querySelector('#practice-checks')!.textContent=practiceMode==='java'||practiceMode==='py'
     ? t('检查示例输出。通过后可再试下方的边界情况。','Checks the sample output. Try the boundary case afterwards.')
@@ -173,7 +185,7 @@ hub.addEventListener('change',event=>{
 });
 window.addEventListener('storage',sync);
 window.addEventListener('pageshow',sync);
-window.addEventListener('hashchange',()=>select(true));
+window.addEventListener('hashchange',()=>{rememberMode();select(true)});
 sync();
 select();
 export {};

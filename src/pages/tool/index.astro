@@ -61,8 +61,10 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
     <div class="kit-head">
      <h2 data-heading>{t('全部工具','All tools')}</h2>
      <span id="tool-count" role="status" aria-live="polite"></span>
-     <button type="button" class="text-button" id="clear-recent" hidden>{t('清空记录','Clear recent')}</button>
+     <button type="button" class="text-button" id="clear-matched" hidden></button>
+     <button type="button" class="text-button" id="clear-recent" hidden></button>
     </div>
+    <p id="recent-error" role="status" hidden></p>
     <div id="tool-grid" class="kit-grid">
      {cards.map(({id,href,category,title,description,keywords,icon,symbol,group})=>
       <article class="kit-card" data-tool-card data-kit={group} data-id={id} data-category={category} data-search={keywords} data-title={title}>
@@ -86,5 +88,5 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
   </main>
   <footer class="site-footer"><span class="eyebrow">{AUTHOR} · {zh ? "工具箱 · 浏览器本地处理" : "Toolbox · Runs in your browser"}</span><a href="privacy/">{zh ? "隐私说明" : "Privacy"}</a></footer>
   <script is:inline src="/tool/assets/json-source.js" defer></script>
-  <script is:inline src="/tool/assets/directory.js?v=6" defer></script>
+  <script is:inline src="/tool/assets/directory.js?v=7" defer></script>
 </UtilityLayout>

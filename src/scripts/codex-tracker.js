@@ -184,6 +184,7 @@ for (const form of root.querySelectorAll('.window')) {
   const [date, usage] = form.querySelectorAll('input');
   const part = name => form.querySelector('[data-'+name+']');
   const bars = form.querySelector('.compare');
+  const calendarLabel = part('ics').textContent;
   const storage = 'window:'+hours;
   function latest() {
     const entry = load(storage);
@@ -199,23 +200,33 @@ for (const form of root.querySelectorAll('.window')) {
     date.value = record ? new Date(record.end-new Date(record.end).getTimezoneOffset()*60000).toISOString().slice(0,16) : '';
     usage.value = record?.used ?? '';
   }
+  function draft() {
+    const end = new Date(date.value).valueOf();
+    if (!Number.isFinite(end) || end<=Date.now() || end>Date.now()+span+60000 || !usage.validity.valid) return null;
+    return {end,used:usage.value==='' ? null : usage.valueAsNumber};
+  }
   function tick() {
-    const left = record ? Math.max(0, record.end-Date.now()) : 0;
+    const preview = dirty && !conflict;
+    const shown = preview ? draft() : record;
+    const left = shown ? Math.max(0, shown.end-Date.now()) : 0;
     const seconds = Math.ceil(left/1000);
     const clock = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
-    part('clock').textContent = !record ? '—' : left ? clock : t('时间已到','Time reached');
+    part('clock').textContent = !shown ? '—' : left ? clock : t('时间已到','Time reached');
     part('clear').hidden = !record;
     part('ics').hidden = left<=0 || conflict;
+    const label = preview ? t('保存并下载日历','Save and download calendar') : calendarLabel;
+    if(part('ics').textContent!==label)part('ics').textContent=label;
     part('reload').hidden = part('change').hidden = !conflict;
-    bars.hidden = !left || record.used===null;
-    let message = !record ? t('保存后可下载日历提醒。','Save to download a calendar reminder.') :
+    bars.hidden = !left || shown.used===null;
+    let message = !shown && preview ? t('请检查恢复时间和用量。','Check the reset time and usage.') :
+      !shown ? t('保存后可下载日历提醒。','Save to download a calendar reminder.') :
       !left ? t('请核对账号，再填写新的时间。','Check your account and enter the next time.') :
-      t('恢复时间 ','Reset ')+fmt.format(record.end);
+      t('恢复时间 ','Reset ')+fmt.format(shown.end);
     if (!bars.hidden) {
       const elapsed = Math.max(0,100-left/span*100);
-      const delta = Math.round(record.used-elapsed);
+      const delta = Math.round(shown.used-elapsed);
       bars.querySelectorAll('label').forEach((label,i)=>{
-        const v = i ? elapsed : record.used;
+        const v = i ? elapsed : shown.used;
         label.querySelector('progress').value = v;
         label.querySelector('span').textContent = Math.round(v)+'%';
       });
@@ -223,7 +234,8 @@ for (const form of root.querySelectorAll('.window')) {
         t('用量比时间进度'+(delta>0?'快':'慢')+Math.abs(delta)+' 个百分点',
           Math.abs(delta)+' pp '+(delta>0?'ahead of':'behind')+' elapsed time'));
     }
-    if (localOnly) message += t(' · 仅本页有效',' · This tab only');
+    if (preview) message = t('未保存 · ','Unsaved · ')+message;
+    else if (localOnly) message += t(' · 仅本页有效',' · This tab only');
     if (part('advice').textContent!==message) part('advice').textContent=message;
   }
   function reconcile() {
@@ -249,23 +261,26 @@ for (const form of root.querySelectorAll('.window')) {
     localOnly = !save(storage,next);
     if (!localOnly) baseline = next;
     fill();tick();
+    return !localOnly;
   }
-  form.oninput = () => { dirty = true; };
+  form.oninput = () => { dirty = true;tick(); };
   date.oninput = () => date.setCustomValidity('');
-  form.onsubmit = e => {
-    e.preventDefault();
-    const end = new Date(date.value).valueOf();
-    if (!Number.isFinite(end) || end<=Date.now() || end>Date.now()+span+60000) {
+  function saveInput() {
+    if (!form.reportValidity()) return false;
+    const next = draft();
+    if (!next) {
       date.setCustomValidity(t('请输入窗口内将来的本地时间。','Enter a future local time within this window.'));
-      date.reportValidity();return;
+      date.reportValidity();return false;
     }
-    update({end,used:usage.value==='' ? null : usage.valueAsNumber});
-  };
+    return update(next);
+  }
+  form.onsubmit = e => { e.preventDefault();saveInput(); };
   part('start').onclick = () => update({end:Date.now()+span,used:0});
   part('clear').onclick = () => update(null);
   part('reload').onclick = () => { reconcile();fill();tick(); };
   part('ics').onclick = () => {
-    if (!reconcile() && !conflict && record?.end>Date.now()) calendar(record.end,hours);
+    if (reconcile() || conflict || (dirty && !saveInput())) return;
+    if (record?.end>Date.now()) calendar(record.end,hours);
   };
   window.addEventListener('storage',event=>{
     if (!event.key || event.key===key+storage) reconcile();

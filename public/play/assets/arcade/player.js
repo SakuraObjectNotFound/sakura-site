@@ -1,4 +1,6 @@
 import { makeRound } from './core.js';
+import { guardRound, takeRound } from './round-transfer.js';
+import { enableFocus } from './focus.js';
 import { read, visit, write } from './storage.js';
 import { puzzle } from './puzzle.js';
 import { memory } from './memory.js';
@@ -31,12 +33,13 @@ function finish(score) {
   start.textContent = (zh ? '再玩一局' : "Play again");
 }
 
-function run() {
+function run(resume) {
   round?.cancel();
   stage.replaceChildren();
   start.textContent = (zh ? '重新开始' : "Restart");
   status.textContent = '';
   round = makeRound(stage, (message) => { status.textContent = message; }, finish);
+  round.resume = resume;
   try {
     registry[game](round);
     visit(game);
@@ -47,5 +50,9 @@ function run() {
   }
 }
 
-start.addEventListener('click', run);
+enableFocus(panel);
+guardRound(() => round?.active, () => round.snapshot?.());
+start.addEventListener('click', () => run());
 showBest();
+const saved = takeRound();
+if (saved) run(saved);

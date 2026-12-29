@@ -46,10 +46,10 @@ const current=()=>sites.find(s=>s.id===picker.value)!;
 const active=()=>one('[data-site="'+picker.value+'"]');
 const receipt=()=>one('[data-receipt]',active());
 let draft=load(picker.value);
-function rememberStep(){
+function rememberStep(edited=false){
  try{
    localStorage.setItem(stepKey(picker.value),String(draft.page));
-   localStorage.setItem('station:last',picker.value);
+   if(edited)localStorage.setItem('station:last',picker.value);
  }catch{unavailable()}
 }
 function save(reset=false){
@@ -211,7 +211,7 @@ for(const page of host.querySelectorAll<HTMLElement>('[data-step]')){
    one('[data-mark]',el.parentElement!).textContent='';
    one('[data-note]',page).textContent='';
    receipt().hidden=true;
-   rememberStep();progress();
+   rememberStep(true);progress();
  };
 }
 function changeSite(){
@@ -227,10 +227,13 @@ host.querySelectorAll<HTMLAnchorElement>('a[href^="#step-"]').forEach(a=>a.oncli
 });
 window.addEventListener('hashchange',()=>{const i=tabs.findIndex(a=>a.hash===location.hash);if(i>=0)move(i)});
 one('[data-export]').onclick=()=>{
+ const state=stores.get(picker.value)!.prepareExport();
+ if(state==='conflict')return;
+ if(state==='offline'&&!confirm(t('无法核对最新记录，是否另存当前页副本？','Cannot confirm the latest entries. Save a copy of this page?')))return;
  const labels=worksheet(current(),zh).flatMap(step=>step.fields.map(f=>[f.key,f.label+' '+f.unit]));
  const file={site:current().id,labels:Object.fromEntries(labels),...draft};
  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download=picker.value+'-worksheet.json';a.click();
+ const a=document.createElement('a');a.href=url;a.download=picker.value+(state==='offline'?'-worksheet-local-copy.json':'-worksheet.json');a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 one('[data-clear]').onclick=()=>{

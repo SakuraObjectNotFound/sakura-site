@@ -1,11 +1,14 @@
 (() => {
   const key='sakura:recent-tools:v1';
   let timer;
-  function remember(){
+  const month=location.pathname.endsWith('/tool/energy/month/');
+  function remember(step){
     const part=location.pathname.split('/tool/')[1]?.split('/')[0];
-    const selected=location.hash.slice(1)||'runtime';
-    if(part==='energy'&&![...document.querySelectorAll('[data-engine]')].some(el=>el.dataset.engine===selected))return;
-    const id=part==='energy'?'energy-'+selected:part==='lab'?location.hash.slice(1)||'encoding':part;
+    const selected=step||location.hash.slice(1)||(month?'quality':'runtime');
+    if(month){
+      if(!['quality','dispatch','bill'].includes(selected))return;
+    }else if(part==='energy'&&![...document.querySelectorAll('[data-engine]')].some(el=>el.dataset.engine===selected))return;
+    const id=month?'solar-'+selected:part==='energy'?'energy-'+selected:part==='lab'?location.hash.slice(1)||'encoding':part;
     if(part==='lab'&&!['encoding','timestamp','text','generator','regex','image'].includes(id))return;
     if(!id||!/^[a-z][a-z0-9-]{0,55}$/.test(id))return;
     try{
@@ -16,7 +19,8 @@
     }catch{}
   }
   remember();
-  window.addEventListener('hashchange',remember);
+  window.addEventListener('hashchange',()=>remember());
+  if(month)document.addEventListener('solar-step',event=>remember(event.detail));
   if(location.pathname.endsWith('/lab/'))document.addEventListener('click',()=>{
     clearTimeout(timer);
     timer=setTimeout(remember,100);

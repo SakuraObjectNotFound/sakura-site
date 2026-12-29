@@ -1,4 +1,5 @@
 import '../styles/energy-worksheet.css';
+import {guardLinks,type Backup} from '../toolkit/guard';
 import {worksheet} from './energy-worksheet.js';
 import {grade,mismatchPositions} from './energy-project-grade.js';
 
@@ -8,6 +9,7 @@ const t=(a:string,b:string)=>zh?a:b;
 const sections=Array.from(root.querySelectorAll<HTMLElement>('[data-project]'));
 const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-case-link]'));
 const results=new Set<string>();
+const pending:Array<()=>Backup|null>=[];
 const prefix='energy:project:v1:';
 function showProgress(){
  root.querySelector('[data-progress]')!.textContent=t('已完成 ','Completed ')+results.size+' / '+sections.length;
@@ -50,7 +52,10 @@ for(const page of sections){
  const copyStatus=form.querySelector('[data-copy-status]')!;
  const values=()=>fields.map(el=>el.value);
  const checked=new Set<number>();
- const noStorage=()=>form.querySelector('[data-save]')!.textContent=t('浏览器禁止存储，请在离开前复制底稿。','Storage blocked. Copy your worksheet before leaving.');
+ const saveLabel=form.querySelector('[data-save]')!;
+ const noStorage=()=>saveLabel.textContent=t('未能保存，请先下载底稿。','Not saved. Download your worksheet before leaving.');
+ let copied='';
+ let generation=0;
  const save=()=>store.commit({v:values(),steps:[...checked]});
  function mark(el:Entry,code:string){
    const note=document.getElementById('msg-'+el.id)!;
@@ -97,6 +102,11 @@ for(const page of sections){
    }),
    encode:(record:any)=>record,
    render:({steps}:any)=>{
+    if(copied&&copied!==JSON.stringify(values())){
+      generation++;
+      copied='';
+      copyStatus.textContent=t('另一页已修改或清空，请重新复制。','Worksheet changed in another tab. Copy again.');
+    }
     checked.clear();
     groups.forEach((_,i)=>{if(steps.includes(i))checked.add(i)});
     paint();
@@ -108,6 +118,7 @@ for(const page of sections){
    verify.onclick=()=>{checked.add(i);paint();save()};
    g.oninput=()=>{
      checked.delete(i);
+     copied='';generation++;
      copyStatus.textContent='';
      paint();
    };
@@ -120,12 +131,13 @@ for(const page of sections){
  };
  form.querySelector<HTMLButtonElement>('[data-clear]')!.onclick=()=>{
    if(!window.confirm(t('只清空本题的填写和进度，确定重做吗？','Clear only this worksheet and its progress?')))return;
+   copied='';generation++;
    store.commit({v:fields.map(()=>''),steps:[]},true);
    form.querySelectorAll('details').forEach(h=>h.open=false);
    copyStatus.textContent='';
    fields[0].focus();
  };
- form.querySelector<HTMLButtonElement>('[data-copy-sheet]')!.onclick=async()=>{
+ function worksheetText(){
    const note=[page.querySelector('h2')!.innerText];
    for(const step of groups){
      note.push(step.querySelector('legend')!.innerText);
@@ -134,8 +146,31 @@ for(const page of sections){
        note.push(el.closest('label')!.querySelector('span')!.innerText+'  '+(value||'—'));
      }
    }
-   try{await navigator.clipboard.writeText(note.join('\n'));copyStatus.textContent=t('已复制本题底稿','Worksheet copied')}
-   catch{copyStatus.textContent=t('未能复制，请检查剪贴板权限。','Check clipboard access and try again.')}
+   return note.join('\n');
+ }
+ const backup=()=>({name:id+'-worksheet.txt',text:worksheetText(),label:page.querySelector('h2')!.textContent||id});
+ pending.push(()=>store.dirty()?backup():null);
+ form.querySelector<HTMLButtonElement>('[data-download-sheet]')!.onclick=()=>{
+   if(store.prepareExport()==='conflict')return;
+   const {name,text}=backup();
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+   a.download=name;a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ form.querySelector<HTMLButtonElement>('[data-copy-sheet]')!.onclick=async()=>{
+   const state=store.prepareExport();
+   if(state==='conflict')return;
+   const version=++generation;
+   copied=JSON.stringify(values());
+   try{
+     await navigator.clipboard.writeText(worksheetText());
+     if(version===generation)copyStatus.textContent=t('已复制本题底稿','Worksheet copied');
+   }catch{
+     if(version!==generation)return;
+     copied='';
+     copyStatus.textContent=t('未能复制，请下载底稿。','Copy failed. Download your worksheet.');
+   }
  };
  page.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(btn=>{
    btn.onclick=()=>{
@@ -146,4 +181,5 @@ for(const page of sections){
  });
  store.sync();
 }
+guardLinks(()=>pending.some(get=>get()!==null),()=>pending.flatMap(get=>get()??[]));
 showProgress();

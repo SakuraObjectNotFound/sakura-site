@@ -33,7 +33,8 @@ export function readSearch(): SearchState {
 }
 
 // Limit a handoff to the expected destination in this tab, including language changes.
-export function handOffSearch(selector:string, current:(link:HTMLAnchorElement)=>SearchState) {
+export function handOffSearch(selector:string, current:(link:HTMLAnchorElement)=>SearchState,
+  allowReset?:()=>boolean) {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(selector);
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
@@ -41,6 +42,8 @@ export function handOffSearch(selector:string, current:(link:HTMLAnchorElement)=
     const state = current(link);
     try {
       sessionStorage.setItem(transfer, JSON.stringify({state,path:link.pathname,time:Date.now()}));
-    } catch { /* Leave the address free of typed queries. */ }
+    } catch {
+      if(allowReset && !allowReset())event.preventDefault();
+    }
   });
 }

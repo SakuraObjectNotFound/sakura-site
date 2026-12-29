@@ -1,6 +1,6 @@
 import { practiceLanguage } from '../lab/practice-language';
 import { searchTerm, correction } from './search-terms';
-import { handOffSearch, readSearch, saveSearch } from './search-state';
+import { handOffSearch, readSearch, saveSearch, type SearchState } from './search-state';
 import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
 import { articleHref, loadLibrary, topicName, type ArticleRecord, type Chapter } from '../data/reader';
@@ -81,7 +81,19 @@ async function catalogue(scope:string) {
   ] as const);
 }
 let scope='all';
-const initial = home ? readSearch() : undefined;
+// Header search is independent of a directory's own filter and history.
+const headerKey='desk:open-article-search';
+const detail=!!document.querySelector('article.post,article.reading-article');
+function takeHeader():SearchState|undefined {
+  if(!detail) return;
+  try {
+    const pending=JSON.parse(sessionStorage.getItem(headerKey) || 'null');
+    sessionStorage.removeItem(headerKey);
+    if(pending?.path===location.pathname && Date.now()-pending.time<60000
+      && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type==='navigate') return pending.state;
+  } catch { /* Leave the search closed if temporary storage is unavailable. */ }
+}
+const initial = home ? readSearch() : takeHeader();
 function rememberResults(){
   return {query:search.value.trim(),scope,limit,top:results.scrollTop};
 }
@@ -91,6 +103,27 @@ if (home) {
     if(event.target instanceof HTMLAnchorElement){
       saveSearch({...rememberResults(),focus:[...list.querySelectorAll('a')].indexOf(event.target)});
     }
+  });
+} else if(detail) {
+  const language=document.querySelector<HTMLAnchorElement>('.lang-switch[data-language-switch]');
+  if(language) {
+    const switcher=document.createElement('button');
+    switcher.type='button';
+    switcher.dataset.switchSearchLanguage='';
+    switcher.textContent=zh?'English':'中文';
+    switcher.onclick=()=>language.click();
+    results.querySelector('.result-summary')?.append(switcher);
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-language-switch]');
+    if(!link || link.origin!==location.origin || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+       event.altKey || event.shiftKey || link.target==='_blank') return;
+    try {
+      sessionStorage.removeItem(headerKey);
+      if(!results.hidden && search.value.trim()) {
+        sessionStorage.setItem(headerKey,JSON.stringify({path:link.pathname,state:rememberResults(),time:Date.now()}));
+      }
+    } catch { /* A query never falls back to the destination URL. */ }
   });
 }
 const icons:Record<string,string>={tools:'blocks',games:'gamepad-2',problems:'code-xml',samples:'flask-conical'};
@@ -257,6 +290,7 @@ async function update() {
 
 for (const tab of results.querySelectorAll<HTMLButtonElement>('[data-scope]')){
   tab.onclick=()=>{
+    resetShare();
     scope=tab.dataset.scope!;
     results.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
     limit=batch;
@@ -281,6 +315,7 @@ function allScopes(){
   results.querySelectorAll<HTMLElement>('[data-scope]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.scope==='all')));
 }
 function clear() {
+  resetShare();
   forgetReturn();
   allScopes();
   search.value = '';
@@ -294,17 +329,29 @@ document.querySelector('[data-search-close]')?.addEventListener('click',()=>{
 });
 results.querySelector('[data-clear-query]')!.addEventListener('click', clear);
 const share = results.querySelector<HTMLButtonElement>('[data-share-query]');
+const shareLabel=share?.textContent??'';
+let shareVersion=0;
+let shareTimeout:number|undefined;
+function resetShare() {
+  shareVersion++;
+  window.clearTimeout(shareTimeout);
+  if(share) share.textContent=shareLabel;
+}
+window.addEventListener('pagehide',resetShare);
 share?.addEventListener('click', async () => {
   if (!search.value.trim()) return;
-  const label=zh?'复制含搜索词的链接':'Copy link with search term';
+  resetShare();
+  const version=shareVersion;
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('q', search.value.trim());
   if (scope !== 'all') url.searchParams.set('scope',scope);
   try {
     await navigator.clipboard.writeText(url.href);
+    if(version!==shareVersion) return;
     share.textContent = zh ? '已复制' : 'Copied';
-    setTimeout(() => { share.textContent = label; }, 1500);
+    shareTimeout=window.setTimeout(resetShare,1500);
   } catch {
+    if(version!==shareVersion) return;
     window.prompt(zh ? '复制含搜索词的链接' : 'Copy link with your search term', url.href);
   }
 });
@@ -315,6 +362,7 @@ more.addEventListener('click', async () => {
   list.querySelectorAll('a')[before]?.focus();
 });
 function schedule(){
+  resetShare();
   if(edit) edit.querySelector('bdi')!.textContent=search.value.trim();
   suggest.hidden=true;
   forgetReturn();
@@ -336,7 +384,7 @@ function schedule(){
 search.addEventListener('input', event => {
   if (!(event as InputEvent).isComposing) schedule();
 });
-search.addEventListener('compositionstart',()=>{cancelDelay();revision++});
+search.addEventListener('compositionstart',()=>{resetShare();cancelDelay();revision++});
 search.addEventListener('compositionend',schedule);
 search.addEventListener('keydown', event => {
   if (event.isComposing || event.keyCode===229) return;
@@ -370,7 +418,9 @@ results.addEventListener('keydown',event=>{
 });
 if (!home) {
   document.addEventListener('pointerdown',e=>{
-    if (!(e.target as Element).closest('.desk-search')) {cancelDelay();revision++;results.hidden=true;}
+    const target=e.target as Element;
+    if (detail && target.closest('a[data-language-switch]')) return;
+    if (!target.closest('.desk-search')) {cancelDelay();revision++;results.hidden=true;}
   });
   search.addEventListener('focus',()=>{if(search.value)void update()});
 }

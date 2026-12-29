@@ -1,4 +1,5 @@
 ---
+import ToolGuard from './ToolGuard.astro';
 import { getEntry } from 'astro:content';
 import type { Workbench } from '../data/tool-workbenches';
 import UtilityLayout from '../layouts/UtilityLayout.astro';
@@ -147,6 +148,7 @@ const labels = {
         <a href="../privacy/">{t('隐私说明','Privacy')}</a>
       </div>
     </aside>
+    {id==='pdf'&&<ToolGuard/>}
   </main>
 </UtilityLayout>
 <script>

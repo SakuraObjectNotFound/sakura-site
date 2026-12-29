@@ -1,6 +1,7 @@
 import type { sampleOf } from '../data/lab-samples.mjs';
 
 import { readSearch, saveSearch, handOffSearch, type SearchState } from './search-state';
+import { allowEstimateReset } from './study-switch';
 
 type Row = ReturnType<typeof sampleOf>['row'];
 type Detail = ReturnType<typeof sampleOf>['detail'];
@@ -117,7 +118,7 @@ handOffSearch('[data-language-switch], .comparison [data-picks] a, .comparison p
   const state=current();
   if(!link.hasAttribute('data-language-switch')) delete state.control;
   return state;
-});
+},()=>allowEstimateReset([...root.querySelectorAll<HTMLInputElement>('[data-cost] input')]));
 const targetControl=control && (controls.get(control) || [...list.querySelectorAll('a')].find(link=>link.search===control));
 if(targetControl && !targetControl.hidden){
   // A previous comparison may still have an #inspect fragment.
@@ -247,7 +248,7 @@ function calculator(samples:Detail[]) {
       const limits = s.tables[0].slice(3).map(row => Number(row.at(-1)?.replaceAll(',','')));
       return (limits[0]>0 && prompt+completion>limits[0]) || (limits[1]>0 && completion>limits[1]);
     });
-    output.value = (secondary ? calls+t(' 次请求 · ',' requests · ') : '')+'≈ '+costs.map((cost,i) => (secondary ? (i ? 'B ' : 'A ') : '')+money(cost)).join(' / ') +
+    output.value = (secondary ? calls+t(' 次请求 · ',calls===1?' request · ':' requests · ') : '')+'≈ '+costs.map((cost,i) => (secondary ? (i ? 'B ' : 'A ') : '')+money(cost)).join(' / ') +
       (costs.length>1 ? t(' · 相差 ',' · difference ')+money(Math.abs(costs[0]-costs[1])) : '') +
       (tooLarge ? t(' · 超出快照上限，请核对输入与输出',' · Check the snapshot limits before using this estimate') : '');
   }

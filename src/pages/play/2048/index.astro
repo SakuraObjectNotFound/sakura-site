@@ -17,5 +17,5 @@ const base = zh ? '/zh/play/' : '/play/';
     <section class="game-help"><h2>{zh ? "玩法" : "How to play"}</h2><p>{zh ? "每次移动后会出现一个 2 或 4。两个相同数字相撞时会合并，分数按合并后的数字增加。棋盘填满且无法移动时，对局结束。" : "Each move adds a 2 or 4. Matching tiles merge when they collide, adding the new tile’s value to your score. The game ends when the board is full and no moves remain."}</p></section>
   </main>
   <footer class="site-footer"><span>{zh ? "成绩保存在当前设备" : "Scores are saved on this device"}</span><span><a href={base + 'privacy/'}>{zh ? "隐私说明" : "Privacy"}</a> · <a href={base}>{zh ? "选择另一款游戏" : "Choose another game"}</a></span></footer>
-  <script is:inline type="module" src="/play/assets/games.js?v=2"></script>
+  <script is:inline type="module" src="/play/assets/games.js?v=3"></script>
 </UtilityLayout>

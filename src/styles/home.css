@@ -205,6 +205,16 @@ a.desk-primary:hover,.front .desk-primary:hover {background:#a53820;color:white}
 @media(max-width:950px){.start-routes a{gap:9px}.start-routes img{width:43px;height:43px}.start-routes span{font-size:15px}.start-routes svg{display:none}}
 @media(max-width:760px){.front .hero{grid-template-columns:1fr}.front .hero picture{grid-row:1;grid-column:1;height:clamp(132px,43vw,265px)}.front .feature-text{grid-column:1;grid-row:2;padding:16px 19px 19px}.front .hero h1,:lang(en) .front .hero h1{font-size:clamp(21px,5.8vw,30px);margin:9px 0 14px}.front .hero p{display:none}.front .hero-actions{margin:0}.start-routes{padding-block:13px}.start-routes a{flex-direction:column;gap:4px;padding:0!important}.start-routes a+a:before,.start-routes small{display:none}.start-routes span{font-size:14px}.start-routes img{width:39px;height:39px}.home-grid{margin-top:21px}}
 @media(max-width:365px){.front .feature-text{padding:13px}.front .hero-actions{gap:8px}.start-routes span{font-size:13px}.front .hero h1{font-size:20px}}
+@media (max-width:420px) and (max-height:700px) and (orientation:portrait) {
+ .front{padding-top:10px}
+ .front .hero picture{height:clamp(96px,100svh - 462px - env(safe-area-inset-bottom),43vw)}
+ .front .feature-text{padding:10px 13px 12px}
+ .front .hero h1,:lang(en) .front .hero h1{margin:5px 0 9px}
+ .start-routes{padding-block:10px}
+ .start-routes a{gap:3px}
+ .start-routes img{width:34px;height:34px}
+ .start-routes span{line-height:1.35}
+}
 
 .feed>.section-row{flex-wrap:wrap}
 .feed-tabs button{min-height:38px}

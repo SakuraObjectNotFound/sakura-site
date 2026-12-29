@@ -126,12 +126,19 @@ async function setup(library: HTMLElement) {
       if(place)requestAnimationFrame(()=>refocus(place));
     }
   });
-  search.addEventListener('input', () => void filter());
+  let composing=search.dataset.earlyEdit==='composing';
+  search.addEventListener('compositionstart',()=>{composing=true;revision++;});
+  search.addEventListener('compositionend',()=>{composing=false;void filter();});
+  search.addEventListener('input', event => {
+    if(!composing && !(event as InputEvent).isComposing) void filter();
+  });
   more.addEventListener('click', () => append(true));
   retry.addEventListener('click', () => void filter());
   clear.addEventListener('click', () => { search.value = ''; void filter(); search.focus(); });
-  search.value = initial.query;
-  await filter(initial.limit);
+  const edited=!!search.dataset.earlyEdit || !!search.value;
+  if (!edited) search.value=initial.query;
+  document.dispatchEvent(new Event('directory-ready'));
+  if (!composing) await filter(edited?pageSize:initial.limit);
 }
 
 const library = document.querySelector<HTMLElement>('[data-reading-library]');

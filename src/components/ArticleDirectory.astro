@@ -22,6 +22,10 @@ const articles = posts.filter(post => !isRecord(postSlug(post)));
 const other=await getCollection(zh?'blog':'blogZh',({data})=>!data.draft&&!data.ai);
 const entries=(list:typeof posts)=>list.map(post=>({slug:postSlug(post),tags:post.data.tags}));
 const index=topicIndex(entries(zh?posts:other),entries(zh?other:posts));
+const sizes=Object.fromEntries([...index[lang]].map(([tag,{slugs}])=>{
+  const samples=slugs.filter(isRecord).length;
+  return [tag,[slugs.length-samples,samples]];
+}));
 const fallback=Object.fromEntries([...index[zh?'en':'zh']].filter(([,item])=>item.id.includes(':')).map(([tag,item])=>[
   item.id, {tag,paths:item.slugs.map(id=>isRecord(id)?labHref(id,lang):prefix+'/blog/'+id+'/')},
 ]));
@@ -47,7 +51,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       <a href={prefix+'/energy/'}><Icon name="lightbulb" size={18}/>{zh?'储能与电力交易':'Storage and power markets'}</a>
     </nav>
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
-    <div class="article-topics" data-topic-list data-fallback={JSON.stringify(fallback)} aria-label={zh ? '文章主题' : 'Topics'}>
+    <div class="article-topics" data-topic-list data-sizes={JSON.stringify(sizes)} data-fallback={JSON.stringify(fallback)} aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
       {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} data-topic-id={index[lang].get(topic)?.id} aria-pressed="false" hidden={i >= priority.length}>{topic}</button>)}
       <span data-foreign-topic hidden></span>
@@ -70,7 +74,11 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       {articles.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
     </div>
     <button type="button" class="button" data-article-more hidden>{zh ? '显示更多文章' : 'Show more articles'}</button>
-    <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'} <button type="button" class="article-topic" data-article-reset>{zh ? '清除筛选' : 'Clear filters'}</button></p>
+    <p class="article-empty" data-article-empty hidden>
+      <span data-empty-description>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'}</span>
+      <button type="button" class="article-topic" data-other-kind hidden></button>
+      <button type="button" class="article-topic" data-article-reset>{zh ? '清除筛选' : 'Clear filters'}</button>
+    </p>
     <p><a href={prefix + '/forum/?board=technology'}>{zh ? '到技术板块讨论' : 'Discuss in the technology forum'} →</a></p>
     <LabLinks {lang} {posts} />
   </section>

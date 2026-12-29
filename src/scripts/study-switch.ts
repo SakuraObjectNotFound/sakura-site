@@ -25,11 +25,19 @@ export function takeStudyState<T>(slot:string):T|undefined {
   }catch{ /* Browser storage is optional. */ }
 }
 
+export function allowEstimateReset(fields:HTMLInputElement[]) {
+  if(fields.every(field=>field.value===field.defaultValue))return true;
+  return confirm(document.documentElement.lang.startsWith('zh')
+    ? '无法传递这次试算。确定使用默认样本继续？取消可留在本页。'
+    : 'Your estimate cannot be transferred. Continue with the sample defaults? Cancel to stay here.');
+}
+
 export function keepEstimate(sample:string,fields:HTMLInputElement[]) {
   const previous=takeStudyState<{sample:string;values:string[]}>('cost');
   if(previous?.sample===sample && Array.isArray(previous.values) && previous.values.length===fields.length)
     fields.forEach((field,i)=>field.value=previous.values[i]);
   document.addEventListener('click',event=>{
-    if(languageLink(event))passStudyState('cost',{sample,values:fields.map(field=>field.value)});
+    if(languageLink(event) && !passStudyState('cost',{sample,values:fields.map(field=>field.value)})
+      && !allowEstimateReset(fields))event.preventDefault();
   });
 }

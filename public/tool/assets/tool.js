@@ -8,11 +8,13 @@ function setStatus(element, message, state = '') {
   element.className = state ? 'field-help ' + state : 'field-help';
 }
 
-async function copyText(value, status) {
+async function copyText(value, status, current = () => true) {
   try {
     await navigator.clipboard.writeText(value);
+    if (!current()) return;
     setStatus(status, (zh ? '已复制到剪贴板。' : "Copied to clipboard."), 'success');
   } catch {
+    if (!current()) return;
     setStatus(status, (zh ? '浏览器未授予剪贴板权限，请手动选择并复制。' : "Clipboard access is unavailable. Select and copy the text manually."), 'error');
   }
 }
@@ -249,6 +251,10 @@ if (page === 'cron') {
     }
   }
 
+  document.querySelector('#cron-input').addEventListener('input', () => {
+    document.querySelector('#cron-error').hidden = true;
+    document.querySelector('#cron-result').textContent = zh ? '内容已改，请重新解析。' : 'Expression changed. Parse again.';
+  });
   document.querySelector('#parse-cron').addEventListener('click', renderCron);
   document.querySelector('#cron-input').addEventListener('keydown', (event) => {
     if (event.key === 'Enter') renderCron();
@@ -362,6 +368,16 @@ if (page === 'lab') {
   const encodingInput = document.querySelector('#encoding-input');
   const encodingOutput = document.querySelector('#encoding-output');
   const encodingStatus = document.querySelector('#encoding-status');
+  const changed = zh ? '输入已改，请重新运行。' : 'Input changed. Run again.';
+  const copyEncoding = document.querySelector('#copy-encoding');
+  let encodingVersion = 0;
+  copyEncoding.disabled = true;
+  document.querySelector('#panel-encoding').addEventListener('input', () => {
+    encodingVersion++;
+    copyEncoding.disabled = true;
+    encodingOutput.value = '';
+    setStatus(encodingStatus, changed);
+  });
   function bytesToBase64(bytes) {
     let binary = '';
     const step = 0x8000;
@@ -381,7 +397,8 @@ if (page === 'lab') {
   }
   document.querySelector('#run-encoding').addEventListener('click', async (event) => {
     const button = event.currentTarget;
-    button.disabled = true;
+    const version = ++encodingVersion;
+    button.disabled = copyEncoding.disabled = true;
     try {
       const value = encodingInput.value;
       const mode = document.querySelector('#encoding-mode').value;
@@ -394,10 +411,13 @@ if (page === 'lab') {
         if (bytes.length > 1024 * 1024) throw new Error((zh ? 'SHA-256 输入上限为 1 MB。' : "SHA-256 accepts up to 1 MB."));
         if (!crypto.subtle) throw new Error((zh ? '当前浏览器上下文未提供 Web Crypto。' : "Web Crypto is unavailable in this browser context."));
         const digest = await crypto.subtle.digest('SHA-256', bytes);
+        if (version !== encodingVersion) return;
         encodingOutput.value = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
       }
+      copyEncoding.disabled = !encodingOutput.value;
       setStatus(encodingStatus, (zh ? '转换完成。' : "Conversion complete."), 'success');
     } catch (error) {
+      if (version !== encodingVersion) return;
       encodingOutput.value = '';
       setStatus(encodingStatus, (zh ? '转换失败：' : "Conversion failed — ") + error.message, 'error');
     } finally {
@@ -405,16 +425,33 @@ if (page === 'lab') {
     }
   });
   document.querySelector('#clear-encoding').addEventListener('click', () => {
+    encodingVersion++;
+    copyEncoding.disabled = true;
     encodingInput.value = '';
     encodingOutput.value = '';
     setStatus(encodingStatus, (zh ? '输入和结果已清空。' : "Input and output cleared."));
     encodingInput.focus();
   });
-  document.querySelector('#copy-encoding').addEventListener('click', () => copyText(encodingOutput.value, encodingStatus));
+  copyEncoding.addEventListener('click', () => {
+    const version = encodingVersion;
+    copyText(encodingOutput.value, encodingStatus, () => version === encodingVersion);
+  });
 
   const timestampInput = document.querySelector('#timestamp-input');
   const timestampStatus = document.querySelector('#timestamp-status');
   const timestampResults = document.querySelector('#timestamp-results');
+  const copyTimestamp = document.querySelector('#copy-timestamp');
+  let timestampVersion = 0;
+  function invalidateTimestamp() {
+    timestampVersion++;
+    timestampResults.hidden = true;
+    copyTimestamp.disabled = true;
+    timestampResults.querySelectorAll('dd').forEach(el => el.textContent = '');
+    setStatus(timestampStatus, changed);
+  }
+  timestampInput.addEventListener('input', invalidateTimestamp);
+  document.querySelector('#timestamp-unit').addEventListener('input', invalidateTimestamp);
+  document.querySelector('#date-input').addEventListener('input', () => setStatus(document.querySelector('#date-status'), changed));
   function renderTimestamp(milliseconds, sourceUnit) {
     if (!Number.isFinite(milliseconds) || Math.abs(milliseconds) > 8.64e15) throw new Error((zh ? '时间戳超出可显示范围。' : "Timestamp outside the supported range."));
     const date = new Date(milliseconds);
@@ -423,10 +460,12 @@ if (page === 'lab') {
     document.querySelector('#timestamp-local').textContent = date.toLocaleString(document.documentElement.lang, { dateStyle: 'full', timeStyle: 'long' });
     document.querySelector('#timestamp-seconds').textContent = String(Math.floor(milliseconds / 1000));
     document.querySelector('#timestamp-milliseconds').textContent = String(Math.trunc(milliseconds));
+    copyTimestamp.disabled = false;
     timestampResults.hidden = false;
     setStatus(timestampStatus, (zh ? '按 ' : "Interpreted as ") + sourceUnit + (zh ? ' 解析。' : "."), 'success');
   }
   document.querySelector('#convert-timestamp').addEventListener('click', () => {
+    invalidateTimestamp();
     const raw = timestampInput.value.trim();
     const value = Number(raw);
     if (!raw || !Number.isSafeInteger(value)) {
@@ -441,7 +480,10 @@ if (page === 'lab') {
   });
   document.querySelector('#timestamp-input').value = String(Math.floor(Date.now() / 1000));
   document.querySelector('#convert-timestamp').click();
-  document.querySelector('#copy-timestamp').addEventListener('click', () => copyText(document.querySelector('#timestamp-iso').textContent, timestampStatus));
+  copyTimestamp.addEventListener('click', () => {
+    const version = timestampVersion;
+    copyText(document.querySelector('#timestamp-iso').textContent, timestampStatus, () => version === timestampVersion);
+  });
   document.querySelector('#date-to-timestamp').addEventListener('click', () => {
     const value = document.querySelector('#date-input').value;
     const status = document.querySelector('#date-status');
@@ -465,7 +507,12 @@ if (page === 'lab') {
     document.querySelector('#text-bytes').textContent = String(new TextEncoder().encode(value).length);
   }
   textInput.addEventListener('input', updateTextMetrics);
-  document.querySelector('#clear-text').addEventListener('click', () => { textInput.value = ''; updateTextMetrics(); textInput.focus(); });
+  document.querySelector('#clear-text').addEventListener('click', () => {
+    textInput.value = '';
+    updateTextMetrics();
+    setStatus(document.querySelector('#text-status'), zh ? '已清空。' : 'Cleared.');
+    textInput.focus();
+  });
   document.querySelectorAll('[data-text-action]').forEach((button) => button.addEventListener('click', () => {
     const lines = textInput.value.split(/\r\n|\n|\r/);
     const action = button.dataset.textAction;
@@ -475,7 +522,7 @@ if (page === 'lab') {
     if (action === 'upper') textInput.value = textInput.value.toLocaleUpperCase();
     if (action === 'lower') textInput.value = textInput.value.toLocaleLowerCase();
     updateTextMetrics();
-    setStatus(document.querySelector('#text-status'), (zh ? '处理完成；输入框已更新。' : "Done. The editor has been updated."), 'success');
+    setStatus(document.querySelector('#text-status'), (zh ? '输入框已更新。' : "The editor has been updated."), 'success');
     textInput.focus();
   }));
   updateTextMetrics();
@@ -537,6 +584,13 @@ if (page === 'lab') {
     regexWorker?.terminate();
     regexWorker = null;
   }
+  document.querySelector('#panel-regex').addEventListener('input', () => {
+    stopRegexWorker();
+    document.querySelector('#regex-result').hidden = true;
+    document.querySelector('#regex-summary').textContent = '';
+    document.querySelector('#regex-matches').replaceChildren();
+    setStatus(document.querySelector('#regex-status'), changed);
+  });
   document.querySelector('#run-regex').addEventListener('click', () => {
     stopRegexWorker();
     const pattern = document.querySelector('#regex-pattern').value;
@@ -557,6 +611,7 @@ if (page === 'lab') {
       setStatus(status, (zh ? '浏览器未能启动正则 Worker。' : "Your browser could not start the regex worker."), 'error'); return;
     }
     regexWorker.addEventListener('message', (event) => {
+      if (event.currentTarget !== regexWorker) return;
       const data = event.data;
       stopRegexWorker();
       if (!data.ok) { setStatus(status, data.error, 'error'); return; }
@@ -581,7 +636,8 @@ if (page === 'lab') {
       result.hidden = false;
       setStatus(status, (zh ? '正则计算在浏览器 Worker 中完成。' : "Test completed in a browser worker."), 'success');
     }, { once: true });
-    regexWorker.addEventListener('error', () => {
+    regexWorker.addEventListener('error', (event) => {
+      if (event.currentTarget !== regexWorker) return;
       stopRegexWorker();
       setStatus(status, (zh ? '正则 Worker 执行失败。' : "The regex worker failed."), 'error');
     }, { once: true });
@@ -606,34 +662,50 @@ if (page === 'lab') {
   const imageStatus = document.querySelector('#image-status');
   const imageFileInput = document.querySelector('#image-file');
   function revokeImageUrl(value) { if (value) URL.revokeObjectURL(value); }
+  let imageVersion = 0, fileVersion = 0;
+  function clearImageResult() {
+    imageVersion++;
+    revokeImageUrl(resultImageUrl);
+    resultImageUrl = null;
+    const preview = document.querySelector('#image-result-preview');
+    preview.hidden = true;
+    preview.removeAttribute('src');
+    document.querySelector('#image-placeholder').hidden = false;
+    const link = document.querySelector('#download-image');
+    link.hidden = true;
+    link.removeAttribute('href');
+    document.querySelector('#image-result-info').textContent = '';
+  }
+  document.querySelector('#image-controls').addEventListener('input', () => {
+    clearImageResult();
+    setStatus(imageStatus, zh ? '设置已改，请重新生成图片。' : 'Settings changed. Generate the image again.');
+  });
   imageFileInput.addEventListener('change', async () => {
     const file = imageFileInput.files?.[0];
     imageFileInput.value = '';
     if (!file) return;
+    const request = ++fileVersion;
     if (file.size > 20 * 1024 * 1024) { setStatus(imageStatus, (zh ? '图片文件需要小于 20 MB。' : "Choose a file smaller than 20 MB."), 'error'); return; }
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { setStatus(imageStatus, (zh ? '请选择 PNG、JPEG 或 WebP 文件。' : "Select a PNG, JPEG or WebP file."), 'error'); return; }
     try {
       const bitmap = await createImageBitmap(file);
+      if (request !== fileVersion) { bitmap.close(); return; }
       if (bitmap.width * bitmap.height > 24000000) { bitmap.close(); setStatus(imageStatus, (zh ? '原图像素总数需要少于 24,000,000。' : "The source must be under 24 megapixels."), 'error'); return; }
       imageBitmap?.close();
       imageBitmap = bitmap;
       imageFile = file;
       revokeImageUrl(originalImageUrl);
-      revokeImageUrl(resultImageUrl);
+      clearImageResult();
       originalImageUrl = URL.createObjectURL(file);
-      resultImageUrl = null;
       const original = document.querySelector('#image-original');
       original.src = originalImageUrl;
       document.querySelector('#image-original-info').textContent = bitmap.width + ' × ' + bitmap.height + ' · ' + formatBytes(file.size);
       document.querySelector('#image-width').value = bitmap.width;
       document.querySelector('#image-height').value = bitmap.height;
-      document.querySelector('#image-result-preview').hidden = true;
-      document.querySelector('#image-placeholder').hidden = false;
-      document.querySelector('#download-image').hidden = true;
-      document.querySelector('#image-result-info').textContent = '';
       document.querySelector('#image-controls').hidden = false;
       setStatus(imageStatus, (zh ? '图片已读取到当前浏览器。' : "Image loaded locally."), 'success');
     } catch {
+      if (request !== fileVersion) return;
       setStatus(imageStatus, (zh ? '浏览器无法读取这张图片。' : "Your browser could not read this image."), 'error');
     }
   });
@@ -669,7 +741,9 @@ if (page === 'lab') {
     }
     context.drawImage(imageBitmap, 0, 0, width, height);
     const type = document.querySelector('#image-format').value;
+    const version = ++imageVersion;
     canvas.toBlob((blob) => {
+      if (version !== imageVersion) return;
       if (!blob) { setStatus(imageStatus, (zh ? '浏览器无法生成结果文件。' : "Your browser could not create the file."), 'error'); return; }
       revokeImageUrl(resultImageUrl);
       resultImageUrl = URL.createObjectURL(blob);

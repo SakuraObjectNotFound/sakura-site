@@ -27,20 +27,27 @@ const t=(cn:string,en:string)=>zh?cn:en;
  const link=document.querySelector<HTMLAnchorElement>('[data-site-launch]')!;
  const label=link.querySelector('strong')!,hint=link.querySelector('small')!;
  const original=[label.textContent,hint.textContent];
+ const base=link.href;
  const lang=document.documentElement.lang.startsWith('zh')?0:1;
  function refresh(){
   try{
    const last=localStorage.getItem('station:last');
-   const site=sites.find(s=>s.id===last);
-   const draft=site&&JSON.parse(localStorage.getItem('station:1:'+last)||'null');
-   if(draft)draft.page=Number(localStorage.getItem('station:step:'+last)??draft.page);
-   if(!draft||!steps[draft.page]||!Object.keys(draft.entries).length){
-    label.textContent=original[0];hint.textContent=original[1];link.hash='';return;
+   const rows=sites.map(site=>({site,draft:JSON.parse(localStorage.getItem('station:1:'+site.id)||'null')}))
+    .filter(row=>Object.keys(row.draft?.entries??{}).length);
+   const active=rows.find(row=>row.site.id===last)??rows[0];
+   if(!active){
+    label.textContent=original[0];hint.textContent=original[1];link.href=base;return;
    }
+   const {site,draft}=active;
+   draft.page=Number(localStorage.getItem('station:step:'+site.id)??draft.page);
+   if(!steps[draft.page])draft.page=0;
    const done=draft.checked.length===6;
    label.textContent=(done?['回顾','Review ']:['继续','Resume '])[lang]+site.name[lang];
    hint.textContent=steps[draft.page][lang]+' · '+draft.checked.length+' / 6';
-   link.hash='step-'+(draft.page+1);
+   const url=new URL(base);
+   url.searchParams.set('site',site.id);
+   url.hash='step-'+(draft.page+1);
+   link.href=url.href;
   }catch{}
  }
  window.addEventListener('pageshow',refresh);

@@ -50,7 +50,27 @@ if (page === 'directory') {
     }catch{}
     return [];
   };
-  clear.onclick=()=>{try{localStorage.removeItem(recentKey);localStorage.removeItem(recentKey+':last')}catch{}renderDirectory()};
+  const matched=document.getElementById('clear-matched');
+  const recentError=document.getElementById('recent-error');
+  function clearHistory(all) {
+    const list=readRecent();
+    const visible=new Set(cards.filter(c=>!c.hidden).map(c=>c.dataset.id));
+    const keep=all?[]:list.filter(id=>!visible.has(id));
+    if(!keep.length&&!confirm(zh?'清空全部 '+list.length+' 项最近使用记录？':'Clear all '+list.length+' recent tools?'))return;
+    recentError.hidden=true;
+    try{
+      if(keep.length)localStorage.setItem(recentKey,JSON.stringify(keep));
+      else localStorage.removeItem(recentKey);
+      if(!keep.length||keep[0]!==list[0])localStorage.removeItem(recentKey+':last');
+    }catch{
+      recentError.hidden=false;
+      recentError.textContent=zh?'未能清除，请检查浏览器存储权限。':'Could not clear history. Check browser storage permissions.';
+    }
+    renderDirectory();
+    search.focus({preventScroll:true});
+  }
+  clear.onclick=()=>clearHistory(true);
+  matched.onclick=()=>clearHistory(false);
 
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();
@@ -102,6 +122,9 @@ if (page === 'directory') {
         button.setAttribute('aria-label', (selected ? (zh ? '取消收藏 ' : "Remove from favorites · ") : (zh ? '收藏 ' : "Add to favorites · ")) + title);
       }
     }
+    clear.textContent=zh?'清空全部 '+recent.length+' 项':'Clear all ('+recent.length+')';
+    matched.hidden=clear.hidden||!query||!visible||visible===recent.length;
+    matched.textContent=zh?'清除匹配的 '+visible+' 项':'Clear matches ('+visible+')';
     count.textContent = visible + (zh ? ' 项工具' : visible === 1 ? ' tool' : ' tools');
     empty.hidden = visible > 0;
     const scoped=activeFilter!=='all'&&query;

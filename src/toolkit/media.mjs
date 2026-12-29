@@ -135,6 +135,16 @@ async function edit(files,t,fn) {
   const input=await photo(oneFile(files,IMAGE_BYTES,t),t);
   return decoded(input,t,fn);
 }
+export async function validateImages(files,zh) {
+  const t=lang(zh);
+  check(files.length>=1&&files.length<=8&&files.reduce((sum,f)=>sum+f.size,0)<=30_000_000,t,
+    '请选择 1–8 张图片，合计不超过 30 MB。','Choose 1–8 images up to 30 MB total.');
+  let pixels=0;
+  for(const file of files) {
+    await edit([file],t,bitmap=>{pixels+=bitmap.width*bitmap.height;});
+    check(pixels<=32_000_000,t,'总像素超出 3200 万。','Use up to 32 MP in total.');
+  }
+}
 export async function previewImage(files,zh) {
   const t=lang(zh);
   return edit(files,t,async image=>{
