@@ -9,6 +9,46 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: 'ONF Energy · Deploy',
+    description: 'Start here to run a sample storage station locally. Launch the server, console and mobile view together.',
+    descriptionZh: '想先试用 ONF 储能，从这里开始。在本机一起启动示例电站、值班控制台和手机巡站。',
+    status: 'Released',
+    tags: ['Python', 'Demo', 'Deployment'],
+    href: 'https://github.com/SakuraObjectNotFound/onf-energy-deploy',
+  },
+  {
+    name: 'ONF Energy · Console',
+    description: 'Check station readings, trace alarms to individual samples and review a simulated settlement across 96 intervals.',
+    descriptionZh: '值班控制台可以查电站读数、追溯告警，再按一天 96 个时段核对模拟结算。',
+    status: 'Released',
+    tags: ['Vue', 'TypeScript', 'ECharts'],
+    href: 'https://github.com/SakuraObjectNotFound/onf-energy-console',
+  },
+  {
+    name: 'ONF Energy · App',
+    description: 'Inspect devices on a phone, record how an alarm was handled and open the settlement breakdown in read-only mode.',
+    descriptionZh: '在手机上巡站，查看设备快照、记录告警处置情况，也能只读查看结算明细。',
+    status: 'Released',
+    tags: ['Vue', 'TypeScript', 'Mobile'],
+    href: 'https://github.com/SakuraObjectNotFound/onf-energy-app',
+  },
+  {
+    name: 'ONF Energy · Server',
+    description: 'Follow a measurement through the station API, from device registration to alarm history and simulated trading.',
+    descriptionZh: '储能服务端提供电站和设备接口，可以追踪一条采样如何进入告警记录与模拟交易。',
+    status: 'Released',
+    tags: ['Java', 'Spring Boot', 'TDengine'],
+    href: 'https://github.com/SakuraObjectNotFound/onf-energy-server',
+  },
+  {
+    name: 'ONF Energy · Edge',
+    description: 'Collect measurements at the station, keep a local queue during outages and resume uploads when the connection returns.',
+    descriptionZh: '边缘网关采集站内数据，断网时先存到本地，恢复连接后继续上传。',
+    status: 'Released',
+    tags: ['Edge', 'SQLite', 'Telemetry'],
+    href: 'https://github.com/SakuraObjectNotFound/onf-energy-edge',
+  },
+  {
     name: 'spring-boot-rag-pgvector',
     description:
       'Give the model an open-book exam. Spring Boot and Spring AI ask pgvector for the right tenant’s notes before it answers.',
