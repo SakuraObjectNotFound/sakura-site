@@ -143,7 +143,8 @@ def initialize():
                 "email": "TEXT", "email_verified": "INTEGER NOT NULL DEFAULT 0",
             }),
             ("registration_invites", {"reference": "TEXT", "issuer": "INTEGER REFERENCES users(id)"}),
-            ("posts", {"revision": "INTEGER NOT NULL DEFAULT 0"}),
+            ("posts", {"revision": "INTEGER NOT NULL DEFAULT 0", "edited": "INTEGER",
+                       "parent_revision": "INTEGER"}),
             ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
             ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
         ):
@@ -370,11 +371,14 @@ def change_entry(db, user, action, data):
     if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int:
         raise ApiError(400, "invalid")
     row = db.execute(
-        "SELECT author,revision,topics.root FROM posts LEFT JOIN topics ON topics.root=posts.id "
-        "WHERE posts.id=? AND approved=1", (post_id,)
+        "SELECT posts.author,posts.revision,topics.root,root.approved AS topic_status FROM posts "
+        "LEFT JOIN topics ON topics.key=posts.thread LEFT JOIN posts root ON root.id=topics.root "
+        "WHERE posts.id=? AND posts.approved=1", (post_id,)
     ).fetchone()
     if row is None:
         raise ApiError(404, "missing")
+    if action != "delete" and row["topic_status"] is not None and row["topic_status"] != 1:
+        raise ApiError(409, "closed")
     if row["author"] != user["id"]:
         if user["moderator"] != 2:
             if not manager(user) or action != "delete" or db.execute(
@@ -390,18 +394,32 @@ def change_entry(db, user, action, data):
         db.execute("DELETE FROM reports WHERE post=?", (post_id,))
     else:
         body = clean(data, "body", 1, 3000)
-        title = clean(data, "title", 2, 100) if row["root"] else ""
+        title = clean(data, "title", 2, 100) if row["root"] == post_id else ""
         check_content(title, body)
         status = 1
-    db.execute("UPDATE posts SET body=?,approved=?,revision=revision+1 WHERE id=?", (body, status, post_id))
+    edited = int(time.time())
+    db.execute("UPDATE posts SET body=?,approved=?,edited=?,revision=revision+1 WHERE id=?",
+               (body, status, edited, post_id))
     db.execute("DELETE FROM topic_answers WHERE post=? OR (root=? AND ?=-2)", (post_id, post_id, status))
-    if row["root"]:
+    if row["root"] == post_id:
         db.execute("UPDATE topics SET title=? WHERE root=?", (title, post_id))
+    return edited
 
 
 # A removed topic stays reachable while it has published replies.
 VISIBLE_TOPIC = ("(posts.approved=1 OR (posts.approved=-2 AND EXISTS "
                  "(SELECT 1 FROM posts AS replies WHERE replies.thread=topics.key AND replies.approved=1)))")
+
+
+def matching_reply(db, thread, query):
+    row = db.execute(
+        "SELECT p.id, p.body FROM posts p LEFT JOIN topics t ON t.key=p.thread "
+        "WHERE p.thread=? AND p.approved=1 AND (t.root IS NULL OR p.id!=t.root) "
+        "AND instr(lower(p.body),?) ORDER BY p.id DESC LIMIT 1", (thread, query)
+    ).fetchone()
+    if row:
+        start = max(0, row["body"].lower().find(query) - 32)
+        return {"id": row["id"], "excerpt": ("…" if start else "") + row["body"][start:start+168]}
 
 
 def browse_topics(db, params, before):
@@ -410,22 +428,43 @@ def browse_topics(db, params, before):
     order = params.get("view", ["new"])[0]
     if (board and board not in BOARDS) or len(query) > 100 or order not in ("new", "active", "waiting", "solved"):
         raise ApiError(400, "invalid")
+    include = bool(query) and params.get("scope", ["all"])[0] == "all"
     if "threads" in params:
         keys = params["threads"][0].split(",")
         if len(keys) > 60 or any(not re.fullmatch(r"(blog|reading):[a-z0-9-]{1,100}", k) for k in keys):
             raise ApiError(400, "invalid")
         marks = ",".join("?" for _ in keys)
-        rows = db.execute(f"SELECT thread,count(*) AS replies,max(created) AS last_at FROM posts "
-                          f"WHERE approved=1 AND thread IN ({marks}) GROUP BY thread", keys)
-        return {"counts": {r["thread"]: dict(r) for r in rows}}
+        rows = db.execute(
+            f"WITH messages AS (SELECT thread,author,created,moderator FROM posts JOIN users ON users.id=posts.author "
+            f"WHERE approved=1 AND thread IN ({marks})), "
+            "writers AS (SELECT thread,author,moderator,count(*) AS n,min(created) AS first,max(created) AS last "
+            "FROM messages GROUP BY thread,author) SELECT thread,sum(n) AS replies,max(last) AS last_at,"
+            "count(CASE WHEN moderator!=2 THEN 1 END) AS readers,"
+            "min(CASE WHEN moderator!=2 THEN first END) AS first_reply,"
+            "count(CASE WHEN moderator!=2 AND n>1 THEN 1 END) AS repeat_writers,"
+            "count(CASE WHEN moderator!=2 AND first/86400!=last/86400 THEN 1 END) AS returning_readers "
+            "FROM writers GROUP BY thread", keys)
+        counts = {r["thread"]: dict(r) for r in rows}
+        matches = {}
+        if include:
+            for thread in counts:
+                match = matching_reply(db, thread, query)
+                if match:
+                    matches[thread] = match
+        return {"counts": counts, "matches": matches}
     conditions = [VISIBLE_TOPIC]
     values = []
     if board:
         conditions.append("topics.board=?")
         values.append(board)
     if query:
-        conditions.append("posts.approved=1 AND (instr(lower(topics.title),?) OR instr(lower(posts.body),?))")
+        search = "instr(lower(topics.title),?) OR instr(lower(posts.body),?)"
         values.extend((query, query))
+        if include:
+            search += (" OR EXISTS(SELECT 1 FROM posts p WHERE p.thread=topics.key AND p.approved=1 "
+                       "AND p.id!=topics.root AND instr(lower(p.body),?))")
+            values.append(query)
+        conditions.append("posts.approved=1 AND (" + search + ")")
     if order == "waiting":
         conditions.append("posts.approved=1 AND replies.total IS NULL")
     if order == "solved":
@@ -435,7 +474,7 @@ def browse_topics(db, params, before):
     result = page(db.execute(
         "WITH replies AS (SELECT p.thread,count(*) AS total,max(p.id) AS latest,max(p.created) AS last_at "
         "FROM posts p JOIN topics t ON p.thread=t.key WHERE p.approved=1 AND p.id!=t.root GROUP BY p.thread) "
-        f"SELECT topics.key,topics.title,topics.board,posts.id,posts.approved=-2 AS deleted,posts.created,{PUBLIC_AUTHOR},"
+        f"SELECT topics.key,topics.title,topics.board,posts.id,posts.approved=-2 AS deleted,posts.created,posts.edited,posts.revision,{PUBLIC_AUTHOR},"
         "coalesce(replies.total,0) AS replies,coalesce(replies.last_at,posts.created) AS last_at,"
         "coalesce(replies.latest,topics.root) AS last_id,"
         "answer.id AS answer FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
@@ -443,6 +482,11 @@ def browse_topics(db, params, before):
         "LEFT JOIN posts answer ON answer.id=a.post AND answer.approved=1 "
         f"WHERE {' AND '.join(conditions)} ORDER BY {cursor} DESC LIMIT ?", (*values, before, LIMIT + 1)
     ).fetchall())
+    if include:
+        for item in result["items"]:
+            match = matching_reply(db, item["key"], query)
+            if match:
+                item["match"] = match
     if result["before"] and order == "active":
         result["before"] = result["items"][-1]["last_id"]
     return result
@@ -461,6 +505,10 @@ def mark_answer(db, user, data):
         raise ApiError(403, "forbidden")
     if row["revision"] != data.get("revision"):
         raise ApiError(409, "stale")
+    current = db.execute("SELECT post FROM topic_answers WHERE root=?", (row["root"],)).fetchone()
+    expected = data.get("expected", None if data["selected"] else post)
+    if (expected is not None and type(expected) is not int) or expected != (current["post"] if current else None):
+        raise ApiError(409, "answer_changed")
     limit(db, f"user:{user['id']}", "answer", 60, 600)
     if data["selected"]:
         db.execute("INSERT OR REPLACE INTO topic_answers(root,post) VALUES (?,?)", (row["root"], post))
@@ -481,29 +529,40 @@ def read_thread(db, key, params, before, user):
     viewer = user["id"] if user else None
     reported = ("EXISTS(SELECT 1 FROM reports r WHERE r.post=posts.id AND r.revision=posts.revision "
                 "AND r.reporter=?) AS reported")
-    if since or "after" in params:
+    others = viewer if params.get("others") == ["1"] else None
+    if "after" in params and params.get("batch") != ["1"]:
         hits = db.execute("SELECT count(*) AS total,min(id) AS first FROM posts WHERE thread=? AND approved=1 "
-                          "AND id>? AND id!=?", (key, since, root_id)).fetchone()
+                          "AND id>? AND id!=? AND author IS NOT ?", (key, since, root_id, others)).fetchone()
         return {"new": hits["total"], "first": hits["first"], "closed": bool(topic and topic["deleted"])}
     base = (
-        f"SELECT posts.id,posts.revision,posts.body,posts.created,{PUBLIC_AUTHOR},{reported},"
+        f"SELECT posts.id,posts.revision,posts.edited,posts.body,posts.created,{PUBLIC_AUTHOR},{reported},"
         "reply_user.name AS reply_to,parent.id AS parent,substr(parent.body,1,88) AS excerpt,"
+        "(parent.revision > posts.parent_revision) AS parent_changed,"
         "(posts.parent IS NOT NULL AND parent.id IS NULL) AS parent_removed FROM posts "
         "JOIN users ON users.id=posts.author "
         "LEFT JOIN posts AS parent ON parent.id=posts.parent AND parent.approved=1 AND parent.thread=posts.thread "
         "LEFT JOIN users AS reply_user ON reply_user.id=parent.author "
         "WHERE posts.thread=? AND posts.approved=1 AND posts.id!=? "
     )
-    result = {}
+    if "after" in params:
+        rows = db.execute(base + " AND posts.id>? AND posts.author IS NOT ? ORDER BY posts.id LIMIT ?",
+                          (viewer, key, root_id, since, others, LIMIT + 1)).fetchall()
+        return {"items": [public_entry(r) for r in rows[:LIMIT]], "more": len(rows) > LIMIT,
+                "closed": bool(topic and topic["deleted"])}
+    latest = db.execute("SELECT max(id) FROM posts WHERE thread=? AND approved=1", (key,)).fetchone()[0]
+    result = {"latest": latest or 0}
     if topic:
         item = public_entry(topic)
         if not item["deleted"]:
             item["reported"] = bool(db.execute(
                 "SELECT 1 FROM reports WHERE post=? AND reporter=? AND revision=?",
                 (root_id, viewer, topic["revision"])).fetchone())
-            row = db.execute("SELECT post FROM topic_answers a JOIN posts p ON p.id=a.post "
+            row = db.execute("SELECT post,users.name,substr(p.body,1,70) AS excerpt FROM topic_answers a "
+                             "JOIN posts p ON p.id=a.post JOIN users ON users.id=p.author "
                              "WHERE root=? AND p.approved=1", (root_id,)).fetchone()
             item["answer"] = row["post"] if row else None
+            if row:
+                item["answer_preview"] = dict(row)
         result["topic"] = item
     if target:
         focused = db.execute(base + " AND posts.id=?", (viewer, key, root_id, target)).fetchone()
@@ -531,14 +590,17 @@ def receipt(db, member, token):
     return {"published": True, **(dict(row) if row else {})}
 
 
-def insert_post(db, key, user, body, parent=None):
-    if parent is not None and not db.execute(
-        "SELECT 1 FROM posts WHERE id=? AND thread=? AND approved=1", (parent, key)
-    ).fetchone():
-        raise ApiError(404, "missing")
+def insert_post(db, key, user, body, parent=None, parent_revision=0):
+    if parent is not None:
+        original = db.execute("SELECT revision FROM posts WHERE id=? AND thread=? AND approved=1",
+                              (parent, key)).fetchone()
+        if not original:
+            raise ApiError(404, "missing")
+        if type(parent_revision) is not int or original["revision"] != parent_revision:
+            raise ApiError(409, "parent_changed")
     return db.execute(
-        "INSERT INTO posts(thread,author,parent,body,created,approved) VALUES (?,?,?,?,?,1)",
-        (key, user, parent, body, int(time.time())),
+        "INSERT INTO posts(thread,author,parent,parent_revision,body,created,approved) VALUES (?,?,?,?,?,?,1)",
+        (key, user, parent, parent_revision if parent else None, body, int(time.time())),
     ).lastrowid
 
 
@@ -947,8 +1009,10 @@ class Service(BaseHTTPRequestHandler):
                     f"{reported} ORDER BY id DESC LIMIT ?) "
                     f"SELECT posts.id,posts.revision,posts.thread,posts.body,posts.created,{PUBLIC_AUTHOR},"
                     "flags.reasons,flags.through,flags.first_revision,"
-                    "topics.title,topics.board,(topics.root=posts.id) AS is_topic FROM selected AS posts "
+                    "posts.edited,topics.title,topics.board,(topics.root=posts.id) AS is_topic,"
+                    "(root.approved!=1) AS thread_closed FROM selected AS posts "
                     "JOIN users ON users.id=posts.author LEFT JOIN topics ON topics.key=posts.thread "
+                    "LEFT JOIN posts root ON root.id=topics.root "
                     "LEFT JOIN (SELECT post,group_concat(DISTINCT reason) AS reasons,max(id) AS through,"
                     "min(revision) AS first_revision FROM reports WHERE post IN (SELECT id FROM selected) "
                     "GROUP BY post) flags ON flags.post=posts.id ORDER BY posts.id DESC", (before, LIMIT+1)
@@ -1005,8 +1069,8 @@ class Service(BaseHTTPRequestHandler):
                 handle_report(db, user, data, resolve=path == "/entry/resolve")
                 return 200, {"ok": True}, None
             if path in ("/entry/edit", "/entry/delete"):
-                change_entry(db, user, path.rsplit("/", 1)[1], data)
-                return 200, {"ok": True}, None
+                edited = change_entry(db, user, path.rsplit("/", 1)[1], data)
+                return 200, {"ok": True, "edited": edited}, None
             if path == "/moderation":
                 raise ApiError(405, "method")
             if path.startswith("/reader/"):
@@ -1041,7 +1105,7 @@ class Service(BaseHTTPRequestHandler):
                 parent = data.get("parent")
                 if parent is not None and (type(parent) is not int or not 0 < parent < 2**63):
                     raise ApiError(400, "invalid")
-                root = insert_post(db, key, user["id"], body, parent)
+                root = insert_post(db, key, user["id"], body, parent, data.get("parent_revision", 0))
             db.execute("INSERT INTO forum_receipts(author,token,post) VALUES (?,?,?)", (user["id"], submission, root))
             return 201, receipt(db, user["id"], submission), None
 
@@ -1382,7 +1446,7 @@ def find_topic(db, key):
     if not key.startswith("forum:"):
         return None
     topic = db.execute(
-        f"SELECT topics.title,topics.root,topics.board,1 AS is_topic,posts.approved=-2 AS deleted,posts.id,posts.revision,posts.body,posts.created,{PUBLIC_AUTHOR} "
+        f"SELECT topics.title,topics.root,topics.board,1 AS is_topic,posts.approved=-2 AS deleted,posts.id,posts.revision,posts.edited,posts.body,posts.created,{PUBLIC_AUTHOR} "
         "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
         f"WHERE topics.key=? AND {VISIBLE_TOPIC}",
         (key,),

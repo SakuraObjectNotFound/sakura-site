@@ -73,6 +73,67 @@ class DiscussionTest(unittest.TestCase):
         self.assertFalse(self.read("/topics", "q=etag")["items"])
         self.assertTrue(self.read(route, "after=0")["closed"])
 
+    def test_parent_change_requires_a_new_confirmation_and_preserves_retry(self):
+        route = "/posts/blog:discussion"
+        parent = self.post(route, body="Yes")[1]["id"]
+        self.post("/entry/edit", id=parent, revision=0, body="No")
+        attempt = dict(parent=parent, body="I agree", submission=str(uuid4()), parent_revision=0)
+        self.refused("parent_changed", self.post, route, **attempt)
+        self.assertEqual(len(self.read(route)["items"]), 1)
+        attempt["parent_revision"] = 1
+        reply = self.post(route, **attempt)[1]
+        self.assertFalse(self.read(route)["items"][0]["parent_changed"])
+        self.post("/entry/edit", id=parent, revision=1, body="Changed again")
+        self.assertTrue(self.read(route)["items"][0]["parent_changed"])
+        self.assertTrue(self.read(route)["items"][1]["edited"])
+        self.assertEqual(self.post(route, **attempt)[1]["id"], reply["id"])
+        self.post("/entry/delete", id=parent, revision=2)
+        self.assertFalse(self.read(route)["items"][0].get("excerpt"))
+
+    def test_reply_search_and_author_activity_are_public_only(self):
+        root = self.post("/topics", title="Question", body="Need help")[1]
+        route = "/posts/" + root["key"]
+        answer = self.post(route, body="Try the Zebra indicator")[1]["id"]
+        self.assertFalse(self.read("/topics", "q=zebra&scope=topics")["items"])
+        hit = self.read("/topics", "q=zebra")["items"][0]["match"]
+        self.assertEqual(answer, hit["id"])
+        self.assertIn("Zebra", hit["excerpt"])
+        self.post("/entry/delete", id=answer, revision=0)
+        self.assertFalse(self.read("/topics", "q=zebra")["items"])
+        self.member = 4
+        self.post("/posts/blog:demo", body="First by owner")
+        self.member = 1
+        note = self.post("/posts/blog:demo", body="My Zebra")[1]["id"]
+        self.post("/posts/blog:demo", body="Follow up")
+        stats = self.read("/topics", "threads=blog:demo&q=zebra")
+        self.assertEqual(stats["matches"]["blog:demo"]["id"], note)
+        counts = stats["counts"]["blog:demo"]
+        self.assertEqual((counts["replies"], counts["readers"], counts["repeat_writers"]), (3, 1, 1))
+        with server.database(write=True) as db:
+            db.execute("UPDATE posts SET created=created-86400 WHERE id=?", (note,))
+        self.assertEqual(self.read("/topics", "threads=blog:demo")["counts"]["blog:demo"]["returning_readers"], 1)
+        self.post("/entry/delete", id=note, revision=0)
+        self.assertFalse(self.read("/topics", "threads=blog:demo&q=zebra")["matches"])
+
+    def test_closed_topic_and_conflicting_answer(self):
+        root = self.post("/topics", title="Question", board="technology", body="Need help")[1]
+        route = "/posts/" + root["key"]
+        self.member = 2
+        a = self.post(route, body="A")[1]["id"]
+        b = self.post(route, body="B")[1]["id"]
+        self.member = 1
+        select = dict(selected=True, expected=None, revision=0)
+        self.post("/entry/answer", id=a, **select)
+        self.refused("answer_changed", self.post, "/entry/answer", id=b, **select)
+        self.assertEqual(self.read(route)["topic"]["answer_preview"]["post"], a)
+        self.post("/entry/answer", id=b, **dict(select, expected=a))
+        self.refused("answer_changed", self.post, "/entry/answer", id=a, **dict(select, selected=False, expected=a))
+        self.post("/entry/delete", id=root["id"], revision=0)
+        self.member = 2
+        self.refused("closed", self.post, "/entry/edit", id=a, revision=0, body="Altered")
+        self.post("/entry/delete", id=a, revision=0)
+        self.assertEqual(self.read(route)["items"][0]["body"], "B")
+
     def test_old_reply_focus_privacy_and_updates(self):
         route = "/posts/blog:week"
         parent = self.post(route, body="仅为本次测试的引文")[1]["id"]
@@ -85,6 +146,13 @@ class DiscussionTest(unittest.TestCase):
             for i in range(26):
                 server.insert_post(db, "blog:week", 1, str(i))
         self.assertEqual(self.read(route, f"after={parent}")["new"], 27)
+        batch = self.read(route, f"after={parent}&batch=1")
+        self.assertTrue(batch["more"])
+        tail = self.read(route, 'after=' + str(batch["items"][-1]["id"]) + '&batch=1')
+        self.assertFalse(tail["more"])
+        ids = [i["id"] for i in batch["items"] + tail["items"]]
+        self.assertEqual(ids, list(range(parent+1, parent+28)))
+        self.assertEqual(self.read(route, f"focus={parent}")["latest"], ids[-1])
         self.assertEqual(self.read("/topics", "threads=blog:week")["counts"]["blog:week"]["replies"], 28)
         older = self.read(route, f"focus={parent+1}")
         self.assertEqual(older["focus"]["parent"], parent)

@@ -1,4 +1,5 @@
-import { api, element, errorText, RequestError, type Copy, type Member } from './account';
+import { api, element, errorText, RequestError, updateAccount, type Copy, type Member } from './account';
+import { editBuffer } from './edit-buffer';
 import { updateWarning } from './leave-guard';
 
 export type Entry = Member & {
@@ -7,7 +8,9 @@ export type Entry = Member & {
   name: string; body?: string; created: number; reply_to?: string;
   board?: string; thread?: string; deleted?: number; is_topic?: number;
   parent?: number; parent_removed?: number; excerpt?: string; replies?: number; last_at?: number;
-  reported?: boolean; answer?: number; last_id?: number;
+  reported?: boolean; answer?: number | null; last_id?: number;
+  thread_closed?: number; parent_changed?: number; edited?: number; match?: {id:number; excerpt:string};
+  answer_preview?: {post:number; name:string; excerpt:string};
 };
 
 export function validatePost(title: HTMLInputElement | undefined, body: HTMLTextAreaElement, zh: boolean, feedback: HTMLElement) {
@@ -41,12 +44,16 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
   if (!removeOnly) controls.append(edit);
   controls.append(remove, feedback);
   const version = { id: entry.id, revision: entry.revision, member };
+  const buffer = member && !removeOnly ? editBuffer(member) : undefined;
+  edit.dataset.editEntry = String(entry.id);
 
   remove.addEventListener('click', async () => {
     if (!window.confirm(t.confirmDelete)) return;
     edit.disabled = remove.disabled = true;
     try {
       await api('entry/delete', version);
+      buffer?.delete(entry.id);
+      updateWarning();
       await changed(true);
     } catch (error) {
       feedback.textContent = errorText(error, t);
@@ -83,12 +90,17 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.textContent = t.cancel;
-    form.addEventListener('input', () => {
+    function capture() {
       form.dataset.editDirty = String(body.value !== (entry.body || '') || title.value !== (entry.title || ''));
+      if (form.dataset.editDirty === 'true') {
+        buffer?.set(entry.id,{ title:title.value,body:body.value,revision:version.revision,cursor:body.selectionStart });
+      } else buffer?.delete(entry.id);
       updateWarning();
-    });
+    }
+    form.addEventListener('input',capture);
     cancel.addEventListener('click', () => {
       if (form.dataset.editDirty==='true' && !confirm(zh ? '放弃这次修改？' : 'Discard these edits?')) return;
+      buffer?.delete(entry.id);
       form.remove();
       updateWarning();
       feedback.textContent = '';
@@ -97,14 +109,25 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
     });
     form.append(label, save, cancel);
     controls.insertBefore(form, feedback);
-    (entry.is_topic ? title : body).focus();
+    const previous=buffer?.get(entry.id);
+    if(previous) {
+      title.value=previous.title;
+      body.value=previous.body;
+      version.revision=previous.revision;
+      body.setSelectionRange(previous.cursor,previous.cursor);
+      capture();
+      feedback.textContent=zh?'已恢复本页修改，请核对再保存。':'Edits restored on this page. Review before saving.';
+    } else (entry.is_topic ? title : body).focus();
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (save.disabled || !validatePost(entry.is_topic ? title : undefined, body, zh, feedback)) return;
       save.disabled = cancel.disabled = true;
       title.readOnly = body.readOnly = true;
       try {
-        await api('entry/edit', { ...version, title: title.value, body: body.value });
+        const result=await api<{edited:number}>('entry/edit', { ...version, title: title.value, body: body.value });
+        buffer?.delete(entry.id);
+        if (!form.isConnected) return;
+        entry.edited=result.edited;
         form.dataset.editDirty = 'false';
         updateWarning();
         entry.body = body.value.trim();
@@ -114,6 +137,10 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
         await changed(false);
       } catch (error) {
         feedback.textContent = errorText(error, t);
+        if(error instanceof RequestError && error.code==='login' && form.isConnected){
+          updateAccount(null);
+          return;
+        }
         if (error instanceof RequestError && error.code==='stale' && thread) {
           try {
             const {focus} = await api<{focus?:Entry}>('posts/'+encodeURIComponent(thread)+'?single=1&focus='+entry.id);
@@ -124,6 +151,7 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
             use.textContent = zh ? '以此版本为基础，保留我的修改' : 'Keep my edits against this version';
             use.onclick = () => {
               version.revision=focus.revision;
+              capture();
               feedback.textContent = zh ? '已核对最新版本。请合并后再保存。' : 'Review and merge your changes before saving.';
               body.focus();
             };
@@ -138,5 +166,6 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
       }
     });
   });
+  if(buffer?.has(entry.id)) edit.click();
   return controls;
 }

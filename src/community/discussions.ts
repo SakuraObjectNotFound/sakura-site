@@ -6,6 +6,7 @@ export type Discussion = {
   section: 'blog' | 'reading';
   slug: string;
   source?: string;
+  opener?: { zh:string; en:string };
   zh: Opener;
   en: Opener;
 };
@@ -18,6 +19,10 @@ export function discussionHref(lang: 'zh' | 'en', item: Discussion) {
 export const discussions: readonly Discussion[] = [
   {
     board: 'technology', section: 'blog', slug: 'ai-lab-schedule-timezone',
+    opener: {
+      zh: '我先试了 2 月 3 日 15:59 UTC。东八区是 23:59，日历还该查 3 日。再过一分钟，你会让测试断言哪一天？',
+      en: 'I’d start at 15:59 UTC on February 3. That’s 23:59 in UTC+8, so I still expect February 3. Which date should the test expect one minute later?',
+    },
     zh: {
       title: '预约落在了前一天，先查哪一行？',
       detail: '日历按东八区查日期。助手收到 2 月 3 日 17:30 UTC，查的却是 2 月 3 日。你会给它补哪两个测试时间，专门卡住换日的那一分钟？',
@@ -29,6 +34,10 @@ export const discussions: readonly Discussion[] = [
   },
   {
     board: 'general', section: 'blog', slug: 'ai-agent-memory',
+    opener: {
+      zh: '我想点一下答案就能看到周一那封改期邮件。假如里面写的是“考虑改到周四”，你还会让助手改掉周二的提醒吗？',
+      en: 'I’d put Monday’s email one tap away. If it only said “We’re considering Thursday,” would you let the assistant change Tuesday’s reminder?',
+    },
     zh: {
       title: '离开会还有 1 小时，还是 49 小时？',
       detail: '周二早上九点，日历提醒十点开会，昨天的邮件却把会改到了周四十点。换台手机再问助手，你希望它在答案旁边附上什么？',
@@ -106,6 +115,10 @@ export const discussions: readonly Discussion[] = [
   },
   {
     board: 'short-fiction', section: 'reading', slug: '25-planting-pears',
+    opener: {
+      zh: '我读到“一市粲然”，先想到那个掏钱的伙计。要是让他来讲最后一幕，我会让他先摸一摸钱袋。你会让他做什么？',
+      en: 'When the market bursts out laughing, I think of the man who paid. I’d have him pat his purse before he laughs. What would he do in your ending?',
+    },
     zh: {
       title: '《种梨》里，花钱买梨的伙计也笑了吗？',
       detail: '伙计替道士买了一枚梨。等卖梨人回过神，一车梨没了，车把也少了一根。结尾满街都在笑，你会把伙计写进笑的人里吗？',

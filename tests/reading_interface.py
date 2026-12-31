@@ -995,6 +995,136 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-community-status]")).to_contain_text("unavailable")
         expect(page.locator("[data-community-compose]")).to_be_hidden()
 
+    def test_forum_cross_language_search_and_counts_failure(self):
+        page = self.page
+        page.set_viewport_size({"width":320, "height":568})
+        state = {"offline":True}
+
+        def handle(route):
+            name = route.request.url.split("/api/community/")[1]
+            if name.startswith("topics?threads="):
+                if state["offline"]:
+                    return route.abort()
+                return route.fulfill(json={"counts":{}, "matches":{}})
+            return route.fulfill(json={"name":None, "items":[], "before":None})
+
+        page.route("**/api/community/**", handle)
+        page.goto(self.base + "/zh/forum/?board=essays&view=waiting")
+        retry = page.locator("[data-forum-retry]")
+        expect(retry).to_be_visible()
+        expect(page.locator("[data-pick-status]")).to_be_hidden()
+        state["offline"] = False
+        retry.click()
+        expect(retry).to_be_hidden()
+        expect(page.locator("option[value=solved]")).to_have_count(0)
+        page.locator("[data-forum-search] [type=search]").fill("长椅左边第三块砖")
+        expect(page.locator("[data-pick]:visible")).to_have_count(1)
+        page.locator("a[data-language-switch]:visible").first.click()
+        expect(page.locator("[data-language-hit]:visible")).to_have_count(1)
+        page.locator("[data-forum-post]").click()
+        expect(page.locator("[data-community-conditions]")).to_be_in_viewport()
+
+    def test_forum_shared_comment_preserves_only_the_resolved_article(self):
+        page = self.page
+        note = dict(id=12, revision=0, author_id=3, name="Reader", body="Earlier example", created=1700000000)
+
+        def serve(route):
+            if "/posts/" in route.request.url:
+                return route.fulfill(json={"items":[note], "before":None, "focus":note, "latest":12})
+            return route.fulfill(json={"name":None})
+
+        page.route("**/api/community/**", serve)
+        for lang in ("/zh",""):
+            url = self.base + lang + "/blog/java-workshop-money-scale/?from=java-extract-cents"
+            page.goto(url + "&q=private&section=secret&at=old&post=12#community")
+            link = page.locator(".post-anchor")
+            expect(link).to_have_attribute("href", url + "&post=12#community")
+            page.goto(link.get_attribute("href"))
+            expect(page.locator("[data-thread]")).to_have_attribute("data-thread", "blog:java-extract-cents")
+            expect(page.locator(".focused-message")).to_contain_text("Earlier example")
+
+    def test_forum_share_and_parent_recheck(self):
+        page = self.page
+        parent = dict(id=11, revision=0, author_id=3, name="Author", body="Keep", created=1700000000)
+        sent = []
+
+        def handle(route):
+            name = route.request.url.split("/api/community/")[1]
+            if name == "session":
+                return route.fulfill(json={"name":"Reader", "member":4})
+            if name.startswith("posts/"):
+                if route.request.method == "POST":
+                    sent.append(route.request.post_data_json)
+                    if len(sent) == 1:
+                        parent.update(revision=1, body="Remove")
+                        return route.fulfill(status=409, json={"error":"parent_changed"})
+                    return route.fulfill(json={"published":True, "id":12})
+                return route.fulfill(json={"items":[parent], "focus":parent,"latest":11,"before":None})
+            return route.fulfill(json={})
+
+        page.route("**/api/community/**", handle)
+        page.goto(self.base + "/forum/?board=essays&discuss=20-fathers-back&q=private&at=demo&shown=10#community")
+        link = page.locator(".post-anchor")
+        expect(link).to_have_attribute("href", self.base + "/forum/?board=essays&discuss=20-fathers-back&post=11#community")
+        page.locator("[data-reply-to]").click()
+        body = page.locator("[data-community-compose] textarea")
+        send = page.locator("[data-community-compose] [type=submit]")
+        body.fill("Agreed")
+        send.click()
+        expect(page.locator("[data-community-reply-name]")).to_contain_text("Remove")
+        expect(send).to_be_disabled()
+        expect(body).to_have_value("Agreed")
+        page.locator("[data-community-reply-name] button").click()
+        send.click()
+        expect(body).to_have_value("")
+        self.assertEqual([post["parent_revision"] for post in sent], [0,1])
+
+    def test_forum_retry_preserves_inline_edit(self):
+        page = self.page
+        state = {"failed":False}
+        item = dict(id=9, revision=0, author_id=8, name="Writer", body="Original", created=1700000000)
+
+        def handle(route):
+            name = route.request.url.split("/api/community/")[1]
+            if name == "session":
+                return route.fulfill(json={"name":"Writer", "member":8})
+            if name.endswith("before=9"):
+                if not state["failed"]:
+                    state["failed"] = True
+                    return route.abort()
+                return route.fulfill(json={"items":[dict(item,id=8)], "before":None})
+            return route.fulfill(json={"items":[item], "before":9,"latest":9})
+
+        page.route("**/api/community/**", handle)
+        page.goto(self.base + "/forum/?board=essays&discuss=20-fathers-back#community")
+        page.locator("[data-edit-entry]").click()
+        body = page.locator("[data-post-id='9'] textarea")
+        body.fill("Unsubmitted edit")
+        page.locator("[data-community-more]").click()
+        page.locator("[data-community-retry]").click()
+        expect(page.locator("[data-community-list] li")).to_have_count(2)
+        expect(body).to_have_value("Unsubmitted edit")
+        page.locator("[data-community-logout]").click()
+        page.get_by_role("button", name="Keep editing", exact=True).click()
+        expect(body).to_have_value("Unsubmitted edit")
+
+    def test_forum_guest_merge_and_short_view(self):
+        page = self.page
+        page.route("**/api/community/**", lambda r:r.fulfill(json={"name":None, "items":[], "counts":{}}))
+        page.set_viewport_size({"width":568, "height":320})
+        page.goto(self.base + "/forum/?board=short-fiction#community")
+        body = page.locator("[data-community-compose] textarea")
+        body.fill("Original")
+        page.locator("[data-prepare]").click()
+        question = page.locator("dialog[open] textarea")
+        self.assertEqual(question.evaluate("e=>e.scrollTop"), 0)
+        question.fill("New question")
+        page.locator("dialog[open] a").click()
+        expect(page.locator("[data-existing]")).to_have_text("Original")
+        page.locator("[data-append]").click()
+        expect(body).to_have_value("Original\n\nNew question")
+        self.assertNotIn("New question", page.evaluate("JSON.stringify([localStorage,sessionStorage])"))
+
     def test_forum_retry_author_and_expired_session(self):
         page = self.page
         state = {"offline":True, "expired":False, "posts":0}

@@ -19,6 +19,13 @@ const entry = item.section === 'blog'
 if (!entry) throw new Error(`Missing forum reference ${article}`);
 const data = entry.data;
 const title = 'titleEn' in data ? data.titleEn : data.title;
+const other = item.section === 'blog'
+  ? zh ? await getEntry('blog', 'en/' + slug) : await getEntry('blogZh', 'zh/' + slug)
+  : zh ? await getEntry('reading', slug) : await getEntry('readingZh', slug);
+if (!other) throw new Error(`Missing parallel forum reference ${article}`);
+const alternateTitle = 'titleEn' in other.data ? other.data.titleEn : other.data.title;
+const alternate = item[zh ? 'en' : 'zh'];
+const opener = item.opener?.[lang];
 const reading = 'sourceDate' in data;
 const date = reading ? data.sourceDate : (data.firstPublished ?? data.pubDate).toISOString().slice(0, 10);
 const exact = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(date);
@@ -27,11 +34,20 @@ const label = reading
   : slug !== item.slug ? (zh ? '专题发布' : 'Guide published') : (zh ? '原文发布' : 'Article published');
 ---
 <article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}
-  data-alt-title={item[zh ? 'en' : 'zh'].title} id={'pick-' + item.slug}>
+  data-alt-title={alternate.title} data-alt-detail={alternate.detail} data-alt-source={alternateTitle} id={'pick-' + item.slug}>
   <small>{board[lang]} · <span data-pick-date>{label && label + ' '}{exact ? <time datetime={date}>{date}</time> : date}</span>{item.source && ' · arXiv'}</small>
   <h3><a href={href}>{item[lang].title}</a></h3>
   <p>{item[lang].detail}</p>
   <small data-pick-activity hidden></small>
+  <a data-pick-hit class="forum-hit" hidden></a>
+  <small data-language-hit hidden>{zh?'匹配英文内容':'Match in Chinese'}</small>
+  {opener && <template>
+    <aside class="author-opener">
+      <strong>{zh?'作者接话示例':'Author’s take'} · objectnotfound</strong>
+      <p>{opener}</p>
+      <button type="button" class="community-secondary" data-join-prompt>{zh?'从这里接话':'Add your take'}</button>
+    </aside>
+  </template>}
   <div class="forum-pick-links">
     <a class="discuss-link" href={href}>{zh ? '进入讨论' : 'Join discussion'} →</a>
     <a href={article} data-pick-source>{zh ? `读《${title}》` : `Read “${title}”`}</a>

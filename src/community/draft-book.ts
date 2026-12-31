@@ -1,5 +1,5 @@
 export type Draft = {
-  board: string; title: string; body: string; parent?: number; submission: string; saved?: number;
+  board: string; title: string; body: string; parent?: number; parent_revision?: number; submission: string; saved?: number;
 };
 
 export function freshDraft(board: string): Draft {
@@ -47,6 +47,9 @@ export class DraftBook {
           draft.title = d.title.slice(0, 100);
           if (typeof d.board === 'string') draft.board = d.board;
           if (Number.isSafeInteger(d.parent) && d.parent > 0) draft.parent = d.parent;
+          if (draft.parent && Number.isSafeInteger(d.parent_revision) && d.parent_revision >= 0) {
+            draft.parent_revision = d.parent_revision;
+          }
           if (/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/.test(d.submission)) draft.submission = d.submission;
           if (Number.isFinite(d.saved)) draft.saved = d.saved;
           versions.push({ slot, draft, raw });
@@ -60,7 +63,8 @@ export class DraftBook {
     const versions = this.versions();
     let last = slot;
     if (!slot) try { last = sessionStorage.getItem(this.pointer) || ''; } catch {}
-    const selected = versions.find(v => v.slot === last) || versions[0];
+    const selected = versions.find(v => v.slot === last) || (slot ? undefined : versions[0]);
+    if (slot && !selected) return;
     this.slot = selected?.slot || this.initial;
     this.previous = selected?.raw || null;
     this.remember();

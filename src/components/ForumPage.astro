@@ -33,22 +33,26 @@ const more = discussions.filter(d => !featured.has(d));
         </a>
       ))}
     </nav>
-    <p class="board-summary" data-board-summary hidden></p>
+    <button type="button" class="board-toggle" data-board-toggle aria-expanded="false" aria-controls="forum-board-info" hidden>{zh?'板块说明':'About this board'}</button>
+    <p id="forum-board-info" class="board-summary" data-board-summary hidden></p>
     <div class="forum-search" data-forum-search hidden>
-      <input type="search" maxlength="100" aria-label={zh ? '搜索论坛' : 'Search forum'} placeholder={zh ? '搜站内选题和读者主题' : 'Search picks and reader topics'} />
+      <input type="search" maxlength="100" aria-label={zh ? '搜索论坛' : 'Search forum'} placeholder={zh ? '搜话题、原文和回复' : 'Search topics, sources and replies'} />
       <select aria-label={zh ? '话题排序和筛选' : 'Filter and sort topics'}>
-        <option value="new">{zh ? '最新发布' : 'Newest'}</option>
+        <option value="new">{zh ? '精选与新帖' : 'Picks and new'}</option>
         <option value="active">{zh ? '最近活动' : 'Recent activity'}</option>
         <option value="waiting">{zh ? '等你回答' : 'No replies'}</option>
         <option value="solved">{zh ? '已解决' : 'Solved'}</option>
       </select>
       <button type="button" data-forum-reset hidden>{zh ? '清除' : 'Reset'}</button>
       <button type="button" data-forum-post>{zh ? '发起话题' : 'New topic'}</button>
+      <label class="forum-scope" data-forum-scope hidden><input type="checkbox" checked/>{zh?'含公开回复':'Include public replies'}</label>
     </div>
     <section class="forum-picks" data-forum-picks>
-      <h2>{lang === 'zh' ? '本期讨论' : 'Discussion starters'}</h2>
+      <h2 data-pick-heading>{zh ? '编辑精选' : 'Editor’s picks'}</h2>
       <p class="forum-note">{zh ? '站内选题。这里的回复也会出现在原文下。' : 'Editorial picks. Replies also appear under the original articles.'}</p>
       <p class="forum-note" data-pick-status role="status" hidden></p>
+      <p class="forum-note" role="status" data-forum-counts hidden></p>
+      <button type="button" data-forum-retry hidden>{zh?'重试加载回复统计':'Retry reply counts'}</button>
       <div class="forum-pick-list">
         {discussions.filter(d => featured.has(d)).map(item => <ForumPick {lang} {item} />)}
       </div>

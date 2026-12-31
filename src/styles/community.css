@@ -409,3 +409,45 @@ input[type="password"]::-ms-reveal {
  .community :is(input,select,textarea){box-sizing:border-box;min-width:0;max-width:100%}
  .community .community-entry-actions{flex-wrap:wrap}
 }
+.forum-page .board-toggle{display:none}
+.forum-search .forum-scope{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:14px/1.4 var(--desk-sans);color:var(--desk-dim);cursor:pointer}
+.forum-search .forum-scope input{flex:none;min-height:0;width:18px;height:18px;accent-color:var(--desk-green)}
+.forum-page [data-forum-retry],.forum-page .board-toggle{font:14px/1.4 var(--desk-sans);min-height:44px;cursor:pointer;color:var(--desk-green);border:none;background:none;text-decoration:underline;text-underline-offset:4px}
+.forum-page .forum-hit{display:block;border-inline-start:2px solid var(--desk-green);padding:8px 12px;margin:6px 0;color:var(--desk-green);overflow-wrap:anywhere;font:15px/1.6 var(--desk-sans)}
+.community .author-opener,.community .update-window,.community [data-community-pending],.community [data-community-posted]{background:var(--desk-side,var(--paper));border-inline-start:3px solid var(--desk-green,var(--accent));margin:14px 0;padding:12px 15px;overflow-wrap:anywhere}
+.community .author-opener strong{color:var(--desk-green);font-size:14px}
+.community .author-opener p{margin:6px 0 10px}
+.community [data-community-posted] a,.community [data-community-resume] a{display:inline-flex;align-items:center;min-height:44px}
+.community .edit-logout{width:min(90vw,510px);border-radius:14px;background:var(--desk-bg,var(--paper));color:var(--desk-text,inherit);border:1px solid var(--desk-line);padding:18px;max-height:88dvh;overflow:auto}
+.community .edit-logout::backdrop{background:#10243677}
+.community .edit-logout button{margin:4px 6px 4px 0}
+.community .edit-logout button:last-of-type{background:transparent;color:var(--desk-red,var(--accent))}
+.community .community-byline details{display:inline-block;vertical-align:middle}
+.community .community-byline summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding-block:9px}
+.community .community-byline details span,.community [data-community-reply-name] .community-body{display:block}
+.community [data-community-reply-name] .community-body{max-height:12rem;overflow:auto;white-space:pre-wrap;padding:8px 0}
+.community .thread-tools [data-community-writing-new]{background:var(--desk-tint,var(--paper));color:var(--desk-red,var(--accent));border-radius:8px}
+.community [data-community-writing]{position:sticky;top:calc(var(--bar,56px) + 2px);background:var(--desk-bg,var(--paper));z-index:1}
+.community [data-community-window] h3 {scroll-margin-top:calc(var(--bar,56px) + 10px)}
+.community [data-community-compose] [data-community-conditions]{color:var(--desk-green,var(--accent));font-size:14px;margin:0}
+.community [data-community-guest-warning]{display:none}
+@media(max-width:650px){
+ .shell.forum-page{margin-top:12px}
+ .forum-page>header{gap:5px;margin-bottom:9px}
+ .forum-page>header h1{font-size:23px}
+ .forum-page>header p,.forum-page .forum-note:not([data-pick-status],[data-forum-counts]),.forum-page .board-summary:not(.expanded){display:none}
+ .forum-page .forum-boards{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -2px 3px;padding:2px;scrollbar-width:thin}
+ .forum-page .forum-boards a{flex:none;white-space:nowrap;min-height:44px;padding:6px 11px}
+ .forum-page .forum-boards a svg{display:none}
+ .forum-page .board-toggle{display:block;font-size:13px;margin-bottom:4px}
+ .forum-page .forum-search{margin:4px 0 10px}
+ .forum-page .forum-picks{margin-block:14px}
+ .forum-page .forum-picks h2,.forum-page .community-heading h2{font-size:18px;margin-bottom:6px}
+ .forum-page .forum-picks article{padding:11px 0}
+ .forum-page .forum-picks h3{margin:4px 0}
+ .forum-page .forum-picks p{margin:2px 0 8px}
+ .forum-page .forum-pick-links{gap:2px 10px}
+ .community .update-window{margin-inline:-6px;padding:10px 8px}
+ .community .edit-logout button{max-width:100%;white-space:normal}
+}
+@media(max-height:460px){.community [data-community-writing]{position:static}}

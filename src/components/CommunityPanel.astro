@@ -41,7 +41,16 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
     {zh ? '需要帮助？请附上链接和发言编号。' : 'Need help? Include the link and message number.'}
     <a href={'mailto:' + EMAIL + '?subject=Community%20report'}>{lang === 'zh' ? '联系站长' : 'Contact the site owner'}</a>
   </p>
+  <section class="update-window" data-community-window hidden>
+    <h3 tabindex="-1">{zh ? '从第一条新回复读起' : 'New replies, oldest first'}</h3>
+    <ol class="community-list" data-community-incoming></ol>
+    <div class="thread-tools">
+      <button type="button" data-community-next-update></button>
+      <button type="button" data-community-to-editor>{zh ? '回到输入处' : 'Back to writing'}</button>
+    </div>
+  </section>
   <ol data-community-list class="community-list"></ol>
+  <p data-community-resume class="community-note" hidden></p>
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
   <div class="community-compose" hidden inert>
@@ -49,6 +58,13 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
 
     <form data-community-compose method="post" novalidate>
       <h3 data-community-new-topic hidden>{t.newTopic}</h3>
+      <div class="thread-tools" data-community-writing hidden>
+        <button type="button" data-community-writing-new hidden></button>
+        <button type="button" data-community-return-update hidden>{zh ? '继续读新回复' : 'Continue reading replies'}</button>
+      </div>
+      <p data-community-conditions class="community-note" hidden>{zh ? '可先写，发布前须登录。访客草稿仅留在本页。' : 'Write now, sign in to post. Guest drafts stay on this page.'}</p>
+      <div data-community-pending class="draft-versions" hidden></div>
+      <div data-community-board-drafts class="draft-versions" hidden></div>
       <label data-community-board-field hidden>{t.board}
         <select name="board">
           {boards.map((item) => <option value={item.id}>{item[lang]}</option>)}
@@ -73,6 +89,7 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
       <p class="community-note">{t.reviewNote}</p>
       <button type="submit" disabled>{t.submit}</button>
       <p class="community-status" data-community-feedback role="status"></p>
+      <div data-community-posted class="community-note" hidden></div>
     </form>
   </div>
   {!thread && <details id="moderation" class="community-moderation" data-community-moderation hidden>

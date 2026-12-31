@@ -26,6 +26,12 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
     </div>
    </>}
    <label>{mode==='article'?t('草稿','Draft'):t('可编辑草稿','Editable draft')}<textarea rows={mode==='article'?6:9} maxlength="3000" spellcheck="false"></textarea></label>
+   {mode==='forum' && <section data-merge hidden>
+    <strong>{t('当前正文','Current message')}</strong><p data-existing></p>
+    <button type="button" data-append>{t('追加','Append')}</button>
+    <button type="button" data-replace>{t('替换','Replace')}</button>
+    <button type="button" data-keep>{t('保留原稿','Keep original')}</button>
+   </section>}
    <div>
     <button type="button" data-copy>{t('复制草稿','Copy draft')}</button>
     <a data-view-messages={mode==='article'?'':undefined} href={external?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={external?'_blank':undefined} rel="noopener">{mode==='forum'?t('带入草稿','Use draft'):t('前往讨论区','Open discussion')} {external?'↗':'↓'}</a>
@@ -45,9 +51,15 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   const zh=document.documentElement.lang.startsWith('zh');
   const t=(a:string,b:string)=>zh?a:b;
   const mode=panel.dataset.draftMode;
+  const merge=dialog.querySelector<HTMLElement>('[data-merge]');
+  const positions=new Map<string,[number,number,number]>();
   if (mode==='forum' && window.visualViewport) {
     const visible=window.visualViewport;
-    const fit=()=>dialog.style.setProperty('--visible-height', Math.floor(visible.height-12)+'px');
+    const fit=()=>{
+      dialog.style.setProperty('--visible-height', Math.floor(visible.height-12)+'px');
+      dialog.style.setProperty('--visible-top', Math.floor(visible.offsetTop+visible.height/2)+'px');
+      dialog.classList.toggle('short-editor',visible.height<370);
+    };
     visible.addEventListener('resize',fit);
     fit();
   }
@@ -112,17 +124,56 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    text.value=drafts.get(start)??template;
    status.textContent='';
    dialog.showModal();
-   text.focus();text.setSelectionRange(text.value.length,text.value.length);
+   const [begin,end,scroll]=positions.get(start)??(mode==='forum'?[0,0,0]:[text.value.length,text.value.length,text.scrollHeight]);
+   text.focus({preventScroll:true});
+   text.setSelectionRange(begin,end);
+   text.scrollTop=scroll;
+   requestAnimationFrame(()=>{text.scrollTop=scroll; dialog.scrollTop=0});
   });
-  dialog.addEventListener('close',()=>{if(text.value.trim())drafts.set(current,text.value);else drafts.delete(current)});
+  function resetMerge() {
+    if (!merge) return;
+    merge.hidden=true;
+    merge.querySelector('[data-existing]')!.textContent='';
+    dialog.querySelector('a')!.hidden=false;
+  }
+  dialog.addEventListener('close',()=>{
+    resetMerge();
+    if (text.value.trim()) {
+      drafts.set(current,text.value);
+      positions.set(current,[text.selectionStart,text.selectionEnd,text.scrollTop]);
+    } else { drafts.delete(current); positions.delete(current) }
+  });
+  if(merge) {
+    merge.querySelector('[data-append]')!.addEventListener('click',()=>use('append'));
+    merge.querySelector('[data-replace]')!.addEventListener('click',()=>use('replace'));
+    merge.querySelector('[data-keep]')!.addEventListener('click',()=>dialog.close());
+    document.addEventListener('forum:identity',resetMerge);
+  }
   dialog.querySelector('a')!.addEventListener('click',event=>{
     if(mode!=='forum'){dialog.close();return}
     event.preventDefault();
-    const detail={body:text.value,accepted:false};
-    panel.dispatchEvent(new CustomEvent('forum:transfer',{detail,bubbles:true}));
-    if(!detail.accepted){status.textContent=t('未带入，请检查草稿或先复制。','Draft not transferred. Check or copy it first.');return}
-    pending.delete(current);updateWarning();dialog.close();
+    use();
   });
+  function use(choice?:string) {
+    const preview=merge?.querySelector<HTMLElement>('[data-existing]');
+    const detail:{body:string;accepted:boolean;choice?:string;existing?:string;error?:string}={
+      body:text.value,accepted:false,choice,existing:preview?.textContent||''
+    };
+    panel.dispatchEvent(new CustomEvent('forum:transfer',{detail,bubbles:true}));
+    if(!detail.accepted){
+      if(detail.existing && preview && merge) {
+        merge.hidden=false;
+        preview.textContent=detail.existing;
+        dialog.querySelector('a')!.hidden=true;
+        status.textContent=detail.error || t('两份文字都还在，请选择带入方式。','Both drafts are safe. Choose how to combine them.');
+        merge.querySelector('button')?.focus();
+        return;
+      }
+      status.textContent=detail.error||t('先输入提问，或检查讨论是否已关闭。','Enter a question or check if the discussion is closed.');
+      return;
+    }
+    pending.delete(current);updateWarning();dialog.close();
+  }
   dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
     const draft=text.value;
     try {
@@ -130,7 +181,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
      if(text.value!==draft)return;
      copied.set(current,draft);
      trackEdit();
-     status.textContent=t('已复制，尚未发布。','Copied. Nothing has been posted.');
+     status.textContent=merge && !merge.hidden?t('已复制，请选择追加或替换。','Copied. Choose Append or Replace.'):t('已复制，尚未发布。','Copied. Nothing has been posted.');
     }
     catch {text.focus();text.select();status.textContent=t('请手动复制选中文本。','Please copy the selection.')}
   });
@@ -165,4 +216,15 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
  .question-draft[data-draft-mode=forum] p{display:none}
  .question-draft[data-draft-mode=forum] textarea{height:calc(85dvh - 170px);margin:4px 0 6px}
 }
+.question-draft[data-draft-mode=forum] dialog{inset-block:var(--visible-top,50%) auto;transform:translateY(-50%);margin-block:0}
+.question-draft [data-merge] [data-existing]{display:block;margin:4px 0;padding:6px 10px;line-height:1.45;max-height:100px;background:var(--desk-side);overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.question-draft dialog:has([data-merge]:not([hidden])) form{max-height:none}
+.question-draft dialog:has([data-merge]:not([hidden])) textarea{height:112px;min-height:64px}
+.question-draft dialog:has([data-merge]:not([hidden])) form>p{display:none}
+.question-draft[data-draft-mode=forum] .short-editor{padding:6px 10px}
+.question-draft[data-draft-mode=forum] .short-editor form:not(:has([data-merge]:not([hidden]))){max-height:calc(var(--visible-height) - 12px)}
+.question-draft .short-editor form>label{font-size:0}
+.question-draft .short-editor form>p{display:none}
+.question-draft[data-draft-mode=forum] .short-editor textarea{margin:3px 0;height:clamp(48px,calc(var(--visible-height) - 116px),44dvh);min-height:46px;padding:6px}
+.question-draft .short-editor output{margin-top:0;font-size:13px}
 </style>
