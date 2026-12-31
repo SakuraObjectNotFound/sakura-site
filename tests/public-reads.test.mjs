@@ -23,6 +23,24 @@ function edge() {
   return {map, visit, cache};
 }
 
+test('forum search uses a request body, never a cache key or upstream query string', async () => {
+  const url = 'https://objectnotfound.top/api/community/topics/search';
+  const options = {method:'POST', headers:{Origin:new URL(url).origin,'Content-Type':'application/json'},
+    body:JSON.stringify({q:'my terms'})};
+  const {map, visit} = edge();
+  assert.equal((await visit('topics/search')).status,405);
+  assert.equal((await visit('topics/search',options)).status,200);
+  assert.equal((await visit('topics?view=mine')).headers.get('X-Cache'),null);
+  assert.equal(map.size,0);
+  const response = await onRequest({
+    request:new Request(url+'?q=ignored',options),
+    env:{COMMUNITY_ORIGIN:'http://127.0.0.1:8791',COMMUNITY_PROXY_KEY:'test'},
+    fetchOrigin:async (target, init) => Response.json({path:target.pathname+target.search,
+      text:new TextDecoder().decode(init.body)})
+  });
+  assert.deepEqual(await response.json(),{path:'/topics/search',text:options.body});
+});
+
 test('cache only successful guest reads, distinct by site path and board, with a hard expiry', async () => {
   const {map, visit} = edge();
   for (const path of ['config','topics','topics?board=general','topics?board=technology','posts/blog%3Afirst','posts/reading:book','posts/forum%3A'+'a'.repeat(32)]) {

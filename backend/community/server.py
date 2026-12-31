@@ -12,6 +12,7 @@ import sys
 import time
 import reader
 import unicodedata
+from bisect import bisect_right
 from contextlib import contextmanager
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
@@ -20,7 +21,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import BoundedSemaphore
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 # Installed beside this script, shared from backend/ in the source tree.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -67,6 +68,7 @@ CREATE TABLE IF NOT EXISTS posts (
 );
 CREATE INDEX IF NOT EXISTS posts_thread ON posts(thread, approved, id);
 CREATE INDEX IF NOT EXISTS posts_author ON posts(author, approved);
+CREATE INDEX IF NOT EXISTS posts_parent ON posts(parent) WHERE parent IS NOT NULL AND approved=1;
 CREATE TABLE IF NOT EXISTS reports (
   id INTEGER PRIMARY KEY AUTOINCREMENT, post INTEGER NOT NULL REFERENCES posts(id),
   reporter INTEGER NOT NULL REFERENCES users(id), revision INTEGER NOT NULL,
@@ -368,14 +370,18 @@ def handle_report(db, user, data, *, resolve):
 
 def change_entry(db, user, action, data):
     post_id, revision = data.get("id"), data.get("revision")
-    if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int:
+    if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int or revision < 0:
         raise ApiError(400, "invalid")
     row = db.execute(
-        "SELECT posts.author,posts.revision,topics.root,root.approved AS topic_status FROM posts "
+        "SELECT posts.author,posts.revision,posts.approved,posts.edited,posts.body,topics.root,topics.title,"
+        "root.approved AS topic_status FROM posts "
         "LEFT JOIN topics ON topics.key=posts.thread LEFT JOIN posts root ON root.id=topics.root "
-        "WHERE posts.id=? AND posts.approved=1", (post_id,)
+        "WHERE posts.id=? AND posts.approved IN (1,-2)", (post_id,)
     ).fetchone()
-    if row is None:
+    if row is None or (row["approved"] == -2 and (
+        action != "delete" or row["revision"] != revision + 1 or
+        (row["author"] != user["id"] and not manager(user))
+    )):
         raise ApiError(404, "missing")
     if action != "delete" and row["topic_status"] is not None and row["topic_status"] != 1:
         raise ApiError(409, "closed")
@@ -385,9 +391,18 @@ def change_entry(db, user, action, data):
                 "SELECT moderator FROM users WHERE id=?", (row["author"],)
             ).fetchone()[0]:
                 raise ApiError(403, "forbidden")
-        staff_log(db, user, action, row["author"])
+    # The response may have been lost after commit. Only acknowledge the exact
+    # next state, after checking permissions. Never repeat a moderation action.
+    if row["approved"] == -2:
+        return row["edited"]
     if row["revision"] != revision:
+        if (action == "edit" and row["revision"] == revision + 1 and
+                row["body"] == clean(data, "body", 1, 3000) and
+                (row["root"] != post_id or row["title"] == clean(data, "title", 2, 100))):
+            return row["edited"]
         raise ApiError(409, "stale")
+    if row["author"] != user["id"]:
+        staff_log(db, user, action, row["author"])
     limit(db, f"user:{user['id']}", "edit_post", 120, 600)
     if action == "delete":
         body, title, status = "", "", -2
@@ -411,23 +426,57 @@ VISIBLE_TOPIC = ("(posts.approved=1 OR (posts.approved=-2 AND EXISTS "
                  "(SELECT 1 FROM posts AS replies WHERE replies.thread=topics.key AND replies.approved=1)))")
 
 
+def replies_to_me(db, user):
+    if user is None:
+        raise ApiError(401, "login")
+    member = user["id"]
+    # Start from this account's posts, including article discussions. A reply
+    # can qualify through both its parent and topic, so deduplicate before LIMIT.
+    rows = db.execute(
+        "WITH mine AS (SELECT id,thread FROM posts WHERE author=? AND approved=1), "
+        "incoming AS ("
+        "SELECT p.id FROM mine m JOIN posts p ON p.parent=m.id AND p.thread=m.thread WHERE p.approved=1 "
+        "UNION SELECT p.id FROM mine m JOIN topics t ON t.root=m.id "
+        "JOIN posts p ON p.thread=t.key WHERE p.approved=1) "
+        "SELECT p.id,p.thread AS key,p.created,u.name,substr(p.body,1,168) AS excerpt,t.board,t.title,"
+        "(parent.author IS ?) AS direct FROM incoming i JOIN posts p ON p.id=i.id "
+        "JOIN users u ON u.id=p.author LEFT JOIN topics t ON t.key=p.thread "
+        "LEFT JOIN posts root ON root.id=t.root "
+        "LEFT JOIN posts parent ON parent.id=p.parent AND parent.thread=p.thread AND parent.approved=1 "
+        "WHERE p.author!=? AND (t.root IS NULL OR root.approved=1) ORDER BY p.id DESC LIMIT 20",
+        (member, member, member))
+    return {"member": member, "items": [dict(r) for r in rows]}
+
+
+def search_text(value):
+    return " ".join(unicodedata.normalize("NFKC", value).replace("\ufeff", " ").split()).lower()
+
+
 def matching_reply(db, thread, query):
     row = db.execute(
         "SELECT p.id, p.body FROM posts p LEFT JOIN topics t ON t.key=p.thread "
         "WHERE p.thread=? AND p.approved=1 AND (t.root IS NULL OR p.id!=t.root) "
-        "AND instr(lower(p.body),?) ORDER BY p.id DESC LIMIT 1", (thread, query)
+        "AND instr(search_text(p.body),?) ORDER BY p.id DESC LIMIT 1", (thread, query)
     ).fetchone()
     if row:
-        start = max(0, row["body"].lower().find(query) - 32)
-        return {"id": row["id"], "excerpt": ("…" if start else "") + row["body"][start:start+168]}
+        body = " ".join(row["body"].replace("\ufeff", " ").split())
+        # Normalization can expand ligatures or compose accented letters. Locate
+        # the hit in the original spelling instead of slicing by a folded offset.
+        offset = search_text(body).find(query)
+        hit = bisect_right(range(len(body)+1), offset, key=lambda n: len(search_text(body[:n]))) - 1
+        start = max(0, hit - 32)
+        return {"id": row["id"], "excerpt": ("…" if start else "") + body[start:start+168]}
 
 
 def browse_topics(db, params, before):
     board = params.get("board", [""])[0]
-    query = params.get("q", [""])[0].strip().lower()
+    query = params.get("q", [""])[0].strip()
     order = params.get("view", ["new"])[0]
     if (board and board not in BOARDS) or len(query) > 100 or order not in ("new", "active", "waiting", "solved"):
         raise ApiError(400, "invalid")
+    if query:
+        query = search_text(query)
+        db.create_function("search_text", 1, search_text, deterministic=True)
     include = bool(query) and params.get("scope", ["all"])[0] == "all"
     if "threads" in params:
         keys = params["threads"][0].split(",")
@@ -458,11 +507,11 @@ def browse_topics(db, params, before):
         conditions.append("topics.board=?")
         values.append(board)
     if query:
-        search = "instr(lower(topics.title),?) OR instr(lower(posts.body),?)"
+        search = "instr(search_text(topics.title),?) OR instr(search_text(posts.body),?)"
         values.extend((query, query))
         if include:
             search += (" OR EXISTS(SELECT 1 FROM posts p WHERE p.thread=topics.key AND p.approved=1 "
-                       "AND p.id!=topics.root AND instr(lower(p.body),?))")
+                       "AND p.id!=topics.root AND instr(search_text(p.body),?))")
             values.append(query)
         conditions.append("posts.approved=1 AND (" + search + ")")
     if order == "waiting":
@@ -582,12 +631,27 @@ def read_thread(db, key, params, before, user):
     return result
 
 
-def receipt(db, member, token):
+def previous_receipt(db, member, token, path, data):
     row = db.execute(
-        "SELECT p.id,p.thread AS key,t.board FROM forum_receipts r JOIN posts p ON p.id=r.post "
+        "SELECT p.id,p.thread AS key,p.body,p.parent,p.parent_revision,t.root,t.title,t.board "
+        "FROM forum_receipts r JOIN posts p ON p.id=r.post "
         "LEFT JOIN topics t ON t.key=p.thread WHERE r.author=? AND r.token=? AND p.approved=1",
         (member, token)).fetchone()
-    return {"published": True, **(dict(row) if row else {})}
+    if row is None:
+        raise ApiError(409, "submission_removed")
+    # Account-bound drafts are cleared on success. Compare the visible state,
+    # without storing another copy of the original text after edits or removal.
+    # Older clients without member use the token alone to look up a receipt.
+    if "member" in data:
+        if row["id"] == row["root"]:
+            same = (path == "/topics" and row["board"] == data.get("board", "general") and
+                    row["title"] == clean(data, "title", 2, 100))
+        else:
+            same = (path == "/posts/" + row["key"] and row["parent"] == data.get("parent") and
+                    (row["parent"] is None or row["parent_revision"] == data.get("parent_revision", 0)))
+        if not same or row["body"] != clean(data, "body", 1, 3000):
+            raise ApiError(409, "submission_changed")
+    return {"published": True, "id": row["id"], "key": row["key"], "board": row["board"]}
 
 
 def insert_post(db, key, user, body, parent=None, parent_revision=0):
@@ -786,7 +850,7 @@ class Server(BoundedServer):
     def __init__(self, address, handler):
         routes = """
             /health /config /session /session/renew /reader /reader/time /reader/topic /reader/bookmark
-            /reader/tracking /reader/clear /posts /topics /moderation /admin/users /admin/log /admin/invites
+            /reader/tracking /reader/clear /posts /topics /topics/search /moderation /admin/users /admin/log /admin/invites
             /admin/access /admin/revoke /entry/report /entry/resolve /entry/edit /entry/delete /entry/answer
             /email/code /email/bind /account/name /account/password /login /logout /register
             /activate /invite /assistant /assistant/context
@@ -1020,10 +1084,27 @@ class Service(BaseHTTPRequestHandler):
                 return 200, page(rows), None
             db.execute("BEGIN")
             if path == "/topics":
+                if params.get("view") == ["mine"]:
+                    return 200, replies_to_me(db, self.current_user(db)), None
                 return 200, browse_topics(db, params, before), None
             return 200, read_thread(db, post_key(path), params, before, self.current_user(db)), None
 
     def write(self, path, data):
+        if path == "/topics/search":
+            # Keep typed terms out of access URLs. Use the public read budget and
+            # exactly the same visibility rules as legacy GET searches.
+            fields = {"threads", "board", "before", "q", "view", "scope"}
+            if (data.keys() - fields or not all(isinstance(v, str) for v in data.values())
+                    or not data.get("q", "").strip() or data.get("view") == "mine"):
+                raise ApiError(400, "invalid")
+            if not acquire(PUBLIC_READERS):
+                raise ApiError(503, "unavailable")
+            try:
+                return self.read("/topics", urlencode(data, errors="strict"))
+            except UnicodeError as error:
+                raise ApiError(400, "invalid") from error
+            finally:
+                PUBLIC_READERS.release()
         if path == "/email/code":
             return self.email_code(data)
         if path == "/email/bind":
@@ -1083,7 +1164,7 @@ class Service(BaseHTTPRequestHandler):
             fresh = db.execute("INSERT OR IGNORE INTO submissions VALUES (?,?,?)", (user["id"], submission, now))
             if not fresh.rowcount or db.execute("SELECT 1 FROM forum_receipts WHERE author=? AND token=?",
                                                 (user["id"], submission)).fetchone():
-                return 200, receipt(db, user["id"], submission), None
+                return 200, previous_receipt(db, user["id"], submission, path, data), None
             limit(db, f"user:{user['id']}", "post", 8, 600)
             limit(db, "all", "post", 240, 86400)
             body = clean(data, "body", 1, 3000)
@@ -1102,12 +1183,13 @@ class Service(BaseHTTPRequestHandler):
                 topic = find_topic(db, key)
                 if topic and topic["deleted"]:
                     raise ApiError(409, "closed")
+                board = topic["board"] if topic else None
                 parent = data.get("parent")
                 if parent is not None and (type(parent) is not int or not 0 < parent < 2**63):
                     raise ApiError(400, "invalid")
                 root = insert_post(db, key, user["id"], body, parent, data.get("parent_revision", 0))
             db.execute("INSERT INTO forum_receipts(author,token,post) VALUES (?,?,?)", (user["id"], submission, root))
-            return 201, receipt(db, user["id"], submission), None
+            return 201, {"published": True, "id": root, "key": key, "board": board}, None
 
     def auth_limit(self, action, count, username=None):
         actor = self.headers.get("X-Community-Visitor", "shared")

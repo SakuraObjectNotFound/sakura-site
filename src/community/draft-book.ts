@@ -10,6 +10,7 @@ export function freshDraft(board: string): Draft {
 export class DraftBook {
   private slot: string;
   private previous: string | null = null;
+  private receipt?: string;
   private pointer: string;
   private branch: string;
   private initial: string;
@@ -25,6 +26,24 @@ export class DraftBook {
 
   private valid(name: string) {
     return name === this.initial || name.startsWith(this.branch);
+  }
+
+  get selected() { return this.slot; }
+
+  // Tabs can share a slot until one edits it. A matching key alone no longer
+  // guarantees that reloading this tab will restore its current submission.
+  status(submission: string) {
+    try {
+      this.disabled = localStorage.getItem('community-drafts-disabled') === '1';
+      if (this.disabled) return 'unsaved';
+      const current = localStorage.getItem(this.slot);
+      if (current === null) return this.previous === null ? 'unsaved' : 'cleared';
+      if (current !== this.previous) return 'changed';
+      return submission === this.receipt ? 'saved' : 'unsaved';
+    } catch {
+      this.unavailable = true;
+      return 'unsaved';
+    }
   }
 
   private remember() {
@@ -67,6 +86,7 @@ export class DraftBook {
     if (slot && !selected) return;
     this.slot = selected?.slot || this.initial;
     this.previous = selected?.raw || null;
+    this.receipt = selected?.draft.submission;
     this.remember();
     return selected?.draft;
   }
@@ -95,6 +115,7 @@ export class DraftBook {
       const raw = JSON.stringify({ ...draft, saved: Date.now() });
       localStorage.setItem(this.slot, raw);
       this.previous = raw;
+      this.receipt = draft.submission;
       if (select) this.remember();
       return true;
     } catch {

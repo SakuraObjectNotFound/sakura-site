@@ -373,6 +373,22 @@ input[type="password"]::-ms-reveal {
 .forum-search input{flex:1 1 16rem;min-width:0}
 .forum-search :is(input,select,button),.forum-batches :is(button,a){max-width:100%;box-sizing:border-box;min-height:44px;padding:9px 13px;border:1px solid var(--desk-line);border-radius:9px;background:var(--desk-bg);color:var(--desk-text);font:15px/1.45 var(--desk-sans)}
 .forum-search button,.forum-batches :is(a,button){cursor:pointer}
+.forum-search select{min-width:10rem}
+.forum-readers,.forum-inbox>div,.forum-suggestions{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap}
+.forum-readers,.forum-inbox,.forum-suggestions{font:15px/1.55 var(--desk-sans);overflow-wrap:anywhere}
+.forum-readers,.forum-inbox[open]{background:var(--desk-side);padding:6px 14px;border-radius:10px}
+.forum-inbox{margin:0 0 12px}
+.forum-inbox summary{width:fit-content;min-height:44px;line-height:44px;cursor:pointer;font-weight:600;color:var(--desk-green)}
+.forum-inbox p,.forum-inbox small,.forum-inbox summary span,.forum-readers strong{font:14px/1.55 var(--desk-sans);color:var(--desk-dim);margin:0}
+.forum-inbox ol{list-style:none;padding:0;margin:0;max-height:min(56dvh,32rem);overflow-y:auto;overscroll-behavior:contain}
+.forum-inbox a{display:grid;gap:4px;padding:13px 4px;border-top:1px solid var(--desk-line);text-decoration:none;color:var(--desk-text)}
+.forum-inbox a:hover strong,.forum-inbox a:focus-visible strong{text-decoration:underline}
+.forum-inbox strong{color:var(--desk-green)}
+.forum-inbox button,.forum-suggestions :is(a,button),.forum-readers a{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;font:inherit;color:var(--desk-green);background:none;border:0;padding:0;text-align:start;text-decoration:underline;text-underline-offset:4px}
+.forum-readers a{min-width:0;flex:1 1 10rem;font-weight:600}
+.forum-inbox button{margin-left:auto}
+.forum-suggestions{margin-block:12px;border-inline-start:3px solid var(--desk-line);padding-inline-start:14px}
+.forum-suggestions strong,.forum-suggestions strong~a{flex-basis:100%}
 .forum-search [data-forum-post],.forum-batches [data-forum-next]{border-color:transparent;color:var(--desk-red);background:var(--desk-tint);font-weight:600}
 .forum-batches a{margin-inline-start:auto;border-color:transparent;text-underline-offset:4px}
 .forum-page .forum-boards a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px}
@@ -440,7 +456,18 @@ input[type="password"]::-ms-reveal {
  .forum-page .forum-boards a{flex:none;white-space:nowrap;min-height:44px;padding:6px 11px}
  .forum-page .forum-boards a svg{display:none}
  .forum-page .board-toggle{display:block;font-size:13px;margin-bottom:4px}
- .forum-page .forum-search{margin:4px 0 10px}
+ .forum-page .forum-search{margin:4px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .forum-page .forum-search input[type=search]{grid-row:1;grid-column:1/-1;width:100%}
+ .forum-page .forum-search:has([data-forum-reset]:not([hidden])) input[type=search]{grid-column:1}
+ .forum-page [data-forum-reset]{grid-row:1;grid-column:2}
+ .forum-page .forum-search select{grid-row:2;grid-column:1;width:100%;min-width:0}
+ .forum-page [data-forum-post]{grid-row:2;grid-column:2}
+ .forum-page .forum-scope{grid-column:1/-1}
+ .forum-page .open-discussion{min-height:44px;box-sizing:border-box}
+ .forum-page .forum-inbox{margin-bottom:5px}
+ .forum-page .forum-readers{gap:0 10px}
+ .forum-page .forum-readers a{flex-basis:8rem}
+ .forum-page .forum-search input,.forum-page .forum-search select{padding-inline:8px}
  .forum-page .forum-picks{margin-block:14px}
  .forum-page .forum-picks h2,.forum-page .community-heading h2{font-size:18px;margin-bottom:6px}
  .forum-page .forum-picks article{padding:11px 0}
@@ -451,3 +478,8 @@ input[type="password"]::-ms-reveal {
  .community .edit-logout button{max-width:100%;white-space:normal}
 }
 @media(max-height:460px){.community [data-community-writing]{position:static}}
+@media(max-width:650px),(max-height:460px){
+ .community [data-community-compose] :is(input,textarea,select){scroll-margin-bottom:105px}
+ .community [data-community-compose] textarea{max-height:38dvh;min-height:4.5em}
+ .forum-page .forum-suggestions a{padding-block:7px}
+}

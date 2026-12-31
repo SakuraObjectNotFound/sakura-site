@@ -2,7 +2,9 @@ import { guardEdits, editBuffer } from './edit-buffer';
 import { threadUpdates } from './thread-updates';
 import { staffAssistant } from './staff-assistant';
 import { composerDrafts } from './composer-drafts';
-import { backToList, directory, rememberList, type Filters } from './forum-directory';
+import { backToList, boardLinks, directory, rememberList, topicPage, normalizeTerm, type Filters } from './forum-directory';
+import { handOffSearch, readSearch } from '../scripts/search-state';
+import { replyInbox } from './reply-inbox';
 import { updateWarning } from './leave-guard';
 import { reportTools, reviewReport } from './reports';
 import { communityCopy } from './copy';
@@ -23,6 +25,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   const topicParam = query.get('topic') ?? '';
   const forumTopic = /^[0-9a-f]{32}$/.test(topicParam) ? topicParam : '';
   const articleKey = root.dataset.thread;
+  const searchTerm = articleKey ? '' : readSearch().query;
   // Read the current edition's rendered selections. Only a known selection can open an article thread.
   const picks = document.querySelector<HTMLElement>('[data-forum-picks]');
   const cards = Array.from(picks?.querySelectorAll<HTMLElement>('[data-pick]') ?? []);
@@ -40,12 +43,14 @@ export function startCommunity(root: HTMLElement, opened = false) {
   const zh = lang==='zh';
   const tr = (a:string,b:string) => zh?a:b;
   const filters: Filters = {
-    q: (query.get('q') || '').trim().slice(0,100),
+    q: searchTerm.trim().slice(0,100),
     view: ['active','waiting','solved'].includes(query.get('view') || '') ? query.get('view')! : 'new',
     scope: query.get('scope')==='topics'?'topics':'all',
   };
   if(picks) picks.hidden=Boolean(key || invalid);
   const endpoint = key ? 'posts/' + encodeURIComponent(key) : 'topics';
+  const inbox = articleKey ? undefined : replyInbox(lang,cards);
+  const preview = document.querySelector<HTMLElement>('[data-reader-preview]');
   const draftScope = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
   const compose = find<HTMLFormElement>('compose');
@@ -118,7 +123,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
       if (board) target.searchParams.set('board', board);
       if (pick) target.searchParams.set('discuss', pick.dataset.pick!);
       if (forumTopic) target.searchParams.set('topic', forumTopic);
-      for (const name of ['at','origin','shown','view','q','post','scope','depth']) {
+      for (const name of ['at','origin','shown','view','post','scope','depth']) {
         const value=query.get(name);
         if(value)target.searchParams.set(name,value);
       }
@@ -126,6 +131,10 @@ export function startCommunity(root: HTMLElement, opened = false) {
       if (pick || forumTopic) target.hash = 'community';
       switcher.href = target.href;
     }
+    handOffSearch('a[data-language-switch], [data-forum-board], [data-pick] h3 a, .discuss-link, .forum-hit, [data-community-list] [data-post-id] > a, [data-reader-preview] a, [data-search-return], [data-wide-search]',
+      ()=>({query:filters.q}),
+      ()=>!filters.q || window.confirm(tr('浏览器无法传递搜索词。丢弃关键词并继续？','Your browser cannot carry the search. Continue without the keywords?')));
+    if(key || invalid)boardLinks(lang,filters);
   }
 
   const notice=find('notice');
@@ -155,6 +164,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   }
   const topLink = document.querySelector<HTMLAnchorElement>('header [data-view-messages]');
   if(topLink && (invalid || key)){
+    topLink.setAttribute('data-search-return','');
     topLink.href = backToList(lang,board,query);
     topLink.textContent = tr('返回刚才的列表','Back to list');
     topLink.removeAttribute('data-view-messages');
@@ -162,7 +172,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   if(pick || forumTopic) {
     home.href=forumHref(lang,board);
     home.textContent=board?tr('查看'+boardName(board)+'板块','Browse '+boardName(board)):tr('全部话题','All topics');
-    if (topLink && query.get('origin')!=='all' && !query.has('q') && !query.has('view')) {
+    if (topLink && query.get('origin')!=='all' && !filters.q && !query.has('view')) {
       home.href=forumHref(lang);
       home.textContent=tr('查看全部话题','Browse all topics');
       if(!query.has('at'))topLink.textContent=board ? tr('查看'+boardName(board)+'板块','Browse '+boardName(board)) : tr('查看全部话题','All topics');
@@ -180,6 +190,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
     syncActions();
   }
   const alerts=threadUpdates(root,key,endpoint,()=>loaded && !isClosed(),closeDiscussion,entries=>{
+    if(!rows.length && entries.length)status.textContent='';
     const ids=new Set(entries.map(e=>e.id));
     const previous=[...incoming.querySelectorAll<HTMLElement>('[data-post-id]')].reverse();
     list.prepend(...previous);
@@ -214,6 +225,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
       clearEditDialog();
       document.dispatchEvent(new Event('forum:identity'));
       drafts.identity(user);
+      inbox?.(user?.member);
       find('posted').replaceChildren();find('posted').hidden=true;
       void checkAssistant();
       if(old!==user?.member) alerts.identity(user?.member);
@@ -561,19 +573,40 @@ export function startCommunity(root: HTMLElement, opened = false) {
       link.href=other.href;
     });
   }
-  async function jump(id:number) {
-    if(!focusMessage(id)) {
-      if(dirtyEdit()){
-        window.open(messageLink(id),'_blank','noopener');return;
-      }
-      focusId=id;
-      await populate();
+  function jump(id:number) {
+    const here=focusMessage(id);
+    if(!here && dirtyEdit()){
+      window.open(messageLink(id),'_blank','noopener');return;
     }
+    focusId=id;
+    inspecting=true;
+    latest.hidden=false;
     setLink(id);
+    // A newer jump supersedes any unfinished lookup, even if already in the DOM.
+    if(!here)void populate();
+    else if(more.disabled && loaded){
+      ++loadVersion;
+      more.disabled=false;
+      status.textContent='';
+    }
   }
 
 
 
+  function showReaderTopics() {
+    if(!preview || !topLink || key || invalid)return;
+    const total=rows.length+(before?'+':'');
+    topLink.textContent=tr('读者主题','Reader topics')+' · '+total;
+    preview.replaceChildren();
+    const first=list.querySelector<HTMLAnchorElement>('[data-post-id] > a');
+    preview.hidden=!first;
+    if(!first)return;
+    const label=filters.q ? tr('匹配的读者主题','Matching reader topic') :
+      filters.view==='waiting'?tr('等你回答','No replies yet'):
+      filters.view==='solved'?tr('已解决','Solved'):
+      filters.view==='active'?tr('读者动态','Reader activity'):tr('读者新帖','Latest topic');
+    preview.append(element('strong',label),first.cloneNode(true));
+  }
   async function populate(append=false) {
     if(invalid)return;
     const version=++loadVersion;
@@ -590,7 +623,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
       }
       if(append && before)params.set('before',String(before));
       if(!append && focusId && key)params.set('focus',String(focusId));
-      const page=await api<Listing>(endpoint+(params.size?'?'+params:''));
+      const page=await topicPage<Listing>(endpoint,params);
       if(version!==loadVersion)return;
       const at=new URLSearchParams(location.search).get('at');
       const target=!key && at?.startsWith('reader-')?Number(at.slice(7)):0;
@@ -598,7 +631,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
         const depth=Math.min(240,Math.max(48,Number(query.get('depth'))||0));
         while(page.before && page.items.length<depth && !page.items.some(e=>e.id===target)) {
           params.set('before',String(page.before));
-          const next=await api<Listing>(endpoint+'?'+params);
+          const next=await topicPage<Listing>(endpoint,params);
           if(version!==loadVersion)return;
           page.items.push(...next.items);
           page.before=next.before;
@@ -623,10 +656,13 @@ export function startCommunity(root: HTMLElement, opened = false) {
         if(inspecting){
           setLink(focusId);
           notice.textContent=page.focus ? '' : tr('这条留言已删除或不可用。','This message was deleted or is unavailable.');
-          if(page.focus)requestAnimationFrame(()=>focusMessage(focusId));
+          const targetId=focusId;
+          if(page.focus)requestAnimationFrame(()=>{
+            if(version===loadVersion && targetId===focusId)focusMessage(targetId);
+          });
         }
         if(target>0)requestAnimationFrame(()=>{
-          if(!focusMessage(target) && rows.length){
+          if(version===loadVersion && !focusMessage(target) && rows.length){
             const neighbor=rows.reduce((a,b)=>Math.abs(a.id-target)<Math.abs(b.id-target)?a:b);
             focusMessage(neighbor.id);
             notice.textContent=tr('原主题不在当前结果中，已定位到附近。','The topic is no longer in these results. Showing a nearby topic.');
@@ -644,6 +680,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
           if(rows.length>24)url.searchParams.set('depth',String(rows.length));
           link.href=url.href;
         }
+        showReaderTopics();
       }
       const resume=find('resume');
       resume.replaceChildren();resume.hidden=true;
@@ -654,14 +691,15 @@ export function startCommunity(root: HTMLElement, opened = false) {
       }
     } catch(error) {
       if(version!==loadVersion)return;
-      if(error instanceof RequestError && error.code==='missing' && !append){
+      const missing=error instanceof RequestError && error.code==='missing';
+      if(key && missing && !append){
         missingThread=true;
         activeTopic=undefined;
         rows=[];
         render();
         more.hidden=true;
       }
-      status.textContent=errorText(error,text);
+      status.textContent=missing && !key ? text.unavailable : errorText(error,text);
       retryAppend=append;
       retry.hidden=false;
       if(!append)loaded=false;
@@ -678,15 +716,29 @@ export function startCommunity(root: HTMLElement, opened = false) {
       input.scrollIntoView({block:'center'});
     });
   }
-  function refreshDirectory(){
+  function refreshDirectory(pending=false){
+    if(pending){
+      ++loadVersion;
+      before=null;
+      rows=[];
+      list.replaceChildren();
+      more.hidden=retry.hidden=true;
+      if(preview)preview.hidden=true;
+      if(topLink)topLink.textContent=tr('读者主题','Reader topics');
+      status.textContent=text.loading;
+      return;
+    }
     if(requested)void populate();
     else openDiscussion();
   }
   if(picks && !key && !invalid)directory(lang,board,picks,cards,filters,refreshDirectory,scrollToForm);
   render();
-  if(!invalid && (opened || forumTopic || pick || (!articleKey && (location.hash==='#community'||query.get('at')?.startsWith('reader-')||filters.q||filters.view!=='new'))))openDiscussion();
+  if(!invalid && (opened || !articleKey))openDiscussion();
   document.querySelectorAll<HTMLElement>('[data-view-messages]').forEach(link=>link.addEventListener('click',openDiscussion));
   watchAccount(setUser);
+  if(inbox)window.addEventListener('pageshow',event=>{
+    if(event.persisted)void refreshAccount(true).then(()=>inbox(user?.member));
+  });
   root.addEventListener('community:signed-in',()=>{
     openDiscussion();
     if(!isClosed())body.focus();
@@ -695,7 +747,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   latest.onclick=()=>{
     if(root.querySelector('[data-edit-dirty=true]')){notice.textContent=tr('请先保存或取消修改。','Save or cancel your edits first.');return}
     focusId=0;setLink(0);notice.textContent='';
-    void populate().then(()=>list.scrollIntoView({block:'start'}));
+    void populate().then(()=>{if(!focusId)list.scrollIntoView({block:'start'})});
   };
   compose.addEventListener('submit',async event=>{
     event.preventDefault();
@@ -708,6 +760,8 @@ export function startCommunity(root: HTMLElement, opened = false) {
     try {
       const result=await api<{key?:string;board?:string;id?:number}>(endpoint,{...current,member});
       if(member!==user?.member)return;
+      if(!Number.isSafeInteger(result.id) || !result.id || result.id<1 ||
+        (!key && !/^forum:[0-9a-f]{32}$/.test(result.key || '')))throw new RequestError('submission_removed');
       drafts.cleared(current.submission);
       feedback.textContent=drafts.snapshot().body ? tr('上一份已发布，新稿仍在编辑。','Previous message posted. Your new draft is still here.') : text.published;
       if(!key && result.key) {
@@ -716,7 +770,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
         link.textContent=tr('查看新主题','View new topic')+' →';
         const posted=find('posted');
         const outside=(board && result.board!==board) || filters.view==='solved' || (filters.q &&
-          ![current.title,current.body].some(v=>v.toLowerCase().includes(filters.q.toLowerCase())));
+          ![current.title,current.body].some(v=>normalizeTerm(v).includes(normalizeTerm(filters.q))));
         posted.hidden=false;
         posted.replaceChildren(tr('已发到','Posted to ')+(boardName(result.board)||'')+(zh?'。':'. '),link);
         if(outside) {
@@ -761,8 +815,14 @@ export function startCommunity(root: HTMLElement, opened = false) {
           feedback.textContent=tr('上文已变，尚未发布。请核对后重新发送。','Original changed. Nothing was sent. Review it before posting again.');
           await drafts.restoreParent(current.parent);
         }
-        if(error.code==='missing' && current.parent)drafts.missing();
-      } else if(current.submission===drafts.snapshot().submission)drafts.uncertain();
+        if(error.code==='missing' && current.parent && drafts.snapshot().parent===current.parent)drafts.missing();
+        if(error.code==='submission_removed')feedback.textContent=tr('上次提交的发言已删除或无法核实，草稿仍在。请核对后修改再发。','The original post was deleted or could not be verified. Your draft is here. Check it before editing and resending.');
+        if(error.code==='submission_changed')feedback.textContent=tr('已发布内容和这次提交不同，草稿仍在。请先核对原帖。','The published version differs from this submission. Check it first. Your draft is still here.');
+      }
+      if((!(error instanceof RequestError) || error.code==='unavailable') && current.submission===drafts.snapshot().submission){
+        feedback.textContent='';
+        drafts.uncertain();
+      }
     } finally {sending=false;syncActions()}
   });
 

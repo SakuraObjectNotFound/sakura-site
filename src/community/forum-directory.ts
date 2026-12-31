@@ -1,13 +1,30 @@
 import { api } from './account';
 import { forumHref } from './boards';
+import { saveSearch } from '../scripts/search-state';
 
 type Activity = { replies: number; last_at: number; readers?: number; returning_readers?:number; first_reply?:number };
 type Match = { id:number; excerpt:string };
 export type Filters = { q: string; view: string; scope:'all'|'topics' };
 
+export const normalizeTerm=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+
+export function topicPage<T>(endpoint:string, params:URLSearchParams) {
+  if(endpoint==='topics' && params.has('q'))return api<T>('topics/search',Object.fromEntries(params));
+  return api<T>(endpoint+(params.size?'?'+params:''));
+}
+
+export function boardLinks(lang:'zh'|'en', filters:Filters) {
+  for(const link of document.querySelectorAll<HTMLAnchorElement>('[data-forum-board]')) {
+    const url = new URL(forumHref(lang,link.dataset.forumBoard),location.origin);
+    if(filters.q && filters.scope==='topics')url.searchParams.set('scope','topics');
+    if(filters.view!=='new')url.searchParams.set('view',filters.view);
+    link.href=url.href;
+  }
+}
+
 export function backToList(lang: 'zh'|'en', board: string, params: URLSearchParams) {
   const path = new URL(forumHref(lang, params.get('origin') === 'all' ? '' : board), location.origin);
-  for (const name of ['q','view','shown','at','scope','depth']) {
+  for (const name of ['view','shown','at','scope','depth']) {
     const value = params.get(name);
     if (value) path.searchParams.set(name, value);
   }
@@ -16,7 +33,8 @@ export function backToList(lang: 'zh'|'en', board: string, params: URLSearchPara
 
 export function rememberList(url: URL, anchor: string, board: string) {
   const params = new URLSearchParams(location.search);
-  for (const name of ['q','view','shown','scope']) {
+  url.searchParams.delete('q');
+  for (const name of ['view','shown','scope']) {
     const value = params.get(name);
     if (value) url.searchParams.set(name, value);
     else url.searchParams.delete(name);
@@ -27,7 +45,7 @@ export function rememberList(url: URL, anchor: string, board: string) {
 }
 
 export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, cards: HTMLElement[],
-  filters: Filters, refresh: () => void, write: () => void) {
+  filters: Filters, refresh: (pending?:boolean) => void, write: () => void) {
   const zh = lang === 'zh';
   const tools = document.querySelector<HTMLElement>('[data-forum-search]')!;
   const query = tools.querySelector<HTMLInputElement>('input[type=search]')!;
@@ -68,6 +86,7 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
   const next = batches.querySelector<HTMLButtonElement>('[data-forum-next]')!;
   const less = batches.querySelector<HTMLButtonElement>('[data-forum-less]')!;
   const status = picks.querySelector<HTMLElement>('[data-pick-status]')!;
+  const suggestions = picks.querySelector<HTMLElement>('[data-forum-suggestions]')!;
   const params = new URLSearchParams(location.search);
   const anchor = params.get('at');
   const batch = 5;
@@ -76,7 +95,7 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
   const matching = cards.filter(card => !board || card.dataset.board === board);
   let matches:Record<string,Match>={};
   let generation=0;
-  const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+  const normalize=normalizeTerm;
   const names = new Map(matching.map(c => [c, {
     primary:normalize([c.querySelector('h3')?.textContent,c.querySelector('p')?.textContent,
       c.querySelector('[data-pick-source]')?.textContent].join(' ')),
@@ -120,23 +139,17 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
     const visibleSet = new Set(visible.slice(0, shown));
     const filtered = Boolean(filters.q || filters.view !== 'new');
     const current = new URL(location.href);
-    for (const [key,value] of Object.entries({ q:filters.q, view:filters.view==='new'?'':filters.view, scope:filters.scope==='topics' && filters.q?'topics':'', shown:shown>batch?String(shown):'' })) {
+    for (const [key,value] of Object.entries({ view:filters.view==='new'?'':filters.view, scope:filters.scope==='topics' && filters.q?'topics':'', shown:shown>batch?String(shown):'' })) {
       if (value) current.searchParams.set(key,value);
       else current.searchParams.delete(key);
     }
-    history.replaceState(history.state,'',current);
+    saveSearch({query:filters.q},current);
     for (const toggle of switches) {
       const url = new URL(toggle.href);
       url.search = current.search;
       toggle.href = url.href;
     }
-    document.querySelectorAll<HTMLAnchorElement>('[data-forum-board]').forEach(link => {
-      const url = new URL(forumHref(lang, link.dataset.forumBoard),location.origin);
-      if (filters.q) url.searchParams.set('q', filters.q);
-      if (filters.q && filters.scope==='topics') url.searchParams.set('scope','topics');
-      if (filters.view!=='new') url.searchParams.set('view', filters.view);
-      link.href = url.href;
-    });
+    boardLinks(lang,filters);
     for (const card of matching) {
       card.hidden = !visibleSet.has(card);
       const stats = info(card);
@@ -144,6 +157,9 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
       label.hidden = !activity;
       label.textContent = stats ? (zh ? stats.replies+' 条回复 · ' : stats.replies+(stats.replies===1?' reply · ':' replies · '))+
         date.format(stats.last_at*1000) : (zh?'还没有读者发言':'No reader replies yet');
+      label.removeAttribute('title');
+      const join=card.querySelector<HTMLAnchorElement>('.discuss-link')!;
+      join.textContent=activity && !stats ? (zh?'写第一条回复 →':'Be first to reply →') : (zh?'进入讨论 →':'Join discussion →');
       if(stats && stats.readers!==undefined) {
         label.textContent += stats.readers
           ? (zh?' · '+stats.readers+' 位读者':' · '+stats.readers+(stats.readers===1?' reader':' readers'))
@@ -168,12 +184,48 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
     const order = [...visible, ...matching.filter(card => !visible.includes(card))];
     if (order.some((el,i) => list.children[i]!==el)) list.replaceChildren(...order);
     reset.hidden = !filtered;
-    status.hidden=!filtered || countUnknown;
+    const searching=Boolean(search && filters.scope==='all' && !feedback.hidden && retry.hidden);
+    status.hidden=!filtered || countUnknown || (searching && !visible.length && filters.view!=='solved');
     status.textContent = filters.view==='solved'
-      ? (zh?'已解决的技术求助列在下方。':'Solved technical questions are listed below.')
+      ? (zh?'这里仅显示提问者已采纳答案的读者主题。':'Only reader topics with an accepted answer appear here.')
       : filters.view==='active' && !visible.length
-        ? (zh?'暂无符合条件的选题回复。可切换到编辑精选参与讨论。':'No recent replies here. Try the editor’s picks.')
-        : (zh?'匹配 '+visible.length+' 个选题，读者主题见下方。':visible.length+' matching picks. Reader topics are below.');
+        ? (zh?'暂无符合条件的选题回复。':'No replies on matching picks yet.')
+        : (zh?'匹配 '+visible.length+' 个选题。':visible.length+(visible.length===1?' matching pick.':' matching picks.'));
+    suggestions.replaceChildren();
+    if(!visible.length && !status.hidden && filters.view!=='solved'){
+      if(search && board) {
+        const all=new URL(forumHref(lang),location.origin);
+        all.search=current.search;
+        all.searchParams.delete('board');
+        const link=document.createElement('a');
+        link.textContent=zh?'在全部板块搜索':'Search all boards';
+        link.href=all.href;
+        link.dataset.wideSearch='';
+        suggestions.append(link);
+      }
+      if(!search && filters.view==='active') {
+        const examples=matching.filter(c=>c.querySelector('template'));
+        const choices=examples.length?examples:matching;
+        const prompt=document.createElement('strong');
+        prompt.textContent=zh?'从一个问题开始':'Start with a question';
+        suggestions.append(prompt);
+        for(const card of choices.slice(0,3)) {
+          const link=card.querySelector<HTMLAnchorElement>('h3 a')!.cloneNode(true) as HTMLAnchorElement;
+          // The suggested item is outside the filtered results.
+          const url=new URL(link.href);
+          url.searchParams.delete('at');
+          link.href=url.href;
+          suggestions.append(link);
+        }
+      } else if(search || filters.view==='waiting'){
+        const clear=document.createElement('button');
+        clear.type='button';
+        clear.textContent=zh?'查看全部选题':'Browse all picks';
+        clear.onclick=()=>reset.click();
+        suggestions.append(clear);
+      }
+    }
+    suggestions.hidden=!suggestions.childElementCount;
     next.hidden = visible.length <= shown;
     less.hidden = shown <= batch;
     batches.hidden = next.hidden && less.hidden;
@@ -190,17 +242,26 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
     filters.scope=include.checked?'all':'topics';
     matches={};
     generation++;
+    refresh(true);
+    if(filters.q && filters.scope==='all'){
+      retry.hidden=true;
+      feedback.hidden=false;
+      feedback.textContent=zh?'正在检索公开回复…':'Searching public replies…';
+    }
     if(!filters.q){include.checked=true;filters.scope='all'}
     shown = batch;
     const url = new URL(location.href);
-    url.searchParams.delete('at');
+    for(const key of ['at','depth','post'])url.searchParams.delete(key);
     history.replaceState(history.state,'',url);
     draw();
     const run=()=>{refresh();void loadStats()};
     if (immediate) run();
     else timer = window.setTimeout(run, 300);
   }
-  query.addEventListener('input', () => change(false));
+  let composing=false;
+  query.addEventListener('compositionstart',()=>{composing=true;clearTimeout(timer)});
+  query.addEventListener('compositionend',()=>{composing=false;change(false)});
+  query.addEventListener('input', e=>{if(!composing && !(e as InputEvent).isComposing)change(false)});
   query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)change(true)});
   view.addEventListener('change', () => change(true));
   include.addEventListener('change',()=>change(true));
@@ -226,12 +287,13 @@ export function directory(lang: 'zh'|'en', board: string, picks: HTMLElement, ca
     const current=++generation;
     retry.hidden=true;
     const searching=filters.q && filters.scope==='all';
-    const url='topics?threads='+encodeURIComponent(keys)+(searching?'&q='+encodeURIComponent(filters.q):'');
+    const params=new URLSearchParams({threads:keys});
+    if(searching)params.set('q',filters.q);
     feedback.hidden=Boolean(activity && !searching);
     feedback.textContent=searching?(zh?'正在检索公开回复…':'Searching public replies…'):
       (zh?'正在核对回复数…':'Checking reply counts…');
     try {
-      const result=await api<{counts:Record<string,Activity>;matches?:Record<string,Match>}>(url);
+      const result=await topicPage<{counts:Record<string,Activity>;matches?:Record<string,Match>}>('topics',params);
       if(current!==generation)return;
       if(!result.counts)throw new Error('counts');
       activity=result.counts;

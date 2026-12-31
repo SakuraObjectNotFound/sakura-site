@@ -48,6 +48,15 @@ export function composerDrafts(root: HTMLElement, scope: string, endpoint: strin
     b.type='button'; b.textContent=label; b.onclick=run;
     return b;
   }
+  const keep = button(t('保留本页版本','Keep this version'),()=>{
+    if (!book || !volatile || !text()) return;
+    // Keeping an unchanged draft must not invalidate a pending post receipt.
+    volatile=!book.save(snapshot());
+    state();
+    variants();
+  });
+  keep.hidden=true;
+  get('copy-draft').before(keep);
   function showPending() {
     pending.replaceChildren();
     pending.hidden=!pendingGuest;
@@ -104,6 +113,7 @@ export function composerDrafts(root: HTMLElement, scope: string, endpoint: strin
     get('guest-warning').hidden = Boolean(member);
     get('conditions').hidden = Boolean(member);
     carry.hidden = Boolean(member);
+    keep.hidden = !member || !volatile || !hasText || Boolean(book?.disabled);
     note.textContent = message || (member && hasText ? (volatile
       ? (book?.disabled ? t('草稿保存已关闭，仅留在本页。','Saving is off. This draft stays on this page.')
         : t('草稿未能保存，请先复制再离开。','Draft could not be saved. Copy it before leaving.'))
@@ -149,10 +159,12 @@ export function composerDrafts(root: HTMLElement, scope: string, endpoint: strin
     return { ...draft, title:title.value, body:body.value, board:select.value };
   }
   function save(separate=false) {
+    const slot=book?.selected;
     draft = {...snapshot(), submission:crypto.randomUUID()};
     copied=copyStatus.textContent=feedback.textContent='';
     volatile=Boolean(book && !book.save(draft,separate));
     state();
+    if(slot!==book?.selected || !text()) variants();
   }
   function target(entry?:Entry) {
     parentReady=true;
@@ -330,14 +342,21 @@ export function composerDrafts(root: HTMLElement, scope: string, endpoint: strin
     requestAnimationFrame(()=>{body.focus();body.scrollIntoView({block:'center'})});
   });
   window.addEventListener('storage',event=>{
-    if(!member)return;
-    if(event.key===null || event.key==='community-drafts-disabled' || event.key?.startsWith(savedKey(activeScope)) || (!thread && boardScopes.some(k=>event.key?.startsWith(savedKey(k))))) {
-      if(text() && (!event.newValue || event.key==='community-drafts-disabled')) {
-        volatile = !book?.versions().some(item=>item.draft.submission===draft.submission);
-        state();
-      }
-      variants();
+    if(!member || !book)return;
+    const key=event.key;
+    const settings=key===null || key==='community-drafts-disabled';
+    const belongs=(scope:string)=>key===savedKey(scope) || key?.startsWith(savedKey(scope)+':version:');
+    if(!settings && !belongs(activeScope) && (thread || !boardScopes.some(belongs)))return;
+    if(text() && (settings || key===book.selected)) {
+      const status=book.status(draft.submission);
+      volatile=status!=='saved';
+      state(status==='changed'
+        ? t('其他标签页已改写这份草稿。本页版本尚未保存。','Another tab changed this draft. This version is unsaved.')
+        : status==='cleared'
+          ? t('浏览器中的草稿已清除。文字仅留在本页。','This draft was cleared from the browser. Your text is only on this page.')
+          : '');
     }
+    variants();
   });
   return {
     identity, reply, missing, state, snapshot, restoreParent,

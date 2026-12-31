@@ -43,17 +43,29 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
   feedback.setAttribute('role', 'status');
   if (!removeOnly) controls.append(edit);
   controls.append(remove, feedback);
-  const version = { id: entry.id, revision: entry.revision, member };
+  const original = { id: entry.id, revision: entry.revision, member };
   const buffer = member && !removeOnly ? editBuffer(member) : undefined;
   edit.dataset.editEntry = String(entry.id);
+  // The moderation queue and the discussion can both show the same message.
+  const activeEditor=()=>document.querySelector<HTMLFormElement>('form[data-edit-for="'+entry.id+'"]');
+  function alreadyEditing() {
+    const active = activeEditor();
+    if (!active) return false;
+    const details = active.closest('details');
+    if (details) details.open = true;
+    active.querySelector('textarea')?.focus();
+    return true;
+  }
 
   remove.addEventListener('click', async () => {
-    if (!window.confirm(t.confirmDelete)) return;
+    if (alreadyEditing() || !window.confirm(t.confirmDelete)) return;
     edit.disabled = remove.disabled = true;
+    const pending=buffer?.get(entry.id);
     try {
-      await api('entry/delete', version);
-      buffer?.delete(entry.id);
+      await api('entry/delete', original);
+      if (pending===buffer?.get(entry.id)) buffer?.delete(entry.id);
       updateWarning();
+      if (!controls.isConnected) return;
       await changed(true);
     } catch (error) {
       feedback.textContent = errorText(error, t);
@@ -63,9 +75,13 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
   });
 
   edit.addEventListener('click', () => {
+    if (controls.isConnected && alreadyEditing()) return;
+    // Accepting a newer base applies only to this edit, never to delete or a later edit.
+    const version = { ...original };
     edit.hidden = remove.hidden = true;
     feedback.textContent = '';
     const form = document.createElement('form');
+    form.dataset.editFor = String(entry.id);
     form.noValidate = true;
     const title = document.createElement('input');
     if (entry.is_topic) {
@@ -98,14 +114,17 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
       updateWarning();
     }
     form.addEventListener('input',capture);
-    cancel.addEventListener('click', () => {
-      if (form.dataset.editDirty==='true' && !confirm(zh ? '放弃这次修改？' : 'Discard these edits?')) return;
+    function finish() {
       buffer?.delete(entry.id);
       form.remove();
       updateWarning();
       feedback.textContent = '';
       edit.hidden = remove.hidden = false;
       edit.focus();
+    }
+    cancel.addEventListener('click', () => {
+      if (form.dataset.editDirty==='true' && !confirm(zh ? '放弃这次修改？' : 'Discard these edits?')) return;
+      finish();
     });
     form.append(label, save, cancel);
     controls.insertBefore(form, feedback);
@@ -121,12 +140,18 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (save.disabled || !validatePost(entry.is_topic ? title : undefined, body, zh, feedback)) return;
+      if (version.revision===entry.revision && body.value.trim()===entry.body &&
+          (!entry.is_topic || title.value.trim()===entry.title)) {
+        finish();
+        return;
+      }
       save.disabled = cancel.disabled = true;
       title.readOnly = body.readOnly = true;
+      const pending=buffer?.get(entry.id);
       try {
         const result=await api<{edited:number}>('entry/edit', { ...version, title: title.value, body: body.value });
-        buffer?.delete(entry.id);
-        if (!form.isConnected) return;
+        if (pending===buffer?.get(entry.id)) buffer?.delete(entry.id);
+        if (!form.isConnected) { updateWarning();return }
         entry.edited=result.edited;
         form.dataset.editDirty = 'false';
         updateWarning();
@@ -166,6 +191,6 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
       }
     });
   });
-  if(buffer?.has(entry.id)) edit.click();
+  if(buffer?.has(entry.id) && (!entry.thread || !activeEditor())) edit.click();
   return controls;
 }

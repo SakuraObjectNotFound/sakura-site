@@ -12,20 +12,31 @@ export function threadUpdates(root:HTMLElement, key:string, endpoint:string, ena
   const more=get<HTMLButtonElement>('next-update'), resume=get<HTMLButtonElement>('return-update');
   const mute=get<HTMLButtonElement>('mute'), notice=get('notice');
   const body=get('compose').querySelector('textarea')!;
+  const hint=document.createElement('small');
+  hint.className='community-note';
+  hint.setAttribute('role','status');
+  get('updates').append(hint);
   let scope='', muted=false, cursor:number|undefined, version=0, count=0, busy=false;
-  let seen=new Set<number>(), batch:number[]=[];
+  let failed=false, batch:number[]=[];
+  const started=new Set<number>(), seen=new Set<number>();
   const point=()=> 'forum-read:'+scope;
   const mutedKey=()=> 'forum-muted:'+scope;
   function display() {
     const visible=enabled() && !muted;
     mute.setAttribute('aria-pressed',String(muted));
     mute.textContent=muted?t('开启本页提醒','Enable updates'):t('关闭本页提醒','Mute updates');
+    const message=muted?t('已暂停检查，开启后会补查新回复。','Checks paused. Enable updates to catch up.'):
+      !navigator.onLine?t('当前离线，联网后继续检查新回复。','Offline. Checks resume when you reconnect.'):
+      failed?t('暂时无法检查新回复，稍后自动重试。','Could not check for new replies. Retrying automatically.'):
+      t('浏览本页时约每分钟检查一次，不发邮件。','Checks about once a minute while this page is visible. No emails.');
+    if(hint.textContent!==message)hint.textContent=message;
     unread.hidden=mirror.hidden=!visible || !count;
-    unread.textContent=mirror.textContent=zh?count+' 条新回复':count+(count===1?' new reply':' new replies');
+    const label=zh?count+' 条新回复':count+(count===1?' new reply':' new replies');
+    if(unread.textContent!==label)unread.textContent=mirror.textContent=label;
     resume.hidden=!visible || area.hidden || count>0;
     writing.hidden=resume.hidden && mirror.hidden;
     const left=Math.max(0,count-batch.filter(id=>id>(cursor??0)).length);
-    more.textContent=left?t('本页已读，继续看 '+left+' 条','Mark page read and continue · '+left+' left'):
+    more.textContent=!muted && left?t('本页已读，继续看 '+left+' 条','Mark page read and continue · '+left+' left'):
       t('已读完本页','Mark page read');
   }
   function advance(id:number) {
@@ -41,14 +52,19 @@ export function threadUpdates(root:HTMLElement, key:string, endpoint:string, ena
     }
     display();
   }
+  // Jumping past a long message can expose its last line without ever showing its start.
   const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
-    for(const item of entries)if(item.isIntersecting && incoming.contains(item.target) && !document.hidden)
-      seen.add(Number((item.target as HTMLElement).dataset.end));
+    if(document.hidden)return;
+    for(const item of entries)if(item.isIntersecting && incoming.contains(item.target)) {
+      const {start,end}=(item.target as HTMLElement).dataset;
+      if(start)started.add(Number(start));
+      if(end && started.has(Number(end)))seen.add(Number(end));
+    }
     readVisible();
   },{rootMargin:'-60px 0px 0px 0px'});
   function reset() {
-    version++;busy=false;
-    observer?.disconnect();seen.clear();batch=[];
+    version++;busy=failed=false;
+    observer?.disconnect();started.clear();seen.clear();batch=[];
     incoming.replaceChildren();area.hidden=true;more.disabled=false;
     display();
   }
@@ -71,16 +87,18 @@ export function threadUpdates(root:HTMLElement, key:string, endpoint:string, ena
     if(latest>(cursor??0))void check();
   }
   async function check() {
-    if(!key || !enabled() || cursor===undefined || busy || document.hidden || !navigator.onLine)return;
+    if(!key || muted || !enabled() || cursor===undefined || busy || document.hidden || !navigator.onLine)return;
     const id=version, since=cursor;
     busy=true;
     try {
       const r=await api<{new:number;closed:boolean}>(endpoint+'?after='+since+'&others=1');
       if(id!==version || since!==cursor || !enabled())return;
       if(r.closed){close(false);return}
-      count=r.new||0;display();
+      failed=false;count=r.new||0;display();
     }catch(e){
-      if(id===version && e instanceof RequestError && e.code==='missing')close(true);
+      if(id!==version || since!==cursor || !enabled())return;
+      if(e instanceof RequestError && e.code==='missing')close(true);
+      else {failed=true;display()}
     }finally{ if(id===version)busy=false }
   }
   function locate(){
@@ -90,56 +108,76 @@ export function threadUpdates(root:HTMLElement, key:string, endpoint:string, ena
     target?.scrollIntoView({block:'start'});
   }
   async function open() {
-    if(cursor===undefined || !enabled() || more.disabled)return;
+    if(cursor===undefined || muted || !enabled() || more.disabled)return;
     if(batch.some(id=>id>cursor!)){locate();return}
     if(incoming.querySelector('[data-edit-dirty=true]')){
       notice.textContent=t('请先保存或取消修改。','Save or cancel edits first.');return;
     }
     const generation=++version;
+    const origin=document.activeElement;
     busy=true;more.disabled=true;
     try{
       const result=await api<{items:Entry[];more:boolean;closed:boolean}>(endpoint+'?after='+cursor+'&batch=1&others=1');
-      if(generation!==version || !enabled())return;
+      if(generation!==version || !enabled() || document.hidden)return;
       if(result.closed){close(false);return}
+      // A slow response must not take focus back from someone who resumed writing.
+      if(origin!==document.activeElement && document.activeElement?.closest('form'))return;
+      failed=false;
       if(!result.items.length){count=0;display();return}
-      observer?.disconnect();seen.clear();
+      observer?.disconnect();started.clear();seen.clear();
       batch=result.items.map(x=>x.id);
       count=result.more?Math.max(count,batch.length+1):batch.length;
       render(result.items);
       area.hidden=false;
       for(const entry of incoming.querySelectorAll<HTMLElement>('[data-post-id]')){
-        const end=document.createElement('span');
+        const start=document.createElement('span'), end=document.createElement('span');
+        start.dataset.start=entry.dataset.postId;
         end.dataset.end=entry.dataset.postId;
-        end.style.display='block';end.style.height='1px';
-        entry.append(end);observer?.observe(end);
+        start.style.display=end.style.display='block';
+        start.style.height=end.style.height='1px';
+        entry.prepend(start);entry.append(end);
+        observer?.observe(start);observer?.observe(end);
       }
       display();locate();
-    }catch{
+    }catch(e){
+      if(generation!==version || !enabled())return;
+      if(e instanceof RequestError && e.code==='missing'){close(true);return}
       notice.textContent=t('加载新回复失败，未读位置已保留。请重试。','Could not load new replies. Your place is saved. Try again.');
     }finally{if(generation===version){busy=more.disabled=false}}
   }
   unread.onclick=mirror.onclick=()=>void open();
   more.onclick=()=>{
-    seen=new Set(batch);readVisible();
-    if(count)void open();else get<HTMLButtonElement>('to-editor').focus();
+    for(const id of batch)seen.add(id);
+    readVisible();
+    if(count && !muted)void open();else get<HTMLButtonElement>('to-editor').focus();
   };
   get('to-editor').onclick=()=>{
     body.focus({preventScroll:true});
     body.scrollIntoView({block:'center'});
   };
   resume.onclick=locate;
-  mute.onclick=()=>{
-    muted=!muted;
-    try { localStorage.setItem(mutedKey(),muted?'1':'0') } catch {}
+  function setMuted(next:boolean){
+    if(muted===next)return;
+    muted=next;
+    version++;busy=more.disabled=false;
     display();
     if(!muted)void check();
+  }
+  mute.onclick=()=>{
+    setMuted(!muted);
+    try { localStorage.setItem(mutedKey(),muted?'1':'0') } catch {}
   };
   identity();
   if(key) {
+    unread.setAttribute('aria-live','polite');
+    window.addEventListener('storage',event=>{
+      if(event.key===mutedKey())setMuted(event.newValue==='1');
+    });
     document.addEventListener('visibilitychange',()=>void check());
     window.addEventListener('focus',()=>void check());
-    window.addEventListener('online',()=>void check());
-    window.setInterval(()=>{if(!muted)void check()},60000);
+    window.addEventListener('offline',display);
+    window.addEventListener('online',()=>{display();void check()});
+    window.setInterval(()=>void check(),60000);
   }
   return {identity,ready,reset};
 }

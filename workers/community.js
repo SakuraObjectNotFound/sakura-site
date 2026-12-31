@@ -45,6 +45,8 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
     return json(400, 'invalid');
   }
   const assistantAdmin = path === 'admin/sakura';
+  const forumSearch = path === 'topics/search';
+  if (forumSearch && request.method !== 'POST') return json(405, 'method');
   const assistant = path === 'assistant';
   const offline = () => Response.json({ available: false }, { headers: { 'Cache-Control': 'no-store' } });
   if (assistant && env.SEARCH_AI === 'off') return offline();
@@ -52,7 +54,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   const adminWrite = /^admin\/(?:access|revoke)$/.test(path);
   if ((adminRead && request.method !== 'GET') || (adminWrite && request.method !== 'POST')) return json(405, 'method');
   const readerRoute = /^reader(?:\/(?:topic|bookmark|tracking|clear|time))?$/.test(path);
-  if (!assistantAdmin && !route.test(path) && !readerRoute && !adminRead && !adminWrite) return json(404, 'missing');
+  if (!assistantAdmin && !forumSearch && !route.test(path) && !readerRoute && !adminRead && !adminWrite) return json(404, 'missing');
   if (readerRoute && ((path === 'reader') !== (request.method === 'GET'))) return json(405, 'method');
 
   if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
@@ -105,7 +107,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
     }
 
-    const upstream = await fetchOrigin(new URL('/' + path + (assistant ? '' : url.search), origin), {
+    const upstream = await fetchOrigin(new URL('/' + path + (assistant || forumSearch ? '' : url.search), origin), {
       method: request.method,
       headers,
       body,

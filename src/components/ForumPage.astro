@@ -23,6 +23,14 @@ const more = discussions.filter(d => !featured.has(d));
       <p>{zh ? '按板块找话题，或从一篇文章开始讨论。' : 'Choose a board or start with an article.'}</p>
       <a class="open-discussion" href="#community" data-view-messages><Icon name="messages-square" size={17}/>{zh ? '看读者主题' : 'Reader topics'}</a>
     </header>
+    <details class="forum-inbox" data-forum-inbox hidden>
+      <summary>{zh?'回复我的':'Replies to me'}<span data-inbox-count></span></summary>
+      <div>
+        <p role="status" data-inbox-status></p>
+        <button type="button" data-inbox-refresh>{zh?'刷新':'Refresh'}</button>
+      </div>
+      <ol></ol>
+    </details>
     <nav class="forum-boards" aria-label={t.board}>
       <a href={forumHref(lang)} data-forum-board="" aria-current="page">
         <Icon name="blocks" size={17}/><strong>{t.allBoards}</strong>
@@ -36,9 +44,9 @@ const more = discussions.filter(d => !featured.has(d));
     <button type="button" class="board-toggle" data-board-toggle aria-expanded="false" aria-controls="forum-board-info" hidden>{zh?'板块说明':'About this board'}</button>
     <p id="forum-board-info" class="board-summary" data-board-summary hidden></p>
     <div class="forum-search" data-forum-search hidden>
-      <input type="search" maxlength="100" aria-label={zh ? '搜索论坛' : 'Search forum'} placeholder={zh ? '搜话题、原文和回复' : 'Search topics, sources and replies'} />
+      <input type="search" maxlength="100" enterkeyhint="search" autocomplete="off" aria-label={zh ? '搜索论坛' : 'Search forum'} placeholder={zh ? '搜话题、篇名和回复' : 'Search topics, titles and replies'} />
       <select aria-label={zh ? '话题排序和筛选' : 'Filter and sort topics'}>
-        <option value="new">{zh ? '精选与新帖' : 'Picks and new'}</option>
+        <option value="new">{zh ? '精选与新帖' : 'Picks & new'}</option>
         <option value="active">{zh ? '最近活动' : 'Recent activity'}</option>
         <option value="waiting">{zh ? '等你回答' : 'No replies'}</option>
         <option value="solved">{zh ? '已解决' : 'Solved'}</option>
@@ -47,10 +55,12 @@ const more = discussions.filter(d => !featured.has(d));
       <button type="button" data-forum-post>{zh ? '发起话题' : 'New topic'}</button>
       <label class="forum-scope" data-forum-scope hidden><input type="checkbox" checked/>{zh?'含公开回复':'Include public replies'}</label>
     </div>
+    <div class="forum-readers" data-reader-preview hidden></div>
     <section class="forum-picks" data-forum-picks>
       <h2 data-pick-heading>{zh ? '编辑精选' : 'Editor’s picks'}</h2>
       <p class="forum-note">{zh ? '站内选题。这里的回复也会出现在原文下。' : 'Editorial picks. Replies also appear under the original articles.'}</p>
       <p class="forum-note" data-pick-status role="status" hidden></p>
+      <div class="forum-suggestions" data-forum-suggestions hidden></div>
       <p class="forum-note" role="status" data-forum-counts hidden></p>
       <button type="button" data-forum-retry hidden>{zh?'重试加载回复统计':'Retry reply counts'}</button>
       <div class="forum-pick-list">

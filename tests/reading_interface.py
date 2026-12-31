@@ -950,7 +950,7 @@ class ReadingInterface(unittest.TestCase):
             if route.request.url.endswith("/session"):
                 return route.fulfill(json={"member": 7, "name": "Reader"})
             if route.request.method == "POST":
-                return route.fulfill(json={"published": True})
+                return route.fulfill(json={"published": True, "id": 17, "key": "reading:20-fathers-back"})
             return route.fulfill(json={"items": [], "before": None})
 
         second = context.new_page()
