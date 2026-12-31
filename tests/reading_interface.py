@@ -3,6 +3,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import unquote
 import os
 import re
 import unittest
@@ -825,6 +826,41 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".reported-reasons button").click()
         expect(page.locator("[data-community-review-status]")).to_contain_text("没有待处理")
         self.assertEqual(sent[-1], ("entry/resolve", {"id": 72, "revision": 3, "through": 11}))
+
+    def test_forum_selections_share_article_threads(self):
+        page = self.page
+        def mock(route):
+            endpoint = unquote(route.request.url.split("/api/community/")[1])
+            if endpoint == "session":
+                return route.fulfill(json={"name": None})
+            if endpoint.startswith("posts/"):
+                entry = dict(id=4, revision=1, author_id=7, name="Reader", body=endpoint, created=1700000000)
+                return route.fulfill(json={"items": [entry], "before": None})
+            route.abort()
+
+        page.route("**/api/community/**", mock)
+        page.goto(self.base + "/zh/forum/")
+        cards = page.locator("[data-pick]")
+        boards = page.locator("[data-forum-board]").evaluate_all("a => a.map(x => x.dataset.forumBoard).filter(Boolean)")
+        featured = page.locator("[data-pick]:visible").evaluate_all("a => a.map(x => x.dataset.board)")
+        self.assertCountEqual(featured, boards)
+        page.locator("[data-forum-more] summary").click()
+        expect(page.locator("[data-pick]:visible")).to_have_count(cards.count())
+        threads = cards.evaluate_all("a => a.map(x => x.dataset.pickThread)")
+        self.assertEqual(len(threads), len(set(threads)))
+        page.locator('[data-forum-board="essays"]').click()
+        expect(page.locator('[data-forum-board="essays"]')).to_have_attribute("aria-current", "page")
+        expect(page.locator('[data-pick]:visible:not([data-board="essays"])')).to_have_count(0)
+        card = page.locator('[data-pick][data-board="essays"]').first
+        thread = card.get_attribute("data-pick-thread")
+        self.assertTrue(thread.startswith("reading:"))
+        card.locator(".discuss-link").click()
+        expect(page.locator("[data-community-list]")).to_contain_text("posts/" + thread)
+        page.locator("a[data-language-switch]:visible").first.click()
+        expect(page.locator("html")).to_have_attribute("lang", "en")
+        expect(page.locator("[data-community-list]")).to_contain_text("posts/" + thread)
+        page.locator("[data-community-topic] a").first.click()
+        expect(page.locator("[data-community]")).to_have_attribute("data-thread", thread)
 
     def test_forum_retry_author_and_expired_session(self):
         page = self.page

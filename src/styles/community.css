@@ -13,20 +13,27 @@
 .forum-page .forum-picks{margin-block:26px}
 .forum-page .forum-picks h2,.forum-page .community-heading h2{margin:0;font:650 22px/1.4 var(--desk-sans)}
 .forum-page .forum-note{font-size:14px;margin:6px 0 14px}
-.forum-page .forum-picks>div{display:block;border-top:1px solid var(--desk-line)}
-.forum-page .forum-picks article{padding:19px 0;border:0;border-bottom:1px solid var(--desk-line);overflow-wrap:anywhere}
+.forum-page .forum-pick-list{display:grid;grid-template-columns:minmax(0,1fr);column-gap:36px}
+.forum-page .forum-picks article{display:flex;flex-direction:column;padding:18px 0;border:0;border-top:1px solid var(--desk-line);overflow-wrap:anywhere}
+.forum-page .forum-picks summary{cursor:pointer;color:var(--desk-red);font:600 15px/1.5 var(--desk-sans);border-top:1px solid var(--desk-line);padding:14px 0}
+@media(min-width:850px){
+ .forum-page .forum-pick-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forum-page .forum-pick-list article:first-child:nth-last-child(odd){grid-column:1/-1}
+}
 .forum-page .forum-picks small{font:13px/1.5 var(--desk-sans);color:var(--desk-dim)}
 .forum-page .forum-picks h3{margin:6px 0;font:650 clamp(18px,1.45vw,21px)/1.5 var(--desk-sans)}
 .forum-picks h3 a{color:var(--desk-ink);text-decoration:none}
 .forum-page .forum-picks p{margin:5px 0 10px;font:15px/1.7 var(--desk-sans);color:var(--desk-dim)}
-.forum-page .forum-picks article>a{display:inline-block;color:var(--desk-text);font:14px/1.6 var(--desk-sans);text-underline-offset:4px;margin:5px 18px 0 0}
-.forum-page .forum-picks article>.discuss-link{font-weight:600;text-decoration:none;color:var(--desk-red);background:var(--desk-tint);padding:7px 13px;border-radius:8px}
-.forum-page .forum-picks a:hover{color:var(--desk-red);text-decoration:underline}
+.forum-page .forum-pick-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:auto}
+.forum-page .forum-pick-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--desk-text);font:14px/1.6 var(--desk-sans);text-underline-offset:4px}
+.forum-page .forum-pick-links .discuss-link{font-weight:600;text-decoration:none;color:var(--desk-red);background:var(--desk-tint);padding:7px 13px;border-radius:8px}
+.forum-page .forum-picks a:hover,.forum-page .forum-pick-links a:hover{color:var(--desk-red);text-decoration:underline}
 @media(max-width:650px){
  .forum-page>header{gap:8px;margin-bottom:15px}
  .forum-page>header p{grid-column:1/-1;font-size:14px}
  .forum-page .open-discussion{grid-area:1/2/2/3;font-size:13px;padding:9px 11px}
- .forum-page .forum-picks article>a{font-size:13px;margin-right:12px}
+ .forum-page .forum-pick-links{column-gap:12px}
+ .forum-page .forum-pick-links a{font-size:13px}
  .forum-boards a{padding:7px 12px}
 }
 .community {

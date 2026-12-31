@@ -3,7 +3,6 @@ import { guardInputs, updateWarning } from './leave-guard';
 import { reportTools, reviewReport } from './reports';
 import { communityCopy } from './copy';
 import { entryActions, type Entry } from './entry-actions';
-import { discussions } from './discussions';
 import { boards, forumHref } from './boards';
 
 import { api, canManage, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Account } from './account';
@@ -17,19 +16,30 @@ export function startCommunity(root: HTMLElement, opened = false) {
   const query = new URLSearchParams(location.search);
   const topicParam = query.get('topic') ?? '';
   const forumTopic = /^[0-9a-f]{32}$/.test(topicParam) ? topicParam : '';
-  const board = boards.find((entry) => entry.id === query.get('board'))?.id || '';
-  const boardName = (id?: string) => boards.find((entry) => entry.id === id)?.[lang];
   const articleKey = root.dataset.thread;
-  const pick = !articleKey && !forumTopic && discussions.find(d => d.slug === query.get('discuss'));
+  // Read the current edition's rendered selections. Only a known selection can open an article thread.
+  const picks = document.querySelector<HTMLElement>('[data-forum-picks]');
+  const cards = Array.from(picks?.querySelectorAll<HTMLElement>('[data-pick]') ?? []);
+  const pick = !articleKey && !forumTopic ? cards.find(d => d.dataset.pick === query.get('discuss')) : undefined;
+  const selected = boards.find(entry => entry.id === (pick?.dataset.board || query.get('board')));
+  const board = selected?.id || '';
+  const boardName = (id?: string) => boards.find((entry) => entry.id === id)?.[lang];
   const summary = document.querySelector<HTMLElement>('[data-board-summary]');
-  const selected = boards.find(item => item.id === board);
-  if (summary && selected) {
+  if (summary && selected && !forumTopic && !pick) {
     summary.textContent = lang === 'zh' ? selected.zhNote : selected.enNote;
     summary.hidden = false;
   }
-  const picks = document.querySelector<HTMLElement>('[data-forum-picks]');
-  if (picks) picks.hidden = Boolean(forumTopic || pick || (board && board !== 'technology'));
-  const key = articleKey || (pick ? 'blog:' + pick.slug : '') || (forumTopic ? 'forum:' + forumTopic : '');
+  if (picks) {
+    picks.hidden = Boolean(forumTopic || pick);
+    if (board && !picks.hidden) {
+      const matching = cards.filter(card => card.dataset.board === board);
+      picks.hidden = !matching.length;
+      picks.querySelector('.forum-pick-list')!.replaceChildren(...matching);
+      const more = picks.querySelector<HTMLDetailsElement>('[data-forum-more]');
+      if (more) more.hidden = true;
+    }
+  }
+  const key = articleKey || pick?.dataset.pickThread || (forumTopic ? 'forum:' + forumTopic : '');
   const endpoint = key ? 'posts/' + encodeURIComponent(key) : 'topics';
   const draftScope = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
@@ -81,7 +91,10 @@ export function startCommunity(root: HTMLElement, opened = false) {
 
   const home = find<HTMLAnchorElement>('home');
   home.hidden = !forumTopic && !pick;
-  if (!articleKey && board) home.href = forumHref(lang, board);
+  if (!articleKey && selected) {
+    home.href = forumHref(lang, board);
+    home.textContent = lang === 'zh' ? '← 返回' + selected[lang] + '板块' : '← Back to ' + selected[lang];
+  }
   find('title').hidden = Boolean(key);
   find('board-field').hidden = Boolean(key);
   boardSelect.disabled = Boolean(key);
@@ -98,8 +111,9 @@ export function startCommunity(root: HTMLElement, opened = false) {
     if (switcher) {
       const target = new URL(switcher.href);
       if (board) target.searchParams.set('board', board);
-      if (pick) target.searchParams.set('discuss', pick.slug);
+      if (pick) target.searchParams.set('discuss', pick.dataset.pick!);
       if (forumTopic) target.searchParams.set('topic', forumTopic);
+      if (pick || forumTopic) target.hash = 'community';
       switcher.href = target.href;
     }
   }
@@ -276,7 +290,14 @@ export function startCommunity(root: HTMLElement, opened = false) {
       else topic.append(byline(activeTopic), element('p', activeTopic.body, 'community-body'), ...actions(activeTopic));
       topic.hidden = false;
     } else if (pick) {
-      topic.replaceChildren(element('h2', pick[lang].title), element('p', pick[lang].detail));
+      const links = pick.querySelector('.forum-pick-links')!.cloneNode(true) as HTMLElement;
+      links.querySelector('.discuss-link')!.remove();
+      topic.replaceChildren(
+        element('small', (lang === 'zh' ? '站内选题 · ' : 'Editorial topic · ') + pick.querySelector('small')!.textContent, 'community-byline'),
+        element('h2', pick.querySelector('h3')!.textContent),
+        pick.querySelector('p')!.cloneNode(true),
+        links
+      );
       topic.hidden = false;
     } else {
       topic.replaceChildren();

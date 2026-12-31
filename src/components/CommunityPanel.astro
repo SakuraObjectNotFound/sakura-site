@@ -20,13 +20,13 @@ const zh = lang === 'zh';
   {!thread && <header class="community-heading"><h2>{lang==='zh'?'在线发言':'Reader messages'}</h2></header>}
   {thread && <header class="community-heading"><h2>{t.comments}</h2><a href={forumHref(lang, board)}>{t.accessBoard} →</a></header>}
   <a data-community-home hidden href={forumHref(lang)}>{t.forumHome}</a>
+  <div data-community-topic hidden></div>
   <p class="community-status" data-community-status role="status"></p>
   <button class="community-secondary" data-community-open type="button">
     {thread ? (lang === 'zh' ? '查看公开评论' : 'Show public comments') : (lang === 'zh' ? '查看论坛发言' : 'Show forum messages')}
   </button>
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
 
-  <div data-community-topic hidden></div>
   <p class="community-note report-help">
     {lang === 'zh' ? '登录后可举报发言。访客或权利人可通过邮件提供页面网址和发言编号。' : 'Sign in to report a post, or email the page URL and post number to the site owner.'}
     <a href={'mailto:' + EMAIL + '?subject=Community%20report'}>{lang === 'zh' ? '联系站长' : 'Contact the site owner'}</a>

@@ -3,8 +3,8 @@ import QuestionDraft from '../components/QuestionDraft.astro';
 import { readingIcons } from '../data/navigation';
 import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { mergedHref } from '../data/series.mjs';
 import { discussions } from '../community/discussions';
+import ForumPick from './ForumPick.astro';
 import CommunityPanel from './CommunityPanel.astro';
 import { communityCopy } from '../community/copy';
 import { boards, forumHref } from '../community/boards';
@@ -13,6 +13,8 @@ interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const t = communityCopy[lang];
 const zh = lang === 'zh';
+const featured = new Set(boards.map(board => discussions.find(d => d.board === board.id)));
+const more = discussions.filter(d => !featured.has(d));
 ---
 <BaseLayout title={t.forum} description={t.forumSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
   <div class="shell forum-page">
@@ -34,17 +36,14 @@ const zh = lang === 'zh';
     <p class="board-summary" data-board-summary hidden></p>
     <section class="forum-picks" data-forum-picks>
       <h2>{lang === 'zh' ? '本期讨论' : 'Discussion starters'}</h2>
-      <p class="forum-note">{zh ? '以下为站内选题。进入讨论可查看读者发言。' : 'Editorial selections. Open a discussion to see reader messages.'}</p>
-      <div>{discussions.map(d => (
-        <article>
-          <small><time datetime={d.date}>{d.date}</time> · {zh?'技术':'Technology'} · arXiv</small>
-          <h3><a href={forumHref(lang, 'technology') + '&discuss=' + d.slug + '#community'}>{d[lang].title}</a></h3>
-          <p>{d[lang].detail}</p>
-          <a class="discuss-link" href={forumHref(lang,'technology') + '&discuss=' + d.slug + '#community'}>{zh?'进入讨论':'Join discussion'} →</a>
-          <a href={mergedHref(d.slug, lang) ?? (lang === 'zh' ? '/zh' : '') + '/blog/' + d.slug + '/'}>{lang === 'zh' ? '站内解读' : 'Read the article'}</a>
-          <a href={d.source}>{lang === 'zh' ? '论文原文' : 'Read the paper'}</a>
-        </article>
-      ))}</div>
+      <p class="forum-note">{zh ? '站内选题。这里的回复也会出现在原文下。' : 'Editorial picks. Replies also appear under the original articles.'}</p>
+      <div class="forum-pick-list">
+        {discussions.filter(d => featured.has(d)).map(item => <ForumPick {lang} {item} />)}
+      </div>
+      {more.length > 0 && <details data-forum-more>
+        <summary>{zh ? '再看 ' + more.length + ' 个话题' : 'Show ' + more.length + ' more discussions'}</summary>
+        <div class="forum-pick-list">{more.map(item => <ForumPick {lang} {item} />)}</div>
+      </details>}
     </section>
     <QuestionDraft lang={lang} mode="forum"/>
     <CommunityPanel lang={lang} />

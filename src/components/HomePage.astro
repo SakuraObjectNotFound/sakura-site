@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { isRecord } from '../data/series.mjs';
 import { AUTHOR, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../consts';
 import { postSlug, readingTime, readingTimeZh } from '../utils';
-import { discussions } from '../community/discussions';
+import { discussionHref, discussions } from '../community/discussions';
 import { catalog } from '../toolkit/catalog';
 import { workbenches } from '../data/tool-workbenches';
 import { exercises } from '../lab/exercises';
@@ -145,7 +145,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
         {quick.map(([icon,href,label])=><a href={root+'tool/'+href}><Icon name={icon} size={22}/>{label}</a>)}</div>
     </section>
     <section class="home-box"><div class="section-row"><h2>{t('本期讨论','In the forum')}</h2><a href={root+'forum/'}>{t('论坛','Forum')} ›</a></div>
-     <a href={root+'forum/?board=technology&discuss='+discussions[0].slug+'#community'}>{discussions[0][lang].title}</a>
+     <a href={discussionHref(lang, discussions[0])}>{discussions[0][lang].title}</a>
     </section>
    </aside>
   </div>

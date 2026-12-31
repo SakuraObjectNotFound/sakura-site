@@ -1,0 +1,23 @@
+---
+import { boards } from '../community/boards';
+import { discussionHref, type Discussion } from '../community/discussions';
+import { mergedHref } from '../data/series.mjs';
+
+interface Props { lang: 'zh' | 'en'; item: Discussion }
+const { lang, item } = Astro.props;
+const zh = lang === 'zh';
+const board = boards.find(b => b.id === item.board)!;
+const href = discussionHref(lang, item);
+const article = mergedHref(item.slug, lang, item.section)
+  ?? (zh ? '/zh/' : '/') + item.section + '/' + item.slug + '/';
+---
+<article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}>
+  <small>{board[lang]} · <time datetime={item.date}>{item.date}</time>{item.source && ' · arXiv'}</small>
+  <h3><a href={href}>{item[lang].title}</a></h3>
+  <p>{item[lang].detail}</p>
+  <div class="forum-pick-links">
+    <a class="discuss-link" href={href}>{zh ? '进入讨论' : 'Join discussion'} →</a>
+    <a href={article}>{item.section === 'reading' ? (zh ? '去阅读室' : 'Read in the library') : (zh ? '站内解读' : 'Read the article')}</a>
+    {item.source && <a href={item.source}>{zh ? '论文原文' : 'Read the paper'}</a>}
+  </div>
+</article>
