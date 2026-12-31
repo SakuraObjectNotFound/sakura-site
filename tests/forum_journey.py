@@ -222,3 +222,19 @@ class ForumJourney(unittest.TestCase):
         expect(page.locator('[data-community-latest]')).to_be_visible()
         self.assertIn('post=50',page.url)
         expect(page.locator('[data-community-more]')).to_be_enabled()
+
+    def test_article_comments_wait_for_their_click_handler(self):
+        p = self.page
+        held = []
+        p.route('**/_astro/CommunityPanel*.js', lambda route: held.append(route))
+        button = p.locator('[data-community-open]')
+        for prefix in ('/zh', ''):
+            with p.expect_request('**/_astro/CommunityPanel*.js'):
+                p.goto(self.base+prefix+'/reading/20-fathers-back/',wait_until='commit')
+            expect(button).to_be_visible()
+            blocked = button.is_disabled()
+            held.pop(0).continue_()
+            self.assertTrue(blocked, 'Click would be lost before the article script has loaded')
+            button.click()
+            expect(p.locator('[data-community-updates]')).to_be_visible()
+            expect(p.locator('[data-community-compose] textarea')).to_be_editable()

@@ -31,7 +31,7 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
   </div>
   <p data-community-notice class="community-status" role="status"></p>
   <p class="community-status" data-community-status role="status"></p>
-  <button class="community-secondary" data-community-open type="button">
+  <button class="community-secondary" data-community-open type="button" disabled>
     {thread ? (lang === 'zh' ? '查看公开评论' : 'Show public comments') : (lang === 'zh' ? '查看论坛发言' : 'Show forum messages')}
   </button>
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
@@ -136,9 +136,14 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
     }
     function onOpen() {
       requested = true;
+      open.disabled = true;
+      panel.querySelector<HTMLElement>('[data-community-status]')!.textContent =
+        panel.dataset.lang === 'zh' ? '正在加载讨论…' : 'Loading discussion…';
       void mount();
     }
     open.addEventListener('click', onOpen);
+    // The article may already be visible on a slow connection.
+    open.disabled = false;
     async function mount() {
       if (loading) return;
       loading = true;
@@ -154,6 +159,7 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
         if (focusReply) requestAnimationFrame(focusComposer);
       } catch {
         loading = false;
+        open.disabled = false;
         const status = panel.querySelector<HTMLElement>('[data-community-status]')!;
         status.textContent = panel.dataset.lang === 'zh' ? '讨论区暂时无法载入。' : 'The discussion could not load.';
         retry.hidden = false;
