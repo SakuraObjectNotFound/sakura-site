@@ -155,6 +155,11 @@ const pick = discussions.find(d => d.section + ':' + d.slug === thread);
         retry.removeEventListener('click', mount);
         open.removeEventListener('click', onOpen);
         startCommunity(panel, requested);
+        // Board URLs and private search handoff must both be ready before navigation.
+        if (!panel.dataset.thread) {
+          const boards = document.querySelector<HTMLElement>('.forum-boards');
+          if (boards) boards.inert = false;
+        }
         panel.querySelector<HTMLElement>('.community-compose')!.inert = false;
         if (focusReply) requestAnimationFrame(focusComposer);
       } catch {

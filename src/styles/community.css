@@ -5,6 +5,7 @@
 .forum-page>header p{grid-column:1}
 .forum-page .open-discussion{grid-area:1/2/3/3;display:inline-flex;gap:9px;align-items:center;border-radius:9px;padding:11px 15px;color:var(--desk-bg);background:var(--desk-red);text-decoration:none;font:600 14px/1.4 var(--desk-sans)}
 .forum-boards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.forum-boards[inert]{opacity:.55}
 .forum-boards a{font-size:14px;border:1px solid var(--desk-line);border-radius:20px;background:var(--desk-bg);color:var(--desk-text);padding:8px 15px;text-decoration:none}
 .forum-boards strong{font-weight:500}
 .forum-boards a:hover,.forum-boards [aria-current]{background:var(--desk-tint);color:var(--desk-red);border-color:transparent}

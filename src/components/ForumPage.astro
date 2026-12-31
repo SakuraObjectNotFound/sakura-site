@@ -31,7 +31,7 @@ const more = discussions.filter(d => !featured.has(d));
       </div>
       <ol></ol>
     </details>
-    <nav class="forum-boards" aria-label={t.board}>
+    <nav class="forum-boards" aria-label={t.board} inert>
       <a href={forumHref(lang)} data-forum-board="" aria-current="page">
         <Icon name="blocks" size={17}/><strong>{t.allBoards}</strong>
       </a>

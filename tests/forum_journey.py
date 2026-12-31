@@ -200,6 +200,27 @@ class ForumJourney(unittest.TestCase):
         page.reload()
         expect(page.locator('[data-forum-search] [type=search]')).to_have_value('')
 
+    def test_slow_detail_keeps_board_filters_in_both_languages(self):
+        p = self.page
+        held = []
+        board = p.locator('[data-forum-board="general"]')
+        search = p.locator('[data-forum-search] [type=search]')
+        for prefix in ('/zh', ''):
+            p.goto(self.base+prefix+'/forum/?board=technology&scope=topics&q=UTC&view=waiting')
+            expect(search).to_have_value('UTC')
+            p.route('**/_astro/client.*.js', lambda route: held.append(route))
+            with p.expect_request('**/_astro/client.*.js'):
+                p.locator('[data-pick]:visible h3 a').first.click(no_wait_after=True)
+            guarded = board.evaluate('a => !!a.closest("[inert]")')
+            held.pop().continue_()
+            p.unroute('**/_astro/client.*.js')
+            self.assertTrue(guarded, 'A slow detail page exposed a board without its search state')
+            board.click()
+            expect(search).to_have_value('UTC')
+            self.assertNotIn('q=', p.url)
+            expect(p.locator('[data-forum-search] select')).to_have_value('waiting')
+            expect(p.locator('[data-forum-scope] input')).not_to_be_checked()
+
     def test_second_message_jump_wins(self):
         page = self.page
         pending = []
