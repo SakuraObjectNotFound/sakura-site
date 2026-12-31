@@ -20,145 +20,289 @@ export const discussions: readonly Discussion[] = [
   {
     board: 'technology', section: 'blog', slug: 'ai-lab-schedule-timezone', date: '2026-12-31',
     zh: {
-      title: '23:59 说“明早九点”，AI 过了零点才处理，约在哪天？',
-      detail: '假设这句话是 12 月 31 日发的。我会把确认按钮写成“约在 1 月 1 日上午 9 点”。要是你刚下飞机，手机和日历还差着几个时区呢？',
+      title: '预约落在了前一天，先查哪一行？',
+      detail: '日历按东八区查日期。助手收到 2 月 3 日 17:30 UTC，查的却是 2 月 3 日。你会给它补哪两个测试时间，专门卡住换日的那一分钟？',
     },
     en: {
-      title: 'You ask for “9 tomorrow” at 11:59 pm. The AI reads it after midnight. Which day wins?',
-      detail: 'Say you sent it on December 31. I’d put “Book for January 1 at 9 am” on the button. What else would you want to see if you’d just landed and your phone and calendar were several hours apart?',
+      title: 'The booking landed a day early. Where would you look?',
+      detail: 'The calendar uses UTC+8. The assistant gets 17:30 UTC on February 3 and looks up February 3. Which two timestamps would you test on either side of local midnight?',
     },
   },
   {
     board: 'general', section: 'blog', slug: 'ai-agent-memory', date: '2026-12-31',
     zh: {
-      title: '明天再来，你想让学习助手记住什么？',
-      detail: '“这道题只看了两步提示”，这句我想留着，明天好接着做。至于那句气话“再也不学了”，就请它忘了吧。',
+      title: '离开会还有 1 小时，还是 49 小时？',
+      detail: '周二早上九点，日历提醒十点开会，昨天的邮件却把会改到了周四十点。换台手机再问助手，你希望它在答案旁边附上什么？',
     },
     en: {
-      title: 'What should a study assistant remember when you come back tomorrow?',
-      detail: 'I’d keep “used two hints on this problem” so I can pick up where I left off. As for “I’m never studying this again,” I’d like that one forgotten by morning.',
+      title: 'One hour until the meeting, or 49?',
+      detail: 'It’s 9 a.m. on Tuesday. The calendar says ten today. Yesterday’s email moved the meeting to ten on Thursday. On a new phone, what would you want the assistant to show alongside its answer?',
     },
   },
   {
     board: 'essays', section: 'reading', slug: '20-fathers-back', date: '2026-12-31',
     zh: {
-      title: '《背影》只能拍十秒，你会把镜头停在哪儿？',
-      detail: '我想拍父亲已经走远的那几秒。儿子还朝人群里看，直到再也认不出哪一个是父亲，才回去坐下。',
+      title: '《背影》里，你是哪一刻看清父亲那双手的？',
+      detail: '去时，他两手攀着月台。回来时，他先把橘子散放在地上。再读信里提笔的那一句，哪一个动作让你停得最久？',
     },
     en: {
-      title: 'You get ten seconds to film My Father’s Back. Where do you point the camera?',
-      detail: 'I’d stay with the son after his father walks away. He keeps looking into the crowd until he can no longer pick out his father. Only then does he sit down.',
+      title: 'When did you notice the father’s hands?',
+      detail: 'He needs both hands to climb onto the platform. On the way back he sets the oranges down first. By the time you read his letter about holding a pen, which gesture stays with you?',
     },
   },
   {
     board: 'short-fiction', section: 'reading', slug: '22-a-small-incident', date: '2026-12-31',
     zh: {
-      title: '换车夫讲《一件小事》，还会提到车上的人吗？',
-      detail: '乘客记了这么多年。车夫当天回家，说起路上那位跌倒的老太太，会从哪儿讲起？替他开个头，一句就好。',
+      title: '《一件小事》里，那把铜元该交给谁？',
+      detail: '乘客托巡警把钱转交车夫，走出几步又问自己凭什么奖人。假如车夫就在跟前，乘客递钱时能说出一句什么话？',
     },
     en: {
-      title: 'Would the rickshaw puller even mention his passenger in A Small Incident?',
-      detail: 'The passenger remembers that morning years later. Imagine the puller getting home that evening and telling someone about the woman who fell. Give him an opening line.',
+      title: 'What could the passenger say as he handed over the coins?',
+      detail: 'He asks a policeman to pass the money to the rickshaw puller. Later he questions his right to reward the man. Imagine they met face to face. Give the passenger one line.',
     },
   },
   {
     board: 'chinese-fables', section: 'reading', slug: '13-shouzhudaitu', date: '2026-12-31',
     zh: {
-      title: '假如第二天又有一只兔子撞上树桩呢？',
-      detail: '第一天我会笑农夫，第二天我大概也想搬把凳子去看看。田里的活还等着，你肯守到第几天？',
+      title: '守着树桩的第二天，又来了一只兔子呢？',
+      detail: '原文里，农夫放下了耒，再没等到兔子。给故事添一笔，假如隔天他又捡到一只，第三天你会怎么劝他下田？',
     },
     en: {
-      title: 'What if a second hare hit the stump the very next day?',
-      detail: 'On day one I’d laugh at the farmer. On day two I might pull up a stool myself. With a field still to tend, how long would you stay?',
+      title: 'What if a second hare hit the stump?',
+      detail: 'In the fable the farmer lays down his plough and waits in vain. Suppose he catches another hare the next day. What would you say on day three to get him back to work?',
+    },
+  },
+  {
+    board: 'general', section: 'blog', slug: 'ai-review-return-escalate', date: '2026-12-31',
+    zh: {
+      title: '木工课只剩一张工作台，确认信怎么回？',
+      detail: '登记本上有一位老师代报的学员，网上报名的人也收到了回执。谁算先来还没定。你给两边各回一句，怎么写才不会许出两个名额？',
+    },
+    en: {
+      title: 'One workbench left. What would you tell two applicants?',
+      detail: 'A teacher put one name in the paper register. Someone else has an online receipt. The class has no rule for which takes priority. Write a line to each person without promising the same bench twice.',
+    },
+  },
+  {
+    board: 'technology', section: 'blog', slug: 'ai-lab-separate-shape-evidence', date: '2026-12-31',
+    zh: {
+      title: '两份 JSON 格式都对，Lee 怎么就成了负责人？',
+      detail: '便条只写了“周五更新价格表，负责人待定”。一份结果填了 Lee，另一份填了 null。假如后来有人补了一句“已通知 Lee”，你会改判吗？',
+    },
+    en: {
+      title: 'Valid JSON, but did Lee take the job?',
+      detail: 'The note says the price list is due Friday and the owner is undecided. One record names Lee, the other says null. Would a follow-up saying “Lee has been notified” change your verdict?',
+    },
+  },
+  {
+    board: 'essays', section: 'reading', slug: '24-chengtian-temple', date: '2026-12-31',
+    zh: {
+      title: '删掉“怀民亦未寝”，这场夜游少了什么？',
+      detail: '苏轼准备睡了，见月起身去找张怀民。试着从“寻张怀民”直接读到“相与步于中庭”。少了这五个字，你觉得两人还那么投契吗？',
+    },
+    en: {
+      title: 'Would the walk feel different if we skipped one line?',
+      detail: 'Su Shi is about to turn in when moonlight sends him looking for Zhang Huaimin. Read straight from the search to their walk. What changes if we skip the line telling us Huaimin was awake too?',
+    },
+  },
+  {
+    board: 'short-fiction', section: 'reading', slug: '25-planting-pears', date: '2026-12-31',
+    zh: {
+      title: '《种梨》里，花钱买梨的伙计也笑了吗？',
+      detail: '伙计替道士买了一枚梨。等卖梨人回过神，一车梨没了，车把也少了一根。结尾满街都在笑，你会把伙计写进笑的人里吗？',
+    },
+    en: {
+      title: 'Did the shop assistant laugh too?',
+      detail: 'He paid for the pear the Taoist asked for. By the end the vendor has lost a cartload of pears and a cart handle. The whole market laughs. Would you put the man who paid in that crowd?',
+    },
+  },
+  {
+    board: 'chinese-fables', section: 'reading', slug: '15-kezhouqiujian', date: '2026-12-31',
+    zh: {
+      title: '剑刚落水，除了刻船，还来得及记什么？',
+      detail: '船在走，刻痕也跟着走。假设你跟失主同船，岸边有棵树和一座桥。等船靠岸，你打算凭什么带他找回落水的位置？',
+    },
+    en: {
+      title: 'The sword just fell overboard. What would you mark?',
+      detail: 'The notch travels with the boat. Imagine you can see a tree and a bridge on the bank. What would you record now to guide the owner back to the spot after you land?',
     },
   },
   {
     board: 'general', section: 'blog', slug: 'bilingual-search-lab', date: '2026-12-31',
     zh: {
-      title: '你在站里搜过什么，翻了两页还没找着？',
-      detail: '比如搜“卡住了”，可能是网页打不开，也可能是等了半天，模型一个字都没回。留个不含个人信息的搜索词，说说你希望第一条是什么。',
+      title: '搜“ETag”和搜“拖窗口像拉橡皮筋”，该用同一种排法吗？',
+      detail: '有人记得四个字母，有人只记得鼠标拖不动的感觉。给这两次搜索各挑一篇应该排第一的文章，你会用什么线索来挑？',
     },
     en: {
-      title: 'What did you search for here and still not find on page two?',
-      detail: '“Stuck” could mean a page won’t load or a model hasn’t produced its first word. Share a search term without personal details and tell us what you hoped to find at the top.',
+      title: 'How should search handle “ETag” and “it feels like pulling a rubber band”?',
+      detail: 'One reader remembers four letters. Another remembers how the mouse felt on a remote desktop. What would tell you which article deserves first place for each search?',
     },
   },
   {
-    board: 'technology', section: 'reading', slug: '23-virtual-threads-and-model-queues', date: '2026-12-31',
+    board: 'technology', section: 'blog', slug: 'java-agent-file-verifier', date: '2026-12-31',
     zh: {
-      title: '用户关掉网页，模型就空出一个名额了吗？',
-      detail: '八个名额全满，第九个人还在排队。有人刚看到第一个字就关了网页。我想先看上游的日志，哪条记录能让你放心把第九个人放进来？',
+      title: '草稿改成了 v2，为什么还不能让测试通过？',
+      detail: '助手说已保存。draft.txt 确实改对了，隔壁的 notes.txt 也被写成了 v2。你会补哪条 JUnit 断言？如果它还多留了一份副本呢？',
     },
     en: {
-      title: 'Does closing a browser tab free up a slot on the model server?',
-      detail: 'All eight slots are taken. Someone closes a tab after the first word arrives. I’d check the upstream logs. What would you want to see before letting the ninth request through?',
+      title: 'The draft says v2. Why should the test still fail?',
+      detail: 'The assistant saved v2 to draft.txt and wrote it to notes.txt as well. Which JUnit assertion would catch that? Would your test also spot an extra copy left in the folder?',
     },
   },
   {
-    board: 'essays', section: 'reading', slug: '06-spring-remains', date: '2026-12-31',
+    board: 'essays', section: 'reading', slug: '21-peanuts', date: '2026-12-31',
     zh: {
-      title: '你家附近，谁最先报春？',
-      detail: '读《春天存留》时想到一个拍照的玩法。给同一条街拍两张相隔一周的照片，先别拍花。你会拍什么，让人一眼看出哪张在后？',
+      title: '《落花生》的收获节，想给母亲补一句什么话？',
+      detail: '从提议种花生到备好几样吃食，都是母亲在张罗。父亲说完花生的好处，她点了点头。要是接着让她讲，你猜她会先提起哪件事？',
     },
     en: {
-      title: 'What gives spring away first on your street?',
-      detail: 'A Spring Held in Memory gave me a photography challenge. Take two pictures of the same street a week apart, keeping flowers out of the frame. What would give away which shot came second?',
+      title: 'What would the mother say at the peanut harvest?',
+      detail: 'She suggested planting the peanuts and made several dishes for the celebration. When the father explains what he admires about peanuts, she nods. Give her the next line. What might she remember first?',
     },
   },
   {
     board: 'short-fiction', section: 'reading', slug: '11-mingyin', date: '2026-12-31',
     zh: {
-      title: '记忆换了主人，旧约定还算数吗？',
-      detail: '借《铭印》的设想，另编一个小故事。两个人约好十年后在老地方见。现在，记得这场约会的那个人换了一副面孔。到了那天，你去吗？',
+      title: '《铭印》里，假如女儿先听见一声轻咳呢？',
+      detail: '导读提到移植的是深层反应模式。借它设想一通电话，受体刚咳了一声，女儿就放低了嗓门。这一刻，你更想追问谁的记忆？',
     },
     en: {
-      title: 'If a memory changes hands, does a promise go with it?',
-      detail: 'A little thought experiment inspired by Imprint. You agreed to meet someone at the same spot in ten years. Now the person who remembers making that promise has a different face. Do you go?',
+      title: 'Whose memory would you hear in a cough?',
+      detail: 'In Imprint, the procedure transfers deep patterns of response. Imagine a phone call. The recipient coughs softly and the daughter lowers her voice. Whose memory would you want to ask about first?',
     },
   },
   {
     board: 'chinese-fables', section: 'reading', slug: '14-saiwengshima', date: '2026-12-31',
     zh: {
-      title: '塞翁家的马回来了，这回邻居该说什么？',
-      detail: '我想把“恭喜”咽回去，先问一句“家里添了马，草料够不够？”轮到你敲门了。',
+      title: '塞翁的儿子摔断了腿，邻居这次带什么去？',
+      detail: '马走了，大家来安慰。马回来，大家来道喜。现在儿子摔伤了，暂时合上书，别往后翻。你去敲门，会带什么、说什么？',
     },
     en: {
-      title: 'The old man’s horse is back. What would you say at his door?',
-      detail: 'I’d hold off on the congratulations and ask, “Have you got enough hay for the extra horses?” Your turn to knock.',
+      title: 'What would you take to the old man’s house this time?',
+      detail: 'The neighbours offered sympathy when the horse ran off and congratulations when it came back. Now the son has broken his leg. Stop reading there. What would you bring, and what would you say at the door?',
     },
   },
   {
     board: 'general', section: 'blog', slug: 'java-ai-engineer-roadmap', date: '2026-12-31',
     zh: {
-      title: '周末只有两小时，想用 Java 做个什么 AI 小工具？',
-      detail: '我想给自己的笔记加个提问框。第一道题就问笔记里没写的事，看它肯不肯说“没找到”。你的工具做完，打算拿什么试它？',
+      title: '顾客没填订单号，客服能说“没查到”吗？',
+      detail: '把教程里的工单分成两张，一张缺单号，另一张有单号却查无记录。请替客服各回一句。你会怎么从调用记录里确认两句都属实？',
     },
     en: {
-      title: 'Two hours this weekend, Java and an AI model. What would you build?',
-      detail: 'I’d add a question box to my notes. My first question would be about something I never wrote down, just to see if it can say “I couldn’t find that.” How would you test yours?',
+      title: 'Can support say “I couldn’t find it” without an order number?',
+      detail: 'One ticket lacks an order number. The other has a number that matches no order. Write a reply to each customer. What would you expect to find in the lookup log?',
+    },
+  },
+  {
+    board: 'technology', section: 'reading', slug: '23-virtual-threads-and-model-queues', date: '2026-12-31',
+    zh: {
+      title: '第九个请求等了 800 毫秒，时间花在哪儿了？',
+      detail: '八个名额都占着。第九个请求在 600 毫秒时拿到许可，800 毫秒时读到首段，2000 毫秒时读完。哪一段算排队？第十个请求最早什么时候能接手这个名额？',
+    },
+    en: {
+      title: 'Where did the ninth request spend those 800 ms?',
+      detail: 'Eight slots are busy. The ninth request gets a permit at 600 ms, reads its first chunk at 800 ms and finishes at 2,000 ms. Which part is queue time? When can the tenth request take this particular slot?',
+    },
+  },
+  {
+    board: 'essays', section: 'reading', slug: '06-spring-remains', date: '2026-12-31',
+    zh: {
+      title: '再走那条路，花已经谢了，第一句怎么写？',
+      detail: '《春天存留》的导读让人记下长椅左边第三块砖。假如花谢了，砖缝里只剩一小截茎，试着写两句，让人看得出这是同一处地方的两个早晨。',
+    },
+    en: {
+      title: 'How would you open the second walk once the flower is gone?',
+      detail: 'The reading guide suggests marking the third brick to the left of a bench. Suppose all that’s left in the crack is a short stem. Can two sentences put us in the same place on two different mornings?',
+    },
+  },
+  {
+    board: 'short-fiction', section: 'reading', slug: '156-liaozhai-a-melon-in-the-cucumber-patch', date: '2026-12-31',
+    zh: {
+      title: '《瓜异》只写了几行，哪一个细节最像证词？',
+      detail: '黄瓜藤上结了个西瓜。蒲松龄记下年、月、村子方位，连瓜有饭碗大也写了。要让这件怪事听上去更像传闻，你会先删去哪个细节？',
+    },
+    en: {
+      title: 'What makes this strange melon sound like evidence?',
+      detail: 'A watermelon grows on a cucumber vine. Pu Songling gives us a year, a month, a location and a melon the size of a rice bowl. Which detail would you cut to make the account sound more like a rumour?',
+    },
+  },
+  {
+    board: 'chinese-fables', section: 'reading', slug: '26-spear-and-shield', date: '2026-12-31',
+    zh: {
+      title: '矛和盾还要接着卖，只许改一句吆喝',
+      detail: '一件号称什么都能刺穿，一件号称什么都刺不穿。买主已经问到拿这支矛试那面盾。你替摊主改一句，另一句照旧，还能把两件都卖出去吗？',
+    },
+    en: {
+      title: 'Can you sell the spear and the shield by changing one pitch?',
+      detail: 'The spear pierces anything. Nothing can pierce the shield. A buyer wants to try them on each other. Rewrite one claim and keep the other. Can you still make a case for buying both?',
+    },
+  },
+  {
+    board: 'general', section: 'blog', slug: 'ai-lab-ranking-by-hand', date: '2026-12-31',
+    zh: {
+      title: '我要找报销凭证，第一条却是“去报销”',
+      detail: '把问题换成“在哪儿交报销单”，同一个按钮就排对了。轮到改签费上限，答案落在第六条。要是只评前五条，你会怎么给这次搜索记分？',
+    },
+    en: {
+      title: 'Is “Submit a claim” a good first result?',
+      detail: 'It’s perfect for filing a claim and a detour if you need a list of receipts. A third reader wants the cap on a ticket change fee, which appears in sixth place. How would you score that search if you only graded the first five?',
+    },
+  },
+  {
+    board: 'technology', section: 'blog', slug: 'energy-storage-16-power-between-samples', date: '2026-12-31',
+    zh: {
+      title: '功率都抄对了，少算的两度电藏在哪一行？',
+      detail: '12、36、12 千瓦，分别持续 5、15、10 分钟。直接取平均再乘半小时，算出 10 度，电表却走了 12 度。你会在表格哪一列动笔，让同事一眼看出差在哪？',
+    },
+    en: {
+      title: 'Three correct readings. Where did the missing 2 kWh go?',
+      detail: 'The readings are 12, 36 and 12 kW for 5, 15 and 10 minutes. Averaging the three and multiplying by half an hour gives 10 kWh. The meter shows 12. What column would you add to make the difference obvious?',
+    },
+  },
+  {
+    board: 'technology', section: 'blog', slug: 'browser-test-label-drift', date: '2026-12-31',
+    zh: {
+      title: '两个下拉框换个位置，AI 修好的测试还管用吗？',
+      detail: '选题库里要选 Java，月份得留在 June。假设助手把测试改成了“选第一个框”，眼下能跑通。你会怎么调换页面，再检查哪两处结果？',
+    },
+    en: {
+      title: 'Would the AI’s test fix survive a dropdown swap?',
+      detail: 'The topic should be Java and the month should stay on June. Suppose the assistant picks the first dropdown and the test passes. How would you rearrange the page, and which two outcomes would you check?',
     },
   },
   {
     board: 'technology', section: 'blog', slug: 'energy-market-12-missing-afternoon', date: '2026-12-31',
     zh: {
-      title: '同一个下午，商场少用了 2.5 度电，还是 12.5 度？',
-      detail: '两份估算差在选了哪三天作参照。有一天半小时的平均功率只有 30 千瓦，停电记录又找不到。你会把这一天算进去吗？',
+      title: '同一个下午，怎么有人算省了 2.5 度，有人算 12.5 度？',
+      detail: '商场这半小时平均用了 75 千瓦。两张估算单相差 10 度，争议出在往日一条 30 千瓦的记录。你会找谁要什么凭据，再决定这一天算不算？',
     },
     en: {
-      title: 'Did the shopping centre save 2.5 kWh or 12.5 kWh that afternoon?',
-      detail: 'The estimates differ over which three days to use as a baseline. One afternoon averaged just 30 kW for half an hour. The outage record is missing. Would you count that day?',
+      title: 'Why do two estimates for the same afternoon differ by 10 kWh?',
+      detail: 'The shop averaged 75 kW for half an hour. One estimate puts the saving at 2.5 kWh, the other at 12.5. It comes down to a past reading of 30 kW. What record would you ask for before including that day?',
     },
   },
   {
-    board: 'technology', section: 'blog',
-    slug: 'ai-research-2612-03907', date: '2026-12-02', source: 'https://arxiv.org/abs/2612.03907v1',
-    zh: { title: '两个模型参数量相同，怎样比较一次回答的成本？', detail: 'Recurloop 让同一组权重反复上场。上线验收只给两张选票，首字延迟、整段耗时和回答质量，你投给谁？' },
-    en: { title: 'How would you compare two models with the same parameter count?', detail: 'Recurloop gives the same weights several turns on stage. You get two votes for a launch review. Which of time to first token, total latency and answer quality get yours?' },
+    board: 'technology', section: 'blog', slug: 'ai-research-2612-03907', date: '2026-12-02',
+    source: 'https://arxiv.org/abs/2612.03907v1',
+    zh: {
+      title: '同一层从两次调用改成四次，回答要多等一倍吗？',
+      detail: '按文中 Recurloop 的简化算例，生成 100 个 token，层调用从 200 次变成 400 次。要弄清读者究竟在哪儿多等了，你会在哪几个时刻记下时间？',
+    },
+    en: {
+      title: 'Twice as many layer calls. Twice the wait?',
+      detail: 'In the Recurloop exercise, generating 100 tokens takes 400 layer calls instead of 200. Which timestamps would you log to find out when a reader actually feels the extra wait?',
+    },
   },
   {
-    board: 'technology', section: 'blog',
-    slug: 'ai-research-2612-02428', date: '2026-12-01', source: 'https://arxiv.org/abs/2612.02428v1',
-    zh: { title: '让模型拍一段视频，你会先定镜头还是先给参考图？', detail: '请视频模型倒杯茶，怎么才能让茶进杯子、镜头也别乱跑？读完这篇综述，挑出你会亲自指定的动作和画面细节。' },
-    en: { title: 'Would you give a video model a camera path or a reference image first?', detail: 'Ask a video model to pour tea. How do you keep the tea in the cup and the camera on cue? Pick the movements and scene details you would direct yourself after reading the survey.' },
+    board: 'technology', section: 'blog', slug: 'ai-research-2612-02428', date: '2026-12-01',
+    source: 'https://arxiv.org/abs/2612.02428v1',
+    zh: {
+      title: '红伞晚了一秒经过路灯，这条视频能交吗？',
+      detail: '分镜写着从左入画，第二秒经过路灯，从右离开。假设三版里雨景最好的一版迟了一秒。你会截哪几帧给导演看，建议留下还是重做？',
+    },
+    en: {
+      title: 'The red umbrella passes the lamp a second late. Keep the take?',
+      detail: 'The storyboard calls for an entrance from the left, the lamp at two seconds and an exit on the right. Suppose the loveliest rain is in the late take. Which frames would you show the director to argue for keeping it or trying again?',
+    },
   },
 ];

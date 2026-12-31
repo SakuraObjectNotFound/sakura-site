@@ -1,7 +1,8 @@
 ---
+import { getEntry } from 'astro:content';
 import { boards } from '../community/boards';
 import { discussionHref, type Discussion } from '../community/discussions';
-import { mergedHref } from '../data/series.mjs';
+import { mergedArticles, mergedHref, mergedReadings } from '../data/series.mjs';
 
 interface Props { lang: 'zh' | 'en'; item: Discussion }
 const { lang, item } = Astro.props;
@@ -10,6 +11,12 @@ const board = boards.find(b => b.id === item.board)!;
 const href = discussionHref(lang, item);
 const article = mergedHref(item.slug, lang, item.section)
   ?? (zh ? '/zh/' : '/') + item.section + '/' + item.slug + '/';
+// Merged articles keep the original discussion key but use the current guide's title.
+const slug = (item.section === 'blog' ? mergedArticles : mergedReadings).get(item.slug) ?? item.slug;
+const title = item.section === 'blog'
+  ? zh ? (await getEntry('blogZh', 'zh/' + slug))?.data.title : (await getEntry('blog', 'en/' + slug))?.data.title
+  : zh ? (await getEntry('readingZh', slug))?.data.title : (await getEntry('reading', slug))?.data.titleEn;
+if (!title) throw new Error(`Missing forum reference ${article}`);
 ---
 <article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}>
   <small>{board[lang]} · <time datetime={item.date}>{item.date}</time>{item.source && ' · arXiv'}</small>
@@ -17,7 +24,7 @@ const article = mergedHref(item.slug, lang, item.section)
   <p>{item[lang].detail}</p>
   <div class="forum-pick-links">
     <a class="discuss-link" href={href}>{zh ? '进入讨论' : 'Join discussion'} →</a>
-    <a href={article}>{item.section === 'reading' ? (zh ? '去阅读室' : 'Read in the library') : (zh ? '站内解读' : 'Read the article')}</a>
+    <a href={article} data-pick-source>{zh ? `读《${title}》` : `Read “${title}”`}</a>
     {item.source && <a href={item.source}>{zh ? '论文原文' : 'Read the paper'}</a>}
   </div>
 </article>

@@ -25,6 +25,7 @@
 .forum-picks h3 a{color:var(--desk-ink);text-decoration:none}
 .forum-page .forum-picks p{margin:5px 0 10px;font:15px/1.7 var(--desk-sans);color:var(--desk-dim)}
 .forum-page .forum-pick-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:auto}
+.forum-page [data-pick-source]{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .forum-page .forum-pick-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--desk-text);font:14px/1.6 var(--desk-sans);text-underline-offset:4px}
 .forum-page .forum-pick-links .discuss-link{font-weight:600;text-decoration:none;color:var(--desk-red);background:var(--desk-tint);padding:7px 13px;border-radius:8px}
 .forum-page .forum-picks a:hover,.forum-page .forum-pick-links a:hover{color:var(--desk-red);text-decoration:underline}

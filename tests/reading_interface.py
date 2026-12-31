@@ -848,6 +848,12 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-pick]:visible")).to_have_count(cards.count())
         threads = cards.evaluate_all("a => a.map(x => x.dataset.pickThread)")
         self.assertEqual(len(threads), len(set(threads)))
+        for card in cards.all():
+            section, slug = card.get_attribute("data-pick-thread").split(":", 1)
+            source = card.locator("[data-pick-source]")
+            self.assertIn("/zh/" + section + "/", source.get_attribute("href"))
+            self.assertIn(slug, source.get_attribute("href"))
+            self.assertRegex(source.inner_text(), r"读《.+》")
         page.locator('[data-forum-board="essays"]').click()
         expect(page.locator('[data-forum-board="essays"]')).to_have_attribute("aria-current", "page")
         expect(page.locator('[data-pick]:visible:not([data-board="essays"])')).to_have_count(0)
@@ -859,7 +865,10 @@ class ReadingInterface(unittest.TestCase):
         page.locator("a[data-language-switch]:visible").first.click()
         expect(page.locator("html")).to_have_attribute("lang", "en")
         expect(page.locator("[data-community-list]")).to_contain_text("posts/" + thread)
-        page.locator("[data-community-topic] a").first.click()
+        source = page.locator("[data-community-topic] [data-pick-source]")
+        self.assertRegex(source.inner_text(), r"Read “.+”")
+        self.assertTrue(source.get_attribute("href").startswith("/reading/"))
+        source.click()
         expect(page.locator("[data-community]")).to_have_attribute("data-thread", thread)
 
     def test_forum_retry_author_and_expired_session(self):
