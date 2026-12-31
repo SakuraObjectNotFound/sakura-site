@@ -369,3 +369,43 @@ input[type="password"]::-ms-reveal {
 .shell .community .report-help{margin:12px 0}
 .shell .community [data-community-topic] h2{font-size:clamp(20px,2.1vw,28px);line-height:1.4}
 .shell .community .community-status:empty{margin:0}
+.forum-search,.forum-batches,.community .thread-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.forum-search input{flex:1 1 16rem;min-width:0}
+.forum-search :is(input,select,button),.forum-batches :is(button,a){max-width:100%;box-sizing:border-box;min-height:44px;padding:9px 13px;border:1px solid var(--desk-line);border-radius:9px;background:var(--desk-bg);color:var(--desk-text);font:15px/1.45 var(--desk-sans)}
+.forum-search button,.forum-batches :is(a,button){cursor:pointer}
+.forum-search [data-forum-post],.forum-batches [data-forum-next]{border-color:transparent;color:var(--desk-red);background:var(--desk-tint);font-weight:600}
+.forum-batches a{margin-inline-start:auto;border-color:transparent;text-underline-offset:4px}
+.forum-page .forum-boards a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px}
+.forum-page [data-pick]{scroll-margin-block:calc(var(--bar) + 24px) 80px}
+.forum-page [data-pick-activity]{color:var(--desk-green);margin-bottom:5px}
+.forum-page [data-pick] h3 a{display:flex;align-items:center;min-height:44px}
+.community [data-community-report-guest]{margin-inline-end:.25em}
+.community [data-community-feedback] a{margin-inline-start:6px}
+.community .edit-compare,.community .edit-compare .community-body{display:block}
+.community :is(button,select,.report-tools summary){min-height:44px;min-width:44px;box-sizing:border-box}
+.community :is([data-community-home],.post-anchor,[data-thread-link],.community-byline a,[data-community-feedback] a){display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere;vertical-align:middle}
+.community .report-tools summary{line-height:44px;padding:0 6px}
+.community [hidden]{display:none!important}
+.community .thread-tools{margin:4px 0}
+.community .community-byline .message-link,.community .thread-tools button{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:6px 8px;font:inherit}
+.community .thread-tools button{font-size:14px}
+.community .thread-tools [data-community-new]{background:var(--desk-tint,var(--paper));color:var(--desk-red,var(--accent));border-radius:8px}
+.community .community-entry-actions button+button{margin-inline-start:8px}
+.community .community-entry blockquote,.community .edit-compare,.community .community-reply{padding:8px 12px;margin:8px 0;border-inline-start:3px solid var(--desk-line,var(--muted));background:var(--desk-side,var(--paper));font-size:14px;overflow-wrap:anywhere}
+.community [data-post-id],.community :is(button,input,textarea,summary){scroll-margin-block:calc(var(--bar,60px) + 14px) 88px}
+.community .focused-message{outline:2px solid var(--desk-red,var(--accent));outline-offset:3px;border-radius:8px}
+.community .accepted-answer{border-inline-start:3px solid var(--desk-green,var(--accent));padding-inline-start:12px}
+.community .draft-versions{display:grid;gap:6px;margin:8px 0;max-height:220px;overflow:auto}
+.community .draft-versions button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.community .draft-warning,.community [aria-invalid=true]{color:var(--desk-red,var(--accent));border-color:currentColor}
+.community :is([data-community-draft-status],[data-community-notice]):empty{display:none}
+@media(max-width:650px){
+ .forum-search{gap:6px}
+ .forum-search input{flex-basis:100%}
+ .forum-search select{flex:1;min-width:0}
+ .forum-search :is(input,select),.community :is(textarea,select,input):not([type=checkbox]){font-size:16px}
+ .forum-search :is(select,button),.forum-batches :is(button,a){padding-inline:9px}
+ .community{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ .community :is(input,select,textarea){box-sizing:border-box;min-width:0;max-width:100%}
+ .community .community-entry-actions{flex-wrap:wrap}
+}

@@ -844,7 +844,13 @@ class ReadingInterface(unittest.TestCase):
         boards = page.locator("[data-forum-board]").evaluate_all("a => a.map(x => x.dataset.forumBoard).filter(Boolean)")
         featured = page.locator("[data-pick]:visible").evaluate_all("a => a.map(x => x.dataset.board)")
         self.assertCountEqual(featured, boards)
-        page.locator("[data-forum-more] summary").click()
+        more = page.locator("[data-forum-next]")
+        previous = len(featured)
+        while more.is_visible():
+            more.click()
+            count = page.locator("[data-pick]:visible").count()
+            self.assertTrue(previous < count <= previous + 5)
+            previous = count
         expect(page.locator("[data-pick]:visible")).to_have_count(cards.count())
         threads = cards.evaluate_all("a => a.map(x => x.dataset.pickThread)")
         self.assertEqual(len(threads), len(set(threads)))
@@ -870,6 +876,98 @@ class ReadingInterface(unittest.TestCase):
         self.assertTrue(source.get_attribute("href").startswith("/reading/"))
         source.click()
         expect(page.locator("[data-community]")).to_have_attribute("data-thread", thread)
+
+    def test_forum_reply_reuses_receipt_across_languages(self):
+        page = self.page
+        member = dict(member=7, name="Reader")
+        parent = dict(id=31, revision=0, author_id=8, name="Beta", body="One example", created=1700000000)
+        submissions = []
+
+        def mock(route):
+            name = unquote(route.request.url.split("/api/community/")[1])
+            if name == "session":
+                return route.fulfill(json=member)
+            if name.startswith("posts/"):
+                if route.request.method == "POST":
+                    submissions.append(route.request.post_data_json)
+                    if len(submissions) == 1:
+                        return route.abort()
+                    return route.fulfill(json={"published": True, "id": 32})
+                return route.fulfill(json={"items": [parent], "before": None, "focus": parent})
+            route.abort()
+
+        page.route("**/api/community/**", mock)
+        page.goto(self.base + "/zh/forum/?board=essays&discuss=20-fathers-back#community")
+        page.locator("[data-reply-to]").click()
+        box = page.locator("[data-community-compose] textarea")
+        box.fill("可以举个例子吗？")
+        page.locator("a[data-language-switch]:visible").first.click()
+        expect(page.locator("[data-community-reply]")).to_contain_text("Beta #31")
+        expect(box).to_have_value("可以举个例子吗？")
+        send = page.locator("[data-community-compose] [type=submit]")
+        send.click()
+        expect(page.locator("[data-community-draft-status]")).to_contain_text("No receipt")
+        page.reload()
+        expect(box).to_have_value("可以举个例子吗？")
+        send.click()
+        expect(box).to_have_value("")
+        self.assertEqual([d["parent"] for d in submissions], [31, 31])
+        self.assertEqual(submissions[0]["submission"], submissions[1]["submission"])
+
+    def test_forum_tabs_keep_distinct_versions(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        path = self.base + "/zh/forum/?board=essays&discuss=20-fathers-back#community"
+
+        def mock(route):
+            if route.request.url.endswith("/session"):
+                return route.fulfill(json={"member": 7, "name": "Reader"})
+            if route.request.method == "POST":
+                return route.fulfill(json={"published": True})
+            return route.fulfill(json={"items": [], "before": None})
+
+        second = context.new_page()
+        selector = "[data-community-compose] textarea"
+        for tab in (page, second):
+            tab.route("**/api/community/**", mock)
+            tab.goto(path)
+            expect(tab.locator("[data-community-compose] [type=submit]")).to_be_enabled()
+        page.locator(selector).fill("first tab")
+        second.locator(selector).fill("second tab")
+        page.locator("[data-community-compose] [type=submit]").click()
+        expect(page.locator(selector)).to_have_value("")
+        second.reload()
+        expect(second.locator(selector)).to_have_value("second tab")
+        second.evaluate("""() => {
+          const original = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(k,v) {
+            if(k.startsWith('community-draft:')) throw new DOMException('Full','QuotaExceededError');
+            return original.call(this,k,v);
+          };
+        }""")
+        second.locator(selector).fill("temporary")
+        expect(second.locator("[data-community-draft-status]")).to_contain_text("未能保存")
+        expect(second.locator("[data-community-copy-draft]")).to_be_visible()
+
+    def test_forum_mobile_transfer_and_invalid_link(self):
+        page = self.page
+        page.set_viewport_size({"width": 568, "height": 320})
+        page.route("**/api/community/**", lambda route: route.fulfill(json={"name": None, "items": []}))
+        page.goto(self.base + "/zh/forum/?board=chinese-fables")
+        expect(page.locator("[data-forum-search]")).to_be_visible()
+        page.locator("[data-prepare]").click()
+        box = page.locator("dialog[open] textarea")
+        expect(box).to_have_value(re.compile("结局"))
+        box.fill("农夫第二天还会去吗？")
+        use = page.locator("dialog[open] a")
+        expect(use).to_be_in_viewport(ratio=1)
+        use.click()
+        expect(page.locator("[data-community-compose] textarea")).to_have_value("农夫第二天还会去吗？")
+        page.once("dialog", lambda d: d.accept())
+        page.goto(self.base + "/forum/?board=essays&discuss=missing#community")
+        expect(page.locator("[data-community-status]")).to_contain_text("unavailable")
+        expect(page.locator("[data-community-compose]")).to_be_hidden()
 
     def test_forum_retry_author_and_expired_session(self):
         page = self.page

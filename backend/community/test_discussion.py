@@ -32,6 +32,71 @@ class DiscussionTest(unittest.TestCase):
             call(*args, **kwargs)
         self.assertEqual(caught.exception.code, code)
 
+    def test_receipts_survive_refresh_and_bind_the_author(self):
+        token = str(uuid4())
+        data = dict(title="ETag 缓存", board="technology", body="测试正文", submission=token)
+        first = self.post("/topics", **data)[1]
+        self.assertEqual(first["board"], "technology")
+        with server.database(write=True) as db:
+            db.execute("DELETE FROM submissions")
+        self.assertEqual(first, self.post("/topics", **data)[1])
+        self.assertEqual(len(self.read("/topics")["items"]), 1)
+        self.member = 2
+        self.refused("login", self.post, "/topics", member=1, **data)
+        self.assertNotEqual(first["key"], self.post("/topics", **data)[1]["key"])
+
+    def test_activity_search_and_accepted_answer(self):
+        root = self.post("/topics", title="ETag 缓存", board="technology", body="命中？")[1]
+        route = "/posts/" + root["key"]
+        other = self.post("/topics", title="另一个话题", body="阅读")[1]
+        self.member = 2
+        reply = self.post(route, body="先带上标记。")[1]
+        self.assertEqual(self.read("/topics", "view=waiting")["items"][0]["id"], other["id"])
+        first = self.read("/topics", "view=active")["items"][0]
+        self.assertEqual((first["id"], first["replies"]), (root["id"], 1))
+        self.assertEqual(self.read("/topics", "q=etag&board=technology")["items"], [first])
+        self.assertEqual(self.read("/topics", "q=etag&board=essays")["items"], [])
+        self.assertEqual(self.read("/topics", "q=%25")["items"], [])
+        mark = dict(id=reply["id"], revision=0, selected=True)
+        self.refused("forbidden", self.post, "/entry/answer", **mark)
+        self.member = 1
+        self.post("/entry/answer", **mark)
+        self.assertEqual(self.read("/topics", "view=solved")["items"][0]["answer"], reply["id"])
+        self.post("/entry/answer", **dict(mark, selected=False))
+        self.assertIsNone(self.read(route)["topic"]["answer"])
+        self.post("/entry/answer", **mark)
+        self.member = 2
+        self.post("/entry/edit", id=reply["id"], revision=0, body="修改后的意见")
+        self.assertEqual(self.read("/topics", "view=solved")["items"], [])
+        self.member = 1
+        self.post("/entry/delete", id=root["id"], revision=0)
+        self.assertFalse(self.read("/topics", "q=etag")["items"])
+        self.assertTrue(self.read(route, "after=0")["closed"])
+
+    def test_old_reply_focus_privacy_and_updates(self):
+        route = "/posts/blog:week"
+        parent = self.post(route, body="仅为本次测试的引文")[1]["id"]
+        self.member = 2
+        self.post(route, parent=parent, body="回复")
+        self.post("/entry/report", id=parent, revision=0, reason="other")
+        self.assertTrue(self.read(route)["items"][1]["reported"])
+        self.member = 1
+        with server.database(write=True) as db:
+            for i in range(26):
+                server.insert_post(db, "blog:week", 1, str(i))
+        self.assertEqual(self.read(route, f"after={parent}")["new"], 27)
+        self.assertEqual(self.read("/topics", "threads=blog:week")["counts"]["blog:week"]["replies"], 28)
+        older = self.read(route, f"focus={parent+1}")
+        self.assertEqual(older["focus"]["parent"], parent)
+        self.assertGreater(older["items"][0]["id"], parent+1)
+        self.assertFalse(next(r for r in older["items"] if r["id"] == parent)["reported"])
+        self.assertIsNone(self.read("/posts/blog:other", f"focus={parent}")["focus"])
+        self.post("/entry/delete", id=parent, revision=0)
+        older = self.read(route, f"focus={parent+1}&single=1")["focus"]
+        self.assertTrue(older["parent_removed"])
+        for field in ("excerpt", "reply_to", "parent"):
+            self.assertIsNone(older[field])
+
     def test_moderation_filters_before_paging_and_groups_across_revisions(self):
         self.member = 4
         with server.database(write=True) as db:

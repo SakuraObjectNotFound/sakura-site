@@ -11,6 +11,7 @@ const reasons = {
 };
 
 export function reportTools(entry: Entry, zh: boolean, text: Copy) {
+  if (entry.reported) return element('span', zh ? '已提交举报' : 'Report submitted', 'community-note');
   const details = document.createElement('details');
   details.className = 'report-tools';
   const form = document.createElement('form');
@@ -33,6 +34,8 @@ export function reportTools(entry: Entry, zh: boolean, text: Copy) {
     submit.disabled = true;
     try {
       await api('entry/report', {id: entry.id, revision: entry.revision, reason: select.value});
+      entry.reported = true;
+      details.querySelector('summary')!.textContent = zh ? '已提交举报' : 'Report submitted';
       form.remove();
       status.textContent = zh ? '已通知站长，感谢反馈。' : 'Report sent to the site owner. Thank you.';
     } catch (error) {

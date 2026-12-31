@@ -1,17 +1,20 @@
 ---
 import { mergedArticles, mergedReadings, mergedHref } from '../data/series.mjs';
+import { discussions, discussionHref } from '../community/discussions';
 
 interface Props { section: 'blog' | 'reading'; slug: string; lang: 'en' | 'zh' }
 const { section, slug, lang } = Astro.props;
 const zh = lang === 'zh';
 const aliases = section === 'reading' ? mergedReadings : mergedArticles;
 const sources = [...aliases].filter(([, target]) => target === slug).map(([id]) => id);
+const questions = new Map(discussions.filter(d => d.section === section).map(d => [d.slug, d]));
 ---
 {sources.length > 0 && <details class="older-threads">
   <summary>{zh ? '合并前的评论与收藏' : 'Earlier discussions and bookmarks'}</summary>
   <ul>
     <li><a href={Astro.url.pathname + '#community'}>{zh ? '本篇讨论' : 'Current discussion'}</a></li>
-    {sources.map(id => <li><a href={mergedHref(id, lang, section)?.split('#')[0] + '#community'} data-previous={id} data-section={section}>
+    {sources.map(id => <li><a href={mergedHref(id, lang, section)?.split('#')[0] + '#community'} data-previous={id} data-section={section}
+      data-discussion={questions.has(id) ? discussionHref(lang, questions.get(id)!) : undefined} data-question={questions.get(id)?.[lang].title}>
       {id === 'java-extract-cents' ? (zh ? '发票金额提取' : 'Invoice extraction') : id.replace('ai-onnx-', '').replaceAll('-', ' ')}
     </a></li>)}
   </ul>
@@ -30,6 +33,12 @@ const sources = [...aliases].filter(([, target]) => target === slug).map(([id]) 
     if (!link) return;
     const previous = link.dataset.section + ':' + from;
     document.querySelector('[data-thread]').dataset.thread = previous;
+    const topic = link.dataset.discussion;
+    const destination = document.querySelector('[data-thread-link]');
+    if (destination && topic) {
+      destination.href = topic;
+      destination.textContent = link.dataset.question + ' →';
+    }
     document.querySelector('[data-article]').dataset.article = previous;
     link.setAttribute('aria-current', 'page');
     link.closest('details').open = true;

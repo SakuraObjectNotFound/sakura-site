@@ -18,10 +18,12 @@ const title = item.section === 'blog'
   : zh ? (await getEntry('readingZh', slug))?.data.title : (await getEntry('reading', slug))?.data.titleEn;
 if (!title) throw new Error(`Missing forum reference ${article}`);
 ---
-<article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}>
+<article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}
+  data-alt-title={item[zh ? 'en' : 'zh'].title} id={'pick-' + item.slug}>
   <small>{board[lang]} · <time datetime={item.date}>{item.date}</time>{item.source && ' · arXiv'}</small>
   <h3><a href={href}>{item[lang].title}</a></h3>
   <p>{item[lang].detail}</p>
+  <small data-pick-activity hidden></small>
   <div class="forum-pick-links">
     <a class="discuss-link" href={href}>{zh ? '进入讨论' : 'Join discussion'} →</a>
     <a href={article} data-pick-source>{zh ? `读《${title}》` : `Read “${title}”`}</a>

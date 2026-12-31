@@ -3,6 +3,7 @@ import { EMAIL } from '../consts';
 import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
 import { boards, forumHref } from '../community/boards';
+import { discussions, discussionHref } from '../community/discussions';
 import '../styles/community.css';
 
 interface Props {
@@ -14,13 +15,21 @@ interface Props {
 const { lang = 'en', thread, board } = Astro.props;
 const t = communityCopy[lang];
 const zh = lang === 'zh';
+const pick = discussions.find(d => d.section + ':' + d.slug === thread);
 ---
 <section id="community" class="community" data-community data-lang={lang} data-thread={thread}
          aria-label={thread ? t.comments : t.forum}>
-  {!thread && <header class="community-heading"><h2>{lang==='zh'?'在线发言':'Reader messages'}</h2></header>}
-  {thread && <header class="community-heading"><h2>{t.comments}</h2><a href={forumHref(lang, board)}>{t.accessBoard} →</a></header>}
+  {!thread && <header class="community-heading"><h2>{zh ? '读者主题' : 'Reader topics'}</h2></header>}
+  {thread && <header class="community-heading"><h2>{t.comments}</h2><a data-thread-link href={pick ? discussionHref(lang, pick) : forumHref(lang, board)}>{pick ? pick[lang].title : t.accessBoard} →</a></header>}
   <a data-community-home hidden href={forumHref(lang)}>{t.forumHome}</a>
   <div data-community-topic hidden></div>
+  <p class="community-note" data-community-languages hidden>{zh ? '中英文共用讨论，发言保留原文。' : 'Both editions share this discussion. Messages stay in their original language.'}</p>
+  <div class="thread-tools" data-community-updates hidden>
+    <button type="button" data-community-new hidden></button>
+    <button type="button" data-community-mute aria-pressed="false"></button>
+    <button type="button" data-community-latest hidden>{zh ? '回到最新回复' : 'Back to latest replies'}</button>
+  </div>
+  <p data-community-notice class="community-status" role="status"></p>
   <p class="community-status" data-community-status role="status"></p>
   <button class="community-secondary" data-community-open type="button">
     {thread ? (lang === 'zh' ? '查看公开评论' : 'Show public comments') : (lang === 'zh' ? '查看论坛发言' : 'Show forum messages')}
@@ -28,7 +37,8 @@ const zh = lang === 'zh';
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
 
   <p class="community-note report-help">
-    {lang === 'zh' ? '登录后可举报发言。访客或权利人可通过邮件提供页面网址和发言编号。' : 'Sign in to report a post, or email the page URL and post number to the site owner.'}
+    <span data-community-report-guest>{zh ? '登录后可举报。' : 'Sign in to report a post. '}</span>
+    {zh ? '需要帮助？请附上链接和发言编号。' : 'Need help? Include the link and message number.'}
     <a href={'mailto:' + EMAIL + '?subject=Community%20report'}>{lang === 'zh' ? '联系站长' : 'Contact the site owner'}</a>
   </p>
   <ol data-community-list class="community-list"></ol>
@@ -37,7 +47,7 @@ const zh = lang === 'zh';
   <div class="community-compose" hidden inert>
     <CommunityAuth lang={lang} />
 
-    <form data-community-compose method="post">
+    <form data-community-compose method="post" novalidate>
       <h3 data-community-new-topic hidden>{t.newTopic}</h3>
       <label data-community-board-field hidden>{t.board}
         <select name="board">
@@ -52,8 +62,11 @@ const zh = lang === 'zh';
         <button type="button" data-community-cancel>{t.cancelReply}</button>
       </div>
       <label>{t.message}<textarea name="body" rows="5" maxlength="3000" required></textarea></label>
+      <p class="community-note" role="status" data-community-draft-status></p>
+      <div data-community-versions class="draft-versions" hidden></div>
       <div data-community-guest-note hidden>
-        <p class="community-note">{zh ? '访客草稿仅在本页。登录或离开前请先复制。' : 'Guest drafts stay on this page. Copy yours before signing in or leaving.'}</p>
+        <p class="community-note" data-community-guest-warning>{zh ? '访客草稿仅在本页，离开前请先复制。' : 'Guest drafts stay on this page. Copy yours before leaving.'}</p>
+        <button type="button" data-community-continue>{zh ? '登录后继续写' : 'Sign in and keep writing'}</button>
         <button type="button" class="community-secondary" data-community-copy-draft>{zh ? '复制草稿' : 'Copy draft'}</button>
         <span data-community-copy-status role="status"></span>
       </div>
@@ -131,7 +144,7 @@ const zh = lang === 'zh';
     }
     retry.addEventListener('click', mount);
     if (panel.dataset.thread) {
-      if (location.hash === '#community' && new URLSearchParams(location.search).get('discussion') === '1') {
+      if (location.hash === '#community' && (new URLSearchParams(location.search).get('discussion') === '1' || new URLSearchParams(location.search).has('post'))) {
         onOpen();
         continue;
       }

@@ -12,7 +12,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
  <dialog aria-labelledby="question-title">
   <form method="dialog">
    <header><strong id="question-title">{name}</strong><button type="submit" aria-label={t('关闭','Close')}><Icon name="x"/></button></header>
-   <p>{t('草稿只留在本页。删去隐私信息后复制，到讨论区登录、粘贴并确认发布。','This draft stays on this page. Remove private details and copy it. Sign in to the discussion, paste and review before posting.')}</p>
+   <p>{mode==='forum' ? t('删去隐私信息后带入讨论，确认后再发布。','Remove private details, then review in the editor before posting.') : t('草稿只留在本页。删去隐私信息后复制，到讨论区登录、粘贴并确认发布。','This draft stays on this page. Remove private details and copy it. Sign in to the discussion, paste and review before posting.')}</p>
    {mode==='article' && <>
     <div class="drafts">
      <select data-drafts aria-label={t('本页草稿','Drafts on this page')}></select>
@@ -28,7 +28,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    <label>{mode==='article'?t('草稿','Draft'):t('可编辑草稿','Editable draft')}<textarea rows={mode==='article'?6:9} maxlength="3000" spellcheck="false"></textarea></label>
    <div>
     <button type="button" data-copy>{t('复制草稿','Copy draft')}</button>
-    <a data-view-messages={mode==='article'?'':undefined} href={external?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={external?'_blank':undefined} rel="noopener">{t('前往讨论区','Open discussion')} {external?'↗':'↓'}</a>
+    <a data-view-messages={mode==='article'?'':undefined} href={external?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={external?'_blank':undefined} rel="noopener">{mode==='forum'?t('带入草稿','Use draft'):t('前往讨论区','Open discussion')} {external?'↗':'↓'}</a>
    </div>
    <output aria-live="polite"></output>
   </form>
@@ -45,6 +45,12 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   const zh=document.documentElement.lang.startsWith('zh');
   const t=(a:string,b:string)=>zh?a:b;
   const mode=panel.dataset.draftMode;
+  if (mode==='forum' && window.visualViewport) {
+    const visible=window.visualViewport;
+    const fit=()=>dialog.style.setProperty('--visible-height', Math.floor(visible.height-12)+'px');
+    visible.addEventListener('resize',fit);
+    fit();
+  }
   panel.hidden=false;
   if(mode==='article'){
     articleDrafts(panel, t);
@@ -71,6 +77,9 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   text.addEventListener('input',()=>{status.textContent='';trackEdit()});
   trigger.addEventListener('click',()=>{
    let start='',prompts=t('我尝试过的方法','What I tried')+'\n\n'+t('我的问题','My question');
+   const selection=document.querySelector<HTMLSelectElement>('[data-community-compose] select[name=board]');
+   const board=selection && !selection.disabled && selection.offsetWidth ? selection.value :
+     document.querySelector<HTMLElement>('[data-forum-board][aria-current]')?.dataset.forumBoard;
    if(mode==='lab'){
      const task=document.querySelector<HTMLSelectElement>('#lab-task')!;
      const lang=document.querySelector<HTMLSelectElement>('#lab-mode')!;
@@ -86,6 +95,14 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
      const step=document.querySelector('.st-steps [aria-current]')?.textContent?.trim().replace(/^(?:✓|0\d)\s*/,'')??'';
      start=panel.dataset.title+' · '+site+' · '+step;
      prompts=t('我采用的单位与时间范围','Units and time window I used')+'\n\n'+prompts;
+   } else if (mode==='forum' && board !== 'technology') {
+     if (!board || board==='general') {
+       start=t('我想聊聊','I’d like to discuss');
+       prompts=t('也想听听大家的看法','What do you think?');
+     } else {
+       start=board==='essays'?t('让我停下来的一句','A line that made me pause'):board==='short-fiction'?t('我想聊的人物或情节','A character or scene'):t('假如结局换一下','What if the ending changed?');
+       prompts=t('我的理解','My reading')+'\n\n'+t('想听听大家怎么看','How do you read it?');
+     }
    } else {
      start=t('我想解决的问题','What I want to solve');
      prompts=t('复现步骤与预期结果','Steps and expected result')+'\n\n'+t('实际结果','Actual result')+'\n\n'+prompts;
@@ -98,7 +115,14 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    text.focus();text.setSelectionRange(text.value.length,text.value.length);
   });
   dialog.addEventListener('close',()=>{if(text.value.trim())drafts.set(current,text.value);else drafts.delete(current)});
-  dialog.querySelector('a')!.addEventListener('click',()=>dialog.close());
+  dialog.querySelector('a')!.addEventListener('click',event=>{
+    if(mode!=='forum'){dialog.close();return}
+    event.preventDefault();
+    const detail={body:text.value,accepted:false};
+    panel.dispatchEvent(new CustomEvent('forum:transfer',{detail,bubbles:true}));
+    if(!detail.accepted){status.textContent=t('未带入，请检查草稿或先复制。','Draft not transferred. Check or copy it first.');return}
+    pending.delete(current);updateWarning();dialog.close();
+  });
   dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
     const draft=text.value;
     try {
@@ -132,4 +156,13 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
 .question-draft [data-use]{background:var(--desk-green);color:var(--desk-bg)}
 .question-draft .drafts{margin-bottom:10px}
 .question-draft textarea:read-only{color:var(--desk-dim)}
+.question-draft[data-draft-mode=forum] dialog{max-height:min(94dvh,var(--visible-height,94dvh));padding:14px}
+.question-draft[data-draft-mode=forum] form{display:flex;flex-direction:column;max-height:calc(min(94dvh,var(--visible-height,94dvh)) - 28px)}
+.question-draft[data-draft-mode=forum] label{min-height:0;overflow:auto}
+.question-draft[data-draft-mode=forum] textarea{min-height:55px;max-height:46dvh}
+.question-draft :is(button,a){min-height:44px;box-sizing:border-box}
+@media(max-height:460px){
+ .question-draft[data-draft-mode=forum] p{display:none}
+ .question-draft[data-draft-mode=forum] textarea{height:calc(85dvh - 170px);margin:4px 0 6px}
+}
 </style>
