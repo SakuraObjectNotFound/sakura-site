@@ -11,16 +11,24 @@ const board = boards.find(b => b.id === item.board)!;
 const href = discussionHref(lang, item);
 const article = mergedHref(item.slug, lang, item.section)
   ?? (zh ? '/zh/' : '/') + item.section + '/' + item.slug + '/';
-// Merged articles keep the original discussion key but use the current guide's title.
+// Keep the discussion key stable and use the linked edition for the byline.
 const slug = (item.section === 'blog' ? mergedArticles : mergedReadings).get(item.slug) ?? item.slug;
-const title = item.section === 'blog'
-  ? zh ? (await getEntry('blogZh', 'zh/' + slug))?.data.title : (await getEntry('blog', 'en/' + slug))?.data.title
-  : zh ? (await getEntry('readingZh', slug))?.data.title : (await getEntry('reading', slug))?.data.titleEn;
-if (!title) throw new Error(`Missing forum reference ${article}`);
+const entry = item.section === 'blog'
+  ? zh ? await getEntry('blogZh', 'zh/' + slug) : await getEntry('blog', 'en/' + slug)
+  : zh ? await getEntry('readingZh', slug) : await getEntry('reading', slug);
+if (!entry) throw new Error(`Missing forum reference ${article}`);
+const data = entry.data;
+const title = 'titleEn' in data ? data.titleEn : data.title;
+const reading = 'sourceDate' in data;
+const date = reading ? data.sourceDate : (data.firstPublished ?? data.pubDate).toISOString().slice(0, 10);
+const exact = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(date);
+const label = reading
+  ? data.publicDomain ? (zh ? '原作' : 'Original work') : exact ? (zh ? '来源' : 'Source') : ''
+  : slug !== item.slug ? (zh ? '专题发布' : 'Guide published') : (zh ? '原文发布' : 'Article published');
 ---
 <article data-pick={item.slug} data-board={item.board} data-pick-thread={item.section + ':' + item.slug}
   data-alt-title={item[zh ? 'en' : 'zh'].title} id={'pick-' + item.slug}>
-  <small>{board[lang]} · <time datetime={item.date}>{item.date}</time>{item.source && ' · arXiv'}</small>
+  <small>{board[lang]} · <span data-pick-date>{label && label + ' '}{exact ? <time datetime={date}>{date}</time> : date}</span>{item.source && ' · arXiv'}</small>
   <h3><a href={href}>{item[lang].title}</a></h3>
   <p>{item[lang].detail}</p>
   <small data-pick-activity hidden></small>

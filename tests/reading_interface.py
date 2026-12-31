@@ -877,6 +877,32 @@ class ReadingInterface(unittest.TestCase):
         source.click()
         expect(page.locator("[data-community]")).to_have_attribute("data-thread", thread)
 
+    def test_forum_pick_dates_follow_the_linked_edition(self):
+        page = self.page
+        dist = Path(__file__).resolve().parents[1] / "dist"
+        for prefix in ("/zh", ""):
+            page.goto(self.base + prefix + "/forum/")
+            cards = page.locator("[data-pick]")
+            dates = cards.evaluate_all("""rows => rows.map(row => [
+                row.querySelector('[data-pick-source]').pathname,
+                row.querySelector('[data-pick-date]').textContent,
+                row.querySelector('time')?.dateTime
+            ])""")
+            self.assertGreater(len(dates), 0)
+            for path, label, stamp in dates:
+                source = (dist / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                if "/blog/" in path:
+                    published = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)', source)
+                    self.assertIsNotNone(published, path)
+                    self.assertEqual(stamp, published[1], path)
+                    self.assertIn(stamp, label)
+                else:
+                    original = label.removeprefix("原作 ").removeprefix("Original work ")
+                    self.assertTrue((stamp or original) in source, path)
+            period = cards.and_(page.locator('[data-pick="25-planting-pears"]'))
+            self.assertEqual(period.locator("time").count(), 0)
+            self.assertIn("清代" if prefix else "Qing dynasty", period.locator("[data-pick-date]").text_content())
+
     def test_forum_reply_reuses_receipt_across_languages(self):
         page = self.page
         member = dict(member=7, name="Reader")
